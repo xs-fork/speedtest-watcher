@@ -1,3 +1,4 @@
+using System.Globalization;
 using SpeedtestWatcher.Application.Models;
 using SpeedtestWatcher.Application.Models.Dtos;
 using SpeedtestWatcher.Application.Services;
@@ -15,6 +16,8 @@ public sealed partial class LiveUpdatesService : IDisposable
     private readonly ICurrentAccessService _access;
     private readonly ILogger<LiveUpdatesService> _logger;
     private Func<Func<Task>, Task>? _dispatch;
+    private CultureInfo _culture = CultureInfo.CurrentCulture;
+    private CultureInfo _uiCulture = CultureInfo.CurrentUICulture;
 
     public LiveUpdatesService(IAppEventService events, ConnectionStateService connection, StatusStateService status, RecentResultsService results, SettingsStateService settings, ICurrentAccessService access, ILogger<LiveUpdatesService> logger)
     {
@@ -34,6 +37,8 @@ public sealed partial class LiveUpdatesService : IDisposable
         if (_dispatch != null) return;
 
         _dispatch = dispatch;
+        _culture = CultureInfo.CurrentCulture;
+        _uiCulture = CultureInfo.CurrentUICulture;
         _status.UpdateConnection(_connection.Current);
         _events.ConnectionChanged += OnConnectionChanged;
         _events.TestStarted += OnTestStarted;
@@ -83,7 +88,12 @@ public sealed partial class LiveUpdatesService : IDisposable
     {
         try
         {
-            await dispatch(work);
+            await dispatch(() =>
+            {
+                CultureInfo.CurrentCulture = _culture;
+                CultureInfo.CurrentUICulture = _uiCulture;
+                return work();
+            });
         }
         catch (Exception ex)
         {

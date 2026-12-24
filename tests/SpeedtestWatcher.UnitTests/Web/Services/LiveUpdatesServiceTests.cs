@@ -1,3 +1,4 @@
+using System.Globalization;
 using FakeItEasy;
 using SpeedtestWatcher.TestSupport;
 using SpeedtestWatcher.Application.Configuration;
@@ -133,6 +134,38 @@ public sealed class LiveUpdatesServiceTests : IDisposable
 
         Assert.Empty(_recent.Tests);
         Assert.Empty(_announced);
+    }
+
+    [Fact]
+    public async Task BackgroundUpdatesKeepTheTabsCulture()
+    {
+        var originalCulture = CultureInfo.CurrentCulture;
+        var originalUiCulture = CultureInfo.CurrentUICulture;
+        try
+        {
+            var chinese = new CultureInfo("zh-CN");
+            CultureInfo.CurrentCulture = chinese;
+            CultureInfo.CurrentUICulture = chinese;
+
+            var observedUiCulture = new TaskCompletionSource<string>(TaskCreationOptions.RunContinuationsAsynchronously);
+            _status.OnChange += () => observedUiCulture.TrySetResult(CultureInfo.CurrentUICulture.Name);
+            _live.Start(RunNow);
+
+            await Task.Run(() =>
+            {
+                var english = new CultureInfo("en");
+                CultureInfo.CurrentCulture = english;
+                CultureInfo.CurrentUICulture = english;
+                _events.PublishTestStarted();
+            });
+
+            Assert.Equal("zh-CN", await observedUiCulture.Task);
+        }
+        finally
+        {
+            CultureInfo.CurrentCulture = originalCulture;
+            CultureInfo.CurrentUICulture = originalUiCulture;
+        }
     }
 
     private static Task RunNow(Func<Task> work) => work();

@@ -1,3 +1,4 @@
+using System.Globalization;
 using SpeedtestWatcher.Application.Configuration;
 using SpeedtestWatcher.Application.Installers;
 using SpeedtestWatcher.Application.Services;
@@ -24,6 +25,9 @@ builder.Services
 var app = builder.Build();
 
 var hosting = app.Services.GetRequiredService<IOptions<SpeedtestWatcherOptions>>().Value;
+var defaultCulture = new CultureInfo(SupportedLanguages.Normalize(hosting.DefaultLanguage));
+CultureInfo.DefaultThreadCurrentCulture = defaultCulture;
+CultureInfo.DefaultThreadCurrentUICulture = defaultCulture;
 Directory.CreateDirectory(hosting.DataDirectory);
 Directory.CreateDirectory(hosting.ServersDirectory);
 
