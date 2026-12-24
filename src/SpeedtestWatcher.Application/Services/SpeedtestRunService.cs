@@ -156,9 +156,11 @@ public sealed partial class SpeedtestRunService
 
         for (var attempt = 0; attempt < maxAttempts; attempt++)
         {
+            var serverId = serverOverride ?? await _serverSelection.SelectAsync(settings.Provider, failedServerIds, attempt, cancellationToken);
+            if (attempt >= 2 && serverId == null) break;
+
             if (attempt > 0) LogRetrying(result.Error);
 
-            var serverId = serverOverride ?? await _serverSelection.SelectAsync(settings.Provider, failedServerIds, attempt, cancellationToken);
             var customUrl = CustomUrl(provider, settings.Provider, failedCustomUrls);
             (result, bufferbloat) = await MeasuredRunAsync(provider, serverId, customUrl, settings.Provider.Interface, cancellationToken);
             if (result.Success) break;

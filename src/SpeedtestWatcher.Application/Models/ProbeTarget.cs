@@ -27,7 +27,7 @@ public sealed record ProbeTarget(string Host, int Port)
                     : new ProbeTarget(text, defaultPort.Value);
             }
 
-            if (IPAddress.TryParse(text, out _))
+            if (!text.StartsWith('[') && IPAddress.TryParse(text, out _))
                 return new ProbeTarget(text, defaultPort.Value);
         }
 
