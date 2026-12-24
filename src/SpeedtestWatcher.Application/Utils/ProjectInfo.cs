@@ -6,7 +6,7 @@ public static class ProjectInfo
 {
     public const string Name = "Speedtest Watcher";
 
-    private const string Owner = "remotesojourner";
+    private const string Owner = "xs-fork";
 
     public const string Repository = $"{Owner}/speedtest-watcher";
 
