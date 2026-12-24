@@ -12,14 +12,20 @@ services:
       - ./data:/app/data
       - ./bin:/app/bin
     environment:
+      - TZ=${TZ:-Asia/Shanghai}
       - PORT=${PORT:-2003}
-      # Optional initial defaults (applied on first start / factory reset; UI/API changes persist):
-      # - DEFAULT_LANGUAGE=zh-CN
-      # - PROBE_TARGETS=223.5.5.5,119.29.29.29,114.114.114.114:53
-      # - OPTIMAL_PING=25
-      # - OPTIMAL_DOWNLOAD=100
-      # - OPTIMAL_UPLOAD=50
-      # - MAX_PACKET_LOSS=1
-      # - MAX_BUFFERBLOAT=50
-      # - DEFAULT_INTEGRATIONS=[{"name":"webhook","displayName":"My Webhook","data":{"url":"https://example.com/hook","send_connection_lost":true}}]
-      # - DEFAULT_INTEGRATIONS_FILE=/app/data/integrations.json
+      # Default UI language (en / zh-CN). User selection in UI is persisted in browser cookie.
+      - DEFAULT_LANGUAGE=${DEFAULT_LANGUAGE:-zh-CN}
+      # Initial defaults applied on first start or factory reset (later UI/API changes persist in SQLite):
+      # Probe targets: comma-separated host or host:port (defaults to port 443 when omitted).
+      - PROBE_TARGETS=${PROBE_TARGETS:-223.5.5.5,223.6.6.6,119.29.29.29}
+      # Optimal values (ping in ms, download/upload in Mbps) and optional maximums (leave empty for no limit).
+      - OPTIMAL_PING=${OPTIMAL_PING:-25}
+      - OPTIMAL_DOWNLOAD=${OPTIMAL_DOWNLOAD:-100}
+      - OPTIMAL_UPLOAD=${OPTIMAL_UPLOAD:-50}
+      - MAX_PACKET_LOSS=${MAX_PACKET_LOSS:-}
+      - MAX_BUFFERBLOAT=${MAX_BUFFERBLOAT:-}
+      # Initial default integrations as a JSON array, or a file path (DEFAULT_INTEGRATIONS_FILE takes precedence).
+      # Example: DEFAULT_INTEGRATIONS='[{"name":"webhook","displayName":"My Webhook","data":{"url":"https://example.com/hook","send_connection_lost":true}}]'
+      - DEFAULT_INTEGRATIONS=${DEFAULT_INTEGRATIONS:-}
+      - DEFAULT_INTEGRATIONS_FILE=${DEFAULT_INTEGRATIONS_FILE:-}
