@@ -30,6 +30,21 @@
 
 <body>
     <Routes @rendermode="InteractiveServer" />
+    <div id="components-reconnect-modal" class="sw-reconnect-modal">
+        <div class="sw-reconnect-card">
+            <div class="sw-reconnect-spinner"></div>
+            <p class="sw-reconnect-show">@WebStrings.ReconnectRejoining</p>
+            <p class="sw-reconnect-retrying">
+                @WebStrings.ReconnectRetryingPrefix <span id="components-reconnect-seconds-to-next-attempt"></span> @WebStrings.ReconnectRetryingSuffix
+            </p>
+            <p class="sw-reconnect-failed">@WebStrings.ReconnectFailed</p>
+            <p class="sw-reconnect-rejected">@WebStrings.ReconnectRejected</p>
+            <div class="sw-reconnect-actions">
+                <button type="button" class="sw-reconnect-btn sw-reconnect-retry-btn" onclick="window.Blazor.reconnect()">@WebStrings.ReconnectRetry</button>
+                <button type="button" class="sw-reconnect-btn sw-reconnect-reload-btn" onclick="location.reload()">@WebStrings.ReconnectReload</button>
+            </div>
+        </div>
+    </div>
     <script src="_framework/blazor.web.js"></script>
     <script src="_content/MudBlazor/MudBlazor.min.js"></script>
     <script src="js/speedtest-watcher-interop.js"></script>

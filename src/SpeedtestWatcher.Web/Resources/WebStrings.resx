@@ -2076,4 +2076,25 @@
   <data name="HistoryTestInProgress" xml:space="preserve">
     <value>Measuring your connection...</value>
   </data>
+  <data name="ReconnectRejoining" xml:space="preserve">
+    <value>Reconnecting to the server...</value>
+  </data>
+  <data name="ReconnectRetryingPrefix" xml:space="preserve">
+    <value>Reconnection failed. Retrying in</value>
+  </data>
+  <data name="ReconnectRetryingSuffix" xml:space="preserve">
+    <value>seconds...</value>
+  </data>
+  <data name="ReconnectFailed" xml:space="preserve">
+    <value>Could not reconnect to the server.</value>
+  </data>
+  <data name="ReconnectRejected" xml:space="preserve">
+    <value>The session ended. Reload the page to continue.</value>
+  </data>
+  <data name="ReconnectRetry" xml:space="preserve">
+    <value>Retry</value>
+  </data>
+  <data name="ReconnectReload" xml:space="preserve">
+    <value>Reload</value>
+  </data>
 </root>

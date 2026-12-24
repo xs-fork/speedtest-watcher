@@ -529,3 +529,114 @@
     width: 14px;
     border-radius: 2px;
 }
+
+#components-reconnect-modal.sw-reconnect-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(4px);
+    padding: 16px;
+}
+
+#components-reconnect-modal.components-reconnect-show,
+#components-reconnect-modal.components-reconnect-retrying,
+#components-reconnect-modal.components-reconnect-failed,
+#components-reconnect-modal.components-reconnect-rejected,
+#components-reconnect-modal.components-reconnect-paused,
+#components-reconnect-modal.components-reconnect-resume-failed {
+    display: flex;
+}
+
+#components-reconnect-modal.components-reconnect-hide {
+    display: none;
+}
+
+.sw-reconnect-card {
+    width: min(360px, 100%);
+    padding: 24px;
+    border-radius: 12px;
+    background: var(--mud-palette-surface);
+    color: var(--mud-palette-text-primary);
+    border: 1px solid var(--mud-palette-lines-default);
+    text-align: center;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.sw-reconnect-card p {
+    display: none;
+    margin: 12px 0 0;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+}
+
+.sw-reconnect-spinner {
+    display: none;
+    width: 28px;
+    height: 28px;
+    margin: 0 auto;
+    border: 3px solid var(--mud-palette-lines-default);
+    border-top-color: var(--mud-palette-primary);
+    border-radius: 50%;
+    animation: sw-spin 0.8s linear infinite;
+}
+
+@keyframes sw-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.sw-reconnect-actions {
+    display: none;
+    margin-top: 16px;
+    gap: 8px;
+    justify-content: center;
+}
+
+.sw-reconnect-btn {
+    padding: 7px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--mud-palette-primary);
+    background: var(--mud-palette-primary);
+    color: var(--mud-palette-primary-text);
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+#components-reconnect-modal.components-reconnect-show .sw-reconnect-spinner,
+#components-reconnect-modal.components-reconnect-show .sw-reconnect-show,
+#components-reconnect-modal.components-reconnect-retrying .sw-reconnect-spinner,
+#components-reconnect-modal.components-reconnect-retrying .sw-reconnect-retrying {
+    display: block;
+}
+
+#components-reconnect-modal.components-reconnect-failed .sw-reconnect-failed,
+#components-reconnect-modal.components-reconnect-resume-failed .sw-reconnect-failed,
+#components-reconnect-modal.components-reconnect-rejected .sw-reconnect-rejected,
+#components-reconnect-modal.components-reconnect-paused .sw-reconnect-rejected {
+    display: block;
+}
+
+#components-reconnect-modal.components-reconnect-failed .sw-reconnect-actions,
+#components-reconnect-modal.components-reconnect-resume-failed .sw-reconnect-actions,
+#components-reconnect-modal.components-reconnect-rejected .sw-reconnect-actions,
+#components-reconnect-modal.components-reconnect-paused .sw-reconnect-actions {
+    display: flex;
+}
+
+#components-reconnect-modal.components-reconnect-rejected .sw-reconnect-retry-btn,
+#components-reconnect-modal.components-reconnect-paused .sw-reconnect-retry-btn {
+    display: none;
+}
+
+#components-reconnect-modal.components-reconnect-failed .sw-reconnect-reload-btn,
+#components-reconnect-modal.components-reconnect-resume-failed .sw-reconnect-reload-btn {
+    background: transparent;
+    color: var(--mud-palette-text-primary);
+    border-color: var(--mud-palette-lines-default);
+}

@@ -2076,4 +2076,25 @@
   <data name="HistoryTestInProgress" xml:space="preserve">
     <value>正在测量网络速度，完成后自动更新...</value>
   </data>
+  <data name="ReconnectRejoining" xml:space="preserve">
+    <value>正在重新连接服务器...</value>
+  </data>
+  <data name="ReconnectRetryingPrefix" xml:space="preserve">
+    <value>重连失败，将在</value>
+  </data>
+  <data name="ReconnectRetryingSuffix" xml:space="preserve">
+    <value>秒后重试...</value>
+  </data>
+  <data name="ReconnectFailed" xml:space="preserve">
+    <value>无法重新连接到服务器。</value>
+  </data>
+  <data name="ReconnectRejected" xml:space="preserve">
+    <value>当前会话已断开，请刷新页面继续。</value>
+  </data>
+  <data name="ReconnectRetry" xml:space="preserve">
+    <value>重试</value>
+  </data>
+  <data name="ReconnectReload" xml:space="preserve">
+    <value>刷新页面</value>
+  </data>
 </root>
