@@ -1,3 +1,4 @@
+using System.Globalization;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
@@ -140,18 +141,31 @@ public sealed partial class SpeedtestRunService
             return new SpeedtestExecutionResult { Success = false, Skipped = true, Error = reason };
         }
 
-        var serverId = serverOverride ?? await _serverSelection.SelectAsync(settings.Provider, cancellationToken);
-        var customUrl = CustomUrl(provider, settings.Provider);
-
         await _dispatcher.PublishAsync(new TestStarted(provider, type), cancellationToken);
 
-        var (result, bufferbloat) = await MeasuredRunAsync(provider, serverId, customUrl, settings.Provider.Interface, cancellationToken);
-        if (!result.Success)
+        var maxAttempts = serverOverride == null
+            && settings.Provider.ServersFor(provider) != null
+            && settings.Provider.ServerMode != ServerMode.Pinned
+            ? 3
+            : 2;
+        var failedServerIds = new HashSet<string>(StringComparer.Ordinal);
+        var failedCustomUrls = new HashSet<string>(StringComparer.Ordinal);
+
+        SpeedtestExecutionResult result = Failure("Unknown error");
+        BufferbloatReading? bufferbloat = null;
+
+        for (var attempt = 0; attempt < maxAttempts; attempt++)
         {
-            LogRetrying(result.Error);
-            serverId = serverOverride ?? await _serverSelection.SelectAsync(settings.Provider, cancellationToken);
-            customUrl = CustomUrl(provider, settings.Provider);
+            if (attempt > 0) LogRetrying(result.Error);
+
+            var serverId = serverOverride ?? await _serverSelection.SelectAsync(settings.Provider, failedServerIds, attempt, cancellationToken);
+            var customUrl = CustomUrl(provider, settings.Provider, failedCustomUrls);
             (result, bufferbloat) = await MeasuredRunAsync(provider, serverId, customUrl, settings.Provider.Interface, cancellationToken);
+            if (result.Success) break;
+
+            if (!string.IsNullOrWhiteSpace(serverId)) failedServerIds.Add(serverId);
+            if (result.ServerId > 0) failedServerIds.Add(result.ServerId.ToString(CultureInfo.InvariantCulture));
+            if (!string.IsNullOrWhiteSpace(customUrl)) failedCustomUrls.Add(customUrl);
         }
 
         var previous = result.Success ? await _results.GetLatestCompletedAsync(cancellationToken) : null;
@@ -185,15 +199,24 @@ public sealed partial class SpeedtestRunService
         _ => null
     };
 
-    private static string? CustomUrl(SpeedtestProvider provider, ProviderSettings settings) => provider switch
+    private static string? CustomUrl(SpeedtestProvider provider, ProviderSettings settings, IReadOnlySet<string> excludedUrls) => provider switch
     {
         SpeedtestProvider.Libre => settings.LibreUrl,
-        SpeedtestProvider.Iperf3 => PickServer(settings.Iperf3Servers)?.ToString(),
+        SpeedtestProvider.Iperf3 => PickServer(settings.Iperf3Servers, excludedUrls)?.ToString(),
         _ => null
     };
 
-    private static ProbeTarget? PickServer(IReadOnlyList<ProbeTarget> servers) =>
-        servers.Count > 0 ? servers[Random.Shared.Next(servers.Count)] : null;
+    private static ProbeTarget? PickServer(IReadOnlyList<ProbeTarget> servers, IReadOnlySet<string> excludedUrls)
+    {
+        if (servers.Count == 0) return null;
+
+        var candidates = excludedUrls.Count > 0
+            ? servers.Where(server => !excludedUrls.Contains(server.ToString())).ToList()
+            : servers;
+        if (candidates.Count == 0) candidates = servers;
+
+        return candidates[Random.Shared.Next(candidates.Count)];
+    }
 
     private async Task<(SpeedtestExecutionResult Result, BufferbloatReading? Bufferbloat)> MeasuredRunAsync(
         SpeedtestProvider provider, string? serverId, string? libreUrl, string? networkInterface, CancellationToken cancellationToken)

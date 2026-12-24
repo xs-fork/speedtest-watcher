@@ -2064,4 +2064,10 @@
   <data name="LayoutChangeLanguage" xml:space="preserve">
     <value>Change language</value>
   </data>
+  <data name="ProviderRefreshServers" xml:space="preserve">
+    <value>Refresh server list</value>
+  </data>
+  <data name="ProviderServersRefreshed" xml:space="preserve">
+    <value>Server list refreshed</value>
+  </data>
 </root>

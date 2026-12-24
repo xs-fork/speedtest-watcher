@@ -39,7 +39,13 @@
 
     @if (SupportsServerChoice)
     {
-        <MudText Typo="Typo.body2" Class="font-weight-bold mb-2">@WebStrings.ProviderServerChoice</MudText>
+        <div class="d-flex flex-wrap align-center justify-space-between gap-2 mb-2">
+            <MudText Typo="Typo.body2" Class="font-weight-bold">@WebStrings.ProviderServerChoice</MudText>
+            <MudButton Variant="Variant.Text" Size="Size.Small" StartIcon="@Icons.Material.Filled.Refresh"
+                       Disabled="_serversLoading" OnClick="@(() => RefreshServersAsync(_provider))">
+                @WebStrings.ProviderRefreshServers
+            </MudButton>
+        </div>
         <div class="sw-option-list mb-4">
             <OptionCard Title="@WebStrings.ProviderServerAuto" Description="@WebStrings.Format(WebStrings.ProviderServerAutoDescription, ProviderTitle)" Icon="@Icons.Material.Filled.AutoAwesome"
                         Active="@(_serverMode == ServerMode.Auto)" OnClick="@(() => _serverMode = ServerMode.Auto)" />
@@ -332,10 +338,26 @@
     {
         if (!ProviderServices.Any(providerService => providerService.Provider == provider && providerService.SupportsServerChoice()) || _servers.ContainsKey(provider)) return;
 
+        await FetchServersAsync(provider, forceRefresh: false);
+    }
+
+    private async Task RefreshServersAsync(SpeedtestProvider provider)
+    {
+        if (!ProviderServices.Any(providerService => providerService.Provider == provider && providerService.SupportsServerChoice())) return;
+
+        var succeeded = await FetchServersAsync(provider, forceRefresh: true);
+        if (succeeded) Snackbar.Add(WebStrings.ProviderServersRefreshed, Severity.Success);
+        else Snackbar.Add(WebStrings.ProviderServerListFailed, Severity.Warning);
+    }
+
+    private async Task<bool> FetchServersAsync(SpeedtestProvider provider, bool forceRefresh)
+    {
         _serversLoading = true;
         StateHasChanged();
 
-        var result = await ProviderOptions.GetServersAsync(provider.ToName());
+        var result = forceRefresh
+            ? await ProviderOptions.RefreshServersAsync(provider.ToName())
+            : await ProviderOptions.GetServersAsync(provider.ToName());
         if (result.Value is { } servers)
         {
             _servers[provider] = ServerLabels.NearestFirst(servers).Select(server => new ServerOption(server.Id, ServerLabels.For(server))).ToList();
@@ -348,6 +370,7 @@
 
         _serversLoading = false;
         StateHasChanged();
+        return result.Succeeded;
     }
 
     private async Task SaveAsync()

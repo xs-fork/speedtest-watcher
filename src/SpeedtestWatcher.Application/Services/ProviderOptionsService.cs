@@ -22,6 +22,11 @@ public sealed class ProviderOptionsService
             ? OperationResult.Ok(servers)
             : OperationResult.Invalid(ApplicationStrings.ProviderInvalid);
 
+    public async Task<OperationResult<IReadOnlyList<ServerInfo>>> RefreshServersAsync(string provider, CancellationToken cancellationToken = default) =>
+        EnumExtensions.TryParse<SpeedtestProvider>(provider, out var chosen) && await _serverLists.RefreshServersAsync(chosen, cancellationToken) is { } servers
+            ? OperationResult.Ok(servers)
+            : OperationResult.Invalid(ApplicationStrings.ProviderInvalid);
+
     public Task<Dictionary<string, List<string>>> GetInterfacesAsync(CancellationToken cancellationToken = default) =>
         _interfaces.GetInterfacesAsync(cancellationToken: cancellationToken);
 }

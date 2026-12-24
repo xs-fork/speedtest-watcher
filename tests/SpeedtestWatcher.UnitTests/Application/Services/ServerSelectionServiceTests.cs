@@ -43,12 +43,38 @@ public class ServerSelectionServiceTests
         Assert.Null(await _serverSelection.SelectAsync(Settings(ServerMode.Random, ServerListMode.Allow, null, []), TestContext.Current.CancellationToken));
     }
 
+    [Fact]
+    public async Task AutomaticRetryFallsBackToNextNearestServersInOrder()
+    {
+        var settings = Settings(ServerMode.Auto, ServerListMode.Allow, null, []);
+        var ct = TestContext.Current.CancellationToken;
+
+        var firstRetry = await _serverSelection.SelectAsync(settings, new HashSet<string>(StringComparer.Ordinal), retryAttempt: 1, ct);
+        Assert.Equal("11", firstRetry);
+
+        var secondRetry = await _serverSelection.SelectAsync(settings, new HashSet<string>(StringComparer.Ordinal) { "11" }, retryAttempt: 2, ct);
+        Assert.Equal("12", secondRetry);
+    }
+
+    [Fact]
+    public async Task RandomRetryAvoidsPreviouslyFailedServers()
+    {
+        var settings = Settings(ServerMode.Random, ServerListMode.Allow, null, ["1", "2"]);
+        var chosen = await _serverSelection.SelectAsync(settings, new HashSet<string>(StringComparer.Ordinal) { "1" }, retryAttempt: 1, TestContext.Current.CancellationToken);
+
+        Assert.Equal("2", chosen);
+    }
+
     private static ProviderSettings Settings(ServerMode mode, ServerListMode listMode, string? pinnedId, IReadOnlyList<string> listed) =>
         new(SpeedtestProvider.Ookla, null, null, mode, listMode, new ServerChoice(pinnedId, listed), new ServerChoice(null, []), []);
 
     private sealed class NearbyServers : IServerListService
     {
         public Task<IReadOnlyList<ServerInfo>?> GetServersAsync(SpeedtestProvider provider, CancellationToken cancellationToken = default) =>
-            Task.FromResult<IReadOnlyList<ServerInfo>?>([new ServerInfo("10", "A"), new ServerInfo("11", "B"), new ServerInfo("12", "C")]);
+            Task.FromResult<IReadOnlyList<ServerInfo>?>([
+                new ServerInfo("12", "C", Distance: 30),
+                new ServerInfo("10", "A", Distance: 5),
+                new ServerInfo("11", "B", Distance: 15)
+            ]);
     }
 }

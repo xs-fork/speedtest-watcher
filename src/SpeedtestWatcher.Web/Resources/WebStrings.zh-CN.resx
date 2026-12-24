@@ -2064,4 +2064,10 @@
   <data name="LayoutChangeLanguage" xml:space="preserve">
     <value>切换语言</value>
   </data>
+  <data name="ProviderRefreshServers" xml:space="preserve">
+    <value>刷新服务器列表</value>
+  </data>
+  <data name="ProviderServersRefreshed" xml:space="preserve">
+    <value>服务器列表已刷新</value>
+  </data>
 </root>

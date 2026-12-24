@@ -36,13 +36,19 @@ internal partial class ServerListService : IServerListService
         _serversDir = options.Value.ServersDirectory;
     }
 
-    public async Task<IReadOnlyList<ServerInfo>?> GetServersAsync(SpeedtestProvider provider, CancellationToken cancellationToken = default)
+    public Task<IReadOnlyList<ServerInfo>?> GetServersAsync(SpeedtestProvider provider, CancellationToken cancellationToken = default) =>
+        LoadServersAsync(provider, forceRefresh: false, cancellationToken);
+
+    public Task<IReadOnlyList<ServerInfo>?> RefreshServersAsync(SpeedtestProvider provider, CancellationToken cancellationToken = default) =>
+        LoadServersAsync(provider, forceRefresh: true, cancellationToken);
+
+    private async Task<IReadOnlyList<ServerInfo>?> LoadServersAsync(SpeedtestProvider provider, bool forceRefresh, CancellationToken cancellationToken)
     {
         if (!_providerServices.TryGetValue(provider, out var providerService) || providerService.Servers is not { } catalog) return null;
 
         var cacheFile = Path.Combine(_serversDir, $"{provider.ToName()}.json");
         var cached = await ReadCacheAsync(cacheFile, provider, cancellationToken);
-        if (cached != null && _time.GetUtcNow().UtcDateTime - File.GetLastWriteTimeUtc(cacheFile) < MaxCacheAge) return cached;
+        if (!forceRefresh && cached != null && _time.GetUtcNow().UtcDateTime - File.GetLastWriteTimeUtc(cacheFile) < MaxCacheAge) return cached;
 
         var downloaded = await DownloadAsync(provider, catalog, cancellationToken);
         if (downloaded == null) return cached ?? [];
