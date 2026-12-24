@@ -87,7 +87,7 @@ public static partial class SettingDefinitions
 
     private static string? ProbeTargets(string value) =>
         value.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries) is { Length: > 0 } parts
-        && parts.All(part => ProbeTarget.Parse(part) != null)
+        && parts.All(part => ProbeTarget.Parse(part, MonitoringSettings.DefaultPort) != null)
             ? null
             : ApplicationStrings.SettingProbeTargetsInvalid;
 

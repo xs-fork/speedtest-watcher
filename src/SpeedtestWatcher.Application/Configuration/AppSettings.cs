@@ -73,7 +73,7 @@ public sealed record AppSettings(
             PreTestChecks: new PreTestCheckSettings(Flag("internetCheckEnabled"), Text("internetCheckUrl"), List("skipIps")),
             Monitoring: new MonitoringSettings(
                 Enabled: Flag("monitoringEnabled"),
-                Targets: ProbeTarget.ParseList(List("monitoringTargets")),
+                Targets: ProbeTarget.ParseList(List("monitoringTargets"), MonitoringSettings.DefaultPort),
                 IntervalSeconds: Whole("monitoringInterval"),
                 RoundsToGoDown: Whole("monitoringRoundsDown"),
                 RoundsToGoUp: Whole("monitoringRoundsUp"),

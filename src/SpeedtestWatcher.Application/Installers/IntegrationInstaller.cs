@@ -21,6 +21,7 @@ public static class IntegrationInstaller
         services.AddScoped<IIntegrationTypeService, InfluxDbIntegrationService>();
         services.AddSingleton<HeartbeatScheduleService>();
         services.AddScoped<IIntegrationDispatchService, IntegrationDispatchService>();
+        services.AddScoped<IIntegrationSeedService, IntegrationSeedService>();
         return services;
     }
 }

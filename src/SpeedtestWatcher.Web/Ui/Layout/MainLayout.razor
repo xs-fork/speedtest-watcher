@@ -1,5 +1,6 @@
 @inherits LayoutComponentBase
 @using System.Data.Common
+@using System.Globalization
 @inject PreferencesService PreferencesService
 @inject CircuitAccessService CircuitAccessService
 @inject SettingsStateService Settings
@@ -57,6 +58,18 @@
             {
                 <AccountMenu Name="@_signedInAs" />
             }
+
+            <MudMenu Icon="@Icons.Material.Filled.Translate" Color="Color.Inherit" Dense="true"
+                     AnchorOrigin="Origin.BottomRight" TransformOrigin="Origin.TopRight"
+                     AriaLabel="@WebStrings.LayoutChangeLanguage">
+                @foreach (var language in SupportedLanguages.All)
+                {
+                    <MudMenuItem Icon="@(CurrentLanguage == language.Code ? Icons.Material.Filled.Check : null)"
+                                 OnClick="@(() => ChangeLanguage(language.Code))">
+                        @language.NativeName
+                    </MudMenuItem>
+                }
+            </MudMenu>
 
             <MudIconButton Icon="@(_isDarkMode ? Icons.Material.Filled.LightMode : Icons.Material.Filled.DarkMode)"
                            Color="Color.Inherit"
@@ -129,6 +142,16 @@
     private bool _disposed;
 
     private bool FullAccess => CircuitAccessService.Level == Access.Full;
+
+    private static string CurrentLanguage => SupportedLanguages.Normalize(CultureInfo.CurrentUICulture.Name);
+
+    private void ChangeLanguage(string code)
+    {
+        if (code == CurrentLanguage) return;
+
+        var returnUrl = "/" + Navigation.ToBaseRelativePath(Navigation.Uri);
+        Navigation.NavigateTo($"/culture/set?culture={Uri.EscapeDataString(code)}&redirectUri={Uri.EscapeDataString(returnUrl)}", forceLoad: true);
+    }
 
     protected override void OnInitialized()
     {

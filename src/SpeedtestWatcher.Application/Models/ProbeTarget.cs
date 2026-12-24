@@ -5,10 +5,31 @@ namespace SpeedtestWatcher.Application.Models;
 
 public sealed record ProbeTarget(string Host, int Port)
 {
-    public static ProbeTarget? Parse(string value)
+    public static ProbeTarget? Parse(string value, int? defaultPort = null)
     {
         var text = value.Trim();
-        if (text.Length == 0) return null;
+        if (text.Length == 0 || text.Contains(' ', StringComparison.Ordinal)) return null;
+
+        if (defaultPort is > 0 and <= 65535)
+        {
+            if (text.StartsWith('[') && text.EndsWith(']'))
+            {
+                var inner = text[1..^1];
+                return inner.Length > 0 && IPAddress.TryParse(inner, out _)
+                    ? new ProbeTarget(inner, defaultPort.Value)
+                    : null;
+            }
+
+            if (!text.Contains(':', StringComparison.Ordinal))
+            {
+                return text.Contains('[', StringComparison.Ordinal) || text.Contains(']', StringComparison.Ordinal)
+                    ? null
+                    : new ProbeTarget(text, defaultPort.Value);
+            }
+
+            if (IPAddress.TryParse(text, out _))
+                return new ProbeTarget(text, defaultPort.Value);
+        }
 
         var separator = text.LastIndexOf(':');
         if (separator <= 0 || separator == text.Length - 1) return null;
@@ -22,8 +43,8 @@ public sealed record ProbeTarget(string Host, int Port)
             : null;
     }
 
-    public static IReadOnlyList<ProbeTarget> ParseList(IEnumerable<string> values) =>
-        [.. values.Select(Parse).OfType<ProbeTarget>()];
+    public static IReadOnlyList<ProbeTarget> ParseList(IEnumerable<string> values, int? defaultPort = null) =>
+        [.. values.Select(value => Parse(value, defaultPort)).OfType<ProbeTarget>()];
 
     public override string ToString() =>
         Host.Contains(':', StringComparison.Ordinal) ? $"[{Host}]:{Port}" : $"{Host}:{Port}";

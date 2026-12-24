@@ -11,6 +11,7 @@ public sealed class StorageService
     private readonly IStorageRepository _storage;
     private readonly ISettingsRepository _settings;
     private readonly IIntegrationRepository _integrations;
+    private readonly IIntegrationSeedService _integrationSeed;
     private readonly IRecommendationRepository _recommendations;
     private readonly ISignInStateService _signIn;
     private readonly ICurrentAccessService _access;
@@ -20,6 +21,7 @@ public sealed class StorageService
         IStorageRepository storage,
         ISettingsRepository settings,
         IIntegrationRepository integrations,
+        IIntegrationSeedService integrationSeed,
         IRecommendationRepository recommendations,
         ISignInStateService signIn,
         ICurrentAccessService access)
@@ -28,6 +30,7 @@ public sealed class StorageService
         _storage = storage;
         _settings = settings;
         _integrations = integrations;
+        _integrationSeed = integrationSeed;
         _recommendations = recommendations;
         _signIn = signIn;
         _access = access;
@@ -58,6 +61,7 @@ public sealed class StorageService
 
         await _settings.ResetToDefaultsAsync(cancellationToken);
         await _integrations.ClearAllAsync(cancellationToken);
+        await _integrationSeed.SeedDefaultsAsync(force: true, cancellationToken);
         await _recommendations.ClearAllAsync(cancellationToken);
         await _signIn.ReloadAsync(cancellationToken);
         return OperationResult.Ok();

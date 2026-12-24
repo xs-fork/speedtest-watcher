@@ -13,3 +13,13 @@ services:
       - ./bin:/app/bin
     environment:
       - PORT=${PORT:-2003}
+      # Optional initial defaults (applied on first start / factory reset; UI/API changes persist):
+      # - DEFAULT_LANGUAGE=zh-CN
+      # - PROBE_TARGETS=223.5.5.5,119.29.29.29,114.114.114.114:53
+      # - OPTIMAL_PING=25
+      # - OPTIMAL_DOWNLOAD=100
+      # - OPTIMAL_UPLOAD=50
+      # - MAX_PACKET_LOSS=1
+      # - MAX_BUFFERBLOAT=50
+      # - DEFAULT_INTEGRATIONS=[{"name":"webhook","displayName":"My Webhook","data":{"url":"https://example.com/hook","send_connection_lost":true}}]
+      # - DEFAULT_INTEGRATIONS_FILE=/app/data/integrations.json

@@ -27,6 +27,7 @@ public sealed class ServiceRegistrationTests : IClassFixture<SignInOffApp>
         typeof(SettingsBackupService),
         typeof(SignInService),
         typeof(IntegrationService),
+        typeof(IIntegrationSeedService),
         typeof(StorageService),
         typeof(VersionService),
         typeof(ProviderOptionsService),

@@ -11,6 +11,15 @@ public sealed class SpeedtestWatcherOptionsSetup : IConfigureOptions<SpeedtestWa
     public const string BinDirectoryVariable = "BIN_DIRECTORY";
     public const string DisableAuthVariable = "DISABLE_AUTH";
     public const string RunTestOnStartupVariable = "RUN_TEST_ON_STARTUP";
+    public const string ProbeTargetsVariable = "PROBE_TARGETS";
+    public const string OptimalPingVariable = "OPTIMAL_PING";
+    public const string OptimalDownloadVariable = "OPTIMAL_DOWNLOAD";
+    public const string OptimalUploadVariable = "OPTIMAL_UPLOAD";
+    public const string MaxPacketLossVariable = "MAX_PACKET_LOSS";
+    public const string MaxBufferbloatVariable = "MAX_BUFFERBLOAT";
+    public const string DefaultIntegrationsVariable = "DEFAULT_INTEGRATIONS";
+    public const string DefaultIntegrationsFileVariable = "DEFAULT_INTEGRATIONS_FILE";
+    public const string DefaultLanguageVariable = "DEFAULT_LANGUAGE";
 
     private readonly IConfiguration _configuration;
 
@@ -33,6 +42,15 @@ public sealed class SpeedtestWatcherOptionsSetup : IConfigureOptions<SpeedtestWa
         options.BinDirectory = Path.GetFullPath(Value(BinDirectoryVariable) ?? options.BinDirectory);
         options.DisableAuth = IsSwitchedOn(Value(DisableAuthVariable));
         options.RunTestOnStartup = IsSwitchedOn(Value(RunTestOnStartupVariable));
+        options.ProbeTargets = Value(ProbeTargetsVariable);
+        options.OptimalPing = Value(OptimalPingVariable);
+        options.OptimalDownload = Value(OptimalDownloadVariable);
+        options.OptimalUpload = Value(OptimalUploadVariable);
+        options.MaxPacketLoss = Value(MaxPacketLossVariable);
+        options.MaxBufferbloat = Value(MaxBufferbloatVariable);
+        options.DefaultIntegrationsJson = Value(DefaultIntegrationsVariable);
+        options.DefaultIntegrationsFile = Value(DefaultIntegrationsFileVariable) is { } file ? Path.GetFullPath(file) : null;
+        options.DefaultLanguage = SupportedLanguages.Normalize(Value(DefaultLanguageVariable));
     }
 
     private string? Value(string variable) =>

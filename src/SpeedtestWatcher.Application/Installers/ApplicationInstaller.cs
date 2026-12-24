@@ -91,5 +91,6 @@ public static class ApplicationInstaller
         await db.Database.MigrateAsync(cancellationToken);
         await db.Database.ExecuteSqlRawAsync("PRAGMA journal_mode = WAL;", cancellationToken);
         await scope.ServiceProvider.GetRequiredService<ISettingsRepository>().InsertDefaultsAsync(cancellationToken);
+        await scope.ServiceProvider.GetRequiredService<IIntegrationSeedService>().SeedDefaultsAsync(cancellationToken: cancellationToken);
     }
 }

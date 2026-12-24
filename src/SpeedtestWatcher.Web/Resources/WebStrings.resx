@@ -1078,7 +1078,7 @@
     <value>A round passes when</value>
   </data>
   <data name="MonitoringRoundPasses" xml:space="preserve">
-    <value>most targets answer within 2 seconds</value>
+    <value>at least one target answers within 2 seconds</value>
   </data>
   <data name="MonitoringRoundsDuringTestLabel" xml:space="preserve">
     <value>Rounds during a speedtest</value>
@@ -2057,5 +2057,11 @@
   </data>
   <data name="IntegrationExampleMessageThreadId" xml:space="preserve">
     <value>Message Thread ID (optional, for forum topics)</value>
+  </data>
+  <data name="DisplayLanguage" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="LayoutChangeLanguage" xml:space="preserve">
+    <value>Change language</value>
   </data>
 </root>

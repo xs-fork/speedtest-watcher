@@ -121,6 +121,15 @@ Most configuration is stored in the SQLite database and managed through the brow
 | `RUN_TEST_ON_STARTUP` | — | Set to `true` to run a test 5 seconds after the app starts |
 | `DATA_DIRECTORY` | `data` in the working directory | Folder for the database, sign-in keys and cached server lists. The Docker image mounts a volume at `/app/data`, so leave it unset there |
 | `BIN_DIRECTORY` | `bin` in the working directory | Folder the speedtest command-line tools are downloaded to. The Docker image mounts a volume at `/app/bin`, so leave it unset there |
+| `PROBE_TARGETS` | `1.1.1.1:443,8.8.8.8:443,9.9.9.9:443` | Initial default host or `host:port` list for connection monitoring and bufferbloat sampling (comma-separated; port defaults to `443` when omitted). Applied on first start or factory reset; changes made in the UI or API are persisted in SQLite and take effect immediately |
+| `DEFAULT_LANGUAGE` | `en` | Default UI language (`en` or `zh-CN`; `zh` is also accepted). Users can switch language in the top bar or **Settings → Display**, and their choice is persisted in a browser cookie |
+| `OPTIMAL_PING` | `25` | Initial default optimal ping target in ms (applied on first start or factory reset; UI/API changes persist) |
+| `OPTIMAL_DOWNLOAD` | `100` | Initial default optimal download speed target in Mbps (applied on first start or factory reset; UI/API changes persist) |
+| `OPTIMAL_UPLOAD` | `50` | Initial default optimal upload speed target in Mbps (applied on first start or factory reset; UI/API changes persist) |
+| `MAX_PACKET_LOSS` | `none` | Initial default maximum acceptable packet loss percentage (optional; applied on first start or factory reset) |
+| `MAX_BUFFERBLOAT` | `none` | Initial default maximum acceptable bufferbloat in ms (optional; applied on first start or factory reset) |
+| `DEFAULT_INTEGRATIONS` | — | Initial default integrations as a JSON array (e.g. `[{"name":"webhook","displayName":"My Webhook","data":{"url":"https://example.com/hook"}}]`). Seeded once on first start (or factory reset) so later edits or deletions in the UI persist across container restarts |
+| `DEFAULT_INTEGRATIONS_FILE` | — | Path to a JSON file containing the same array as `DEFAULT_INTEGRATIONS`. Takes precedence over `DEFAULT_INTEGRATIONS` when set |
 
 ### Sign-in (OIDC)
 

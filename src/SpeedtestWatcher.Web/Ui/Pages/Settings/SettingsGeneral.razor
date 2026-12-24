@@ -1,7 +1,9 @@
 @using System.Data.Common
 @using System.Globalization
+@using Microsoft.Extensions.Options
 @inject RecommendationService Recommendations
 @inject SettingsStateService Settings
+@inject IOptions<SpeedtestWatcherOptions> Options
 @inject ISnackbar Snackbar
 
 <MudGrid Spacing="4">
@@ -78,15 +80,15 @@
 
         <SurfaceCard Icon="@Icons.Material.Filled.Router" Title="@WebStrings.GeneralProbeTargetsTitle"
                      Description="@WebStrings.Format(WebStrings.GeneralProbeTargetsDescription, ProjectInfo.Name)">
-            <MudTextField @bind-Value="_probeTargets" Label="@WebStrings.GeneralProbeTargets" Placeholder="@MonitoringSettings.DefaultTargets"
+            <MudTextField @bind-Value="_probeTargets" Label="@WebStrings.GeneralProbeTargets" Placeholder="@DefaultProbeTargets"
                           Variant="Variant.Outlined" Margin="Margin.Dense" Immediate="true"
                           Error="@(!ProbeTargetsValid)" ErrorText="@WebStrings.GeneralProbeTargetsInvalid"
                           HelperText="@WebStrings.GeneralProbeTargetsHelp" Class="mb-2" />
 
             <div class="d-flex flex-wrap justify-space-between align-center gap-2">
                 <MudButton Variant="Variant.Text" Size="Size.Small" StartIcon="@Icons.Material.Filled.Restore"
-                           Disabled="@(_probeTargets == MonitoringSettings.DefaultTargets)"
-                           OnClick="@(() => _probeTargets = MonitoringSettings.DefaultTargets)">
+                           Disabled="@(_probeTargets == DefaultProbeTargets)"
+                           OnClick="@(() => _probeTargets = DefaultProbeTargets)">
                     @WebStrings.GeneralResetProbeTargets
                 </MudButton>
                 <MudButton Variant="Variant.Filled" Color="Color.Primary"
@@ -117,6 +119,8 @@
 
     private PreTestCheckSettings Checks => Settings.Current.PreTestChecks;
 
+    private string DefaultProbeTargets => Options.Value.EffectiveProbeTargets;
+
     private bool OptimalDirty =>
         Differs(_optPing, Targets.Ping)
         || Differs(_optDownload, Targets.Download)
@@ -131,7 +135,7 @@
     private IReadOnlyList<string> ProbeTargetList =>
         [.. _probeTargets.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)];
 
-    private bool ProbeTargetsValid => ProbeTargetList.Count > 0 && ProbeTargetList.All(target => ProbeTarget.Parse(target) != null);
+    private bool ProbeTargetsValid => ProbeTargetList.Count > 0 && ProbeTargetList.All(target => ProbeTarget.Parse(target, MonitoringSettings.DefaultPort) != null);
 
     private bool ProbeTargetsDirty => _probeTargets != string.Join(", ", Settings.Current.Monitoring.Targets);
 
@@ -201,7 +205,9 @@
 
     private async Task SaveProbeTargetsAsync()
     {
-        var result = await Settings.SaveAsync(("monitoringTargets", string.Join(",", ProbeTargetList)));
+        var normalized = ProbeTargetList.Select(target => ProbeTarget.Parse(target, MonitoringSettings.DefaultPort)!.ToString()).ToList();
+        var result = await Settings.SaveAsync(("monitoringTargets", string.Join(",", normalized)));
+        if (result.Succeeded) _probeTargets = string.Join(", ", normalized);
         ShowSaveResult(result, WebStrings.GeneralProbeTargetsSaved);
     }
 

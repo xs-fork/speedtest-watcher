@@ -1,0 +1,303 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AuthenticationRequired" xml:space="preserve">
+    <value>需要登录认证</value>
+  </data>
+  <data name="ListAnd" xml:space="preserve">
+    <value>{0} 和 {1}</value>
+  </data>
+  <data name="DurationOneSecond" xml:space="preserve">
+    <value>1 秒</value>
+  </data>
+  <data name="DurationSeconds" xml:space="preserve">
+    <value>{0} 秒</value>
+  </data>
+  <data name="DurationOneMinute" xml:space="preserve">
+    <value>1 分钟</value>
+  </data>
+  <data name="DurationMinutes" xml:space="preserve">
+    <value>{0} 分钟</value>
+  </data>
+  <data name="DurationOneHour" xml:space="preserve">
+    <value>1 小时</value>
+  </data>
+  <data name="DurationHours" xml:space="preserve">
+    <value>{0} 小时</value>
+  </data>
+  <data name="DurationOneDay" xml:space="preserve">
+    <value>1 天</value>
+  </data>
+  <data name="DurationDays" xml:space="preserve">
+    <value>{0} 天</value>
+  </data>
+  <data name="TargetPing" xml:space="preserve">
+    <value>延迟</value>
+  </data>
+  <data name="TargetDownload" xml:space="preserve">
+    <value>下载</value>
+  </data>
+  <data name="TargetUpload" xml:space="preserve">
+    <value>上传</value>
+  </data>
+  <data name="TargetPacketLoss" xml:space="preserve">
+    <value>丢包率</value>
+  </data>
+  <data name="TargetBufferbloat" xml:space="preserve">
+    <value>缓冲膨胀</value>
+  </data>
+  <data name="SettingValueRequired" xml:space="preserve">
+    <value>需要提供新的配置值</value>
+  </data>
+  <data name="SettingNumberNeeded" xml:space="preserve">
+    <value>此项需要输入数字</value>
+  </data>
+  <data name="SettingUrlNeeded" xml:space="preserve">
+    <value>此项需要输入有效的 URL</value>
+  </data>
+  <data name="SettingInvalidProvider" xml:space="preserve">
+    <value>需要提供有效的测速提供商</value>
+  </data>
+  <data name="SettingInvalidServerMode" xml:space="preserve">
+    <value>需要提供有效的服务器选择模式</value>
+  </data>
+  <data name="SettingInvalidServerListMode" xml:space="preserve">
+    <value>需要提供有效的服务器列表模式</value>
+  </data>
+  <data name="SettingInvalidChartRange" xml:space="preserve">
+    <value>需要提供有效的图表时间范围</value>
+  </data>
+  <data name="SettingInvalidDateFormat" xml:space="preserve">
+    <value>需要提供有效的日期格式</value>
+  </data>
+  <data name="SettingInvalidVisitorAccess" xml:space="preserve">
+    <value>需要提供有效的访客权限级别</value>
+  </data>
+  <data name="SettingServerIdsInvalid" xml:space="preserve">
+    <value>服务器 ID 需为逗号分隔的数字</value>
+  </data>
+  <data name="SettingBooleanNeeded" xml:space="preserve">
+    <value>此项需要输入布尔值</value>
+  </data>
+  <data name="SettingProbeTargetsInvalid" xml:space="preserve">
+    <value>探测目标需为逗号分隔的主机或 host:port（不填端口时默认为 443）</value>
+  </data>
+  <data name="SettingIperf3ServersInvalid" xml:space="preserve">
+    <value>iperf3 服务器需为逗号分隔的 host:port</value>
+  </data>
+  <data name="SettingSecondsRange" xml:space="preserve">
+    <value>秒数需介于 {0} 到 {1} 之间</value>
+  </data>
+  <data name="SettingRoundsRange" xml:space="preserve">
+    <value>轮数需介于 1 到 {0} 之间</value>
+  </data>
+  <data name="SettingSkipIpsInvalid" xml:space="preserve">
+    <value>跳过列表需为逗号分隔的 IP 地址</value>
+  </data>
+  <data name="SettingRetentionRange" xml:space="preserve">
+    <value>留存天数需介于 0 到 {0} 之间</value>
+  </data>
+  <data name="SettingCronInvalid" xml:space="preserve">
+    <value>需要提供有效的 Cron 表达式</value>
+  </data>
+  <data name="SettingsOnSecurityTab" xml:space="preserve">
+    <value>登录相关配置请在“安全”标签页中修改</value>
+  </data>
+  <data name="SettingsOnlySignIn" xml:space="preserve">
+    <value>“安全”标签页仅可修改登录相关配置</value>
+  </data>
+  <data name="SettingsNoChanges" xml:space="preserve">
+    <value>请至少提供一项需要修改的配置</value>
+  </data>
+  <data name="SettingsUnknownKey" xml:space="preserve">
+    <value>不存在名为 {0} 的配置项</value>
+  </data>
+  <data name="IntegrationNotFound" xml:space="preserve">
+    <value>未找到该集成</value>
+  </data>
+  <data name="IntegrationUnknownType" xml:space="preserve">
+    <value>{0} 不是已知的集成类型</value>
+  </data>
+  <data name="IntegrationUnknownSetting" xml:space="preserve">
+    <value>{0} 不是集成 {1} 的有效配置项</value>
+  </data>
+  <data name="IntegrationFieldRequired" xml:space="preserve">
+    <value>{0} 为必填项</value>
+  </data>
+  <data name="IntegrationFieldBoolean" xml:space="preserve">
+    <value>{0} 必须为 true 或 false</value>
+  </data>
+  <data name="IntegrationFieldNumber" xml:space="preserve">
+    <value>{0} 必须为整数</value>
+  </data>
+  <data name="IntegrationFieldText" xml:space="preserve">
+    <value>{0} 必须为文本</value>
+  </data>
+  <data name="IntegrationFieldTooLong" xml:space="preserve">
+    <value>{0} 最多允许 {1} 个字符</value>
+  </data>
+  <data name="IntegrationFieldFormat" xml:space="preserve">
+    <value>{0} 格式不正确</value>
+  </data>
+  <data name="IntegrationSettingsUnreadable" xml:space="preserve">
+    <value>无法读取集成配置</value>
+  </data>
+  <data name="IntegrationUnreachable" xml:space="preserve">
+    <value>无法连接到 {0}：{1}</value>
+  </data>
+  <data name="IntegrationTimeout" xml:space="preserve">
+    <value>{0} 在 {1:F0} 秒内未响应</value>
+  </data>
+  <data name="IntegrationAnswered" xml:space="preserve">
+    <value>{0} 返回了 HTTP {1}</value>
+  </data>
+  <data name="IntegrationAnsweredWithReply" xml:space="preserve">
+    <value>{0} 返回了 HTTP {1}：{2}</value>
+  </data>
+  <data name="AppriseServerUrlMissing" xml:space="preserve">
+    <value>缺少服务器 URL</value>
+  </data>
+  <data name="AppriseUrlsOrKey" xml:space="preserve">
+    <value>请只填写 Apprise URL 或配置 Key 之一，不要同时填写</value>
+  </data>
+  <data name="AppriseNoValidUrls" xml:space="preserve">
+    <value>Apprise 未找到有效的推送 URL</value>
+  </data>
+  <data name="AppriseNoConfiguration" xml:space="preserve">
+    <value>Apprise 中不存在 Key 为 {0} 的配置</value>
+  </data>
+  <data name="AppriseNothingTagged" xml:space="preserve">
+    <value>Apprise 中没有带标签 {0} 的通知目标</value>
+  </data>
+  <data name="AppriseNothingUntagged" xml:space="preserve">
+    <value>Apprise 中没有未加标签的通知目标，请添加标签或填写 all 以选择通知范围</value>
+  </data>
+  <data name="WebhookUrlMissing" xml:space="preserve">
+    <value>缺少 Webhook URL</value>
+  </data>
+  <data name="HealthchecksUrlMissing" xml:space="preserve">
+    <value>缺少 Ping URL</value>
+  </data>
+  <data name="InfluxDbDestinationMissing" xml:space="preserve">
+    <value>缺少 URL、Organization 或 Bucket</value>
+  </data>
+  <data name="InfluxDbNoBucket" xml:space="preserve">
+    <value>InfluxDB 的 {1} 中不存在名为 {0} 的 Bucket</value>
+  </data>
+  <data name="GotifySettingsMissing" xml:space="preserve">
+    <value>缺少服务器 URL 或 App Token</value>
+  </data>
+  <data name="NtfyTopicMissing" xml:space="preserve">
+    <value>缺少 Topic</value>
+  </data>
+  <data name="PushoverSettingsMissing" xml:space="preserve">
+    <value>缺少 API Token 或 User Key</value>
+  </data>
+  <data name="TelegramSettingsMissing" xml:space="preserve">
+    <value>缺少 Bot Token 或 Chat ID</value>
+  </data>
+  <data name="LatencyRange1Hour" xml:space="preserve">
+    <value>1 小时</value>
+  </data>
+  <data name="LatencyRange6Hours" xml:space="preserve">
+    <value>6 小时</value>
+  </data>
+  <data name="LatencyRange24Hours" xml:space="preserve">
+    <value>24 小时</value>
+  </data>
+  <data name="LatencyRange7Days" xml:space="preserve">
+    <value>7 天</value>
+  </data>
+  <data name="LatencyRange30Days" xml:space="preserve">
+    <value>30 天</value>
+  </data>
+  <data name="OutageNotFound" xml:space="preserve">
+    <value>未找到该断网记录</value>
+  </data>
+  <data name="OoklaDescription" xml:space="preserve">
+    <value>拥有全球服务器网络的主流测速服务</value>
+  </data>
+  <data name="LibreSpeedDescription" xml:space="preserve">
+    <value>开源、支持自托管的测速工具</value>
+  </data>
+  <data name="CloudflareDescription" xml:space="preserve">
+    <value>基于 CDN 网络的快速测速</value>
+  </data>
+  <data name="Iperf3Description" xml:space="preserve">
+    <value>针对你自建的 iperf3 服务器进行测速</value>
+  </data>
+  <data name="ProviderInvalid" xml:space="preserve">
+    <value>无效的测速提供商</value>
+  </data>
+  <data name="RecommendationsNotFound" xml:space="preserve">
+    <value>暂无推荐值</value>
+  </data>
+  <data name="SignInProviderUrlInvalid" xml:space="preserve">
+    <value>身份提供商 URL 必须为完整的 http(s) 地址</value>
+  </data>
+  <data name="SignInIncomplete" xml:space="preserve">
+    <value>启用登录需要填写身份提供商 URL 和 Client ID</value>
+  </data>
+  <data name="OidcProviderAnswered" xml:space="preserve">
+    <value>访问 {1} 时提供商返回了 {0}，请检查提供商 URL。</value>
+  </data>
+  <data name="OidcNotDiscoveryDocument" xml:space="preserve">
+    <value>{0} 不是有效的 OpenID Connect 发现文档，请检查提供商 URL。</value>
+  </data>
+  <data name="OidcUnreadable" xml:space="preserve">
+    <value>无法读取 {0}：{1}</value>
+  </data>
+  <data name="PauseTooLong" xml:space="preserve">
+    <value>测速最多可暂停 {0:0} 小时；如需更长时间，请选择无限期暂停。</value>
+  </data>
+  <data name="SpeedtestNotFound" xml:space="preserve">
+    <value>未找到该测速记录</value>
+  </data>
+  <data name="NoDataProvided" xml:space="preserve">
+    <value>未提供任何数据</value>
+  </data>
+  <data name="DataBackupUnknownVersion" xml:space="preserve">
+    <value>此备份由更新版本的 {0} 生成</value>
+  </data>
+  <data name="SpeedtestMissingCreated" xml:space="preserve">
+    <value>每条测速结果都必须包含创建时间</value>
+  </data>
+  <data name="SpeedtestAlreadyRunning" xml:space="preserve">
+    <value>当前已有测速正在进行</value>
+  </data>
+  <data name="NoProviderSelected" xml:space="preserve">
+    <value>尚未选择测速提供商</value>
+  </data>
+  <data name="NoIperf3ServersConfigured" xml:space="preserve">
+    <value>尚未配置 iperf3 服务器，请在“提供商”标签页中添加。</value>
+  </data>
+  <data name="Iperf3ServerUnreachable" xml:space="preserve">
+    <value>无法连接到 iperf3 服务器 {0}，请检查主机地址、端口和防火墙。</value>
+  </data>
+  <data name="Iperf3ServerRefused" xml:space="preserve">
+    <value>iperf3 服务器 {0} 拒绝了连接，请确认目标端已运行 iperf3 -s。</value>
+  </data>
+  <data name="Iperf3ServerBusy" xml:space="preserve">
+    <value>iperf3 服务器 {0} 正在执行其他测速，请稍后再试。</value>
+  </data>
+  <data name="SpeedtestsPaused" xml:space="preserve">
+    <value>测速已暂停</value>
+  </data>
+  <data name="StatisticsUnknownTimeZone" xml:space="preserve">
+    <value>服务器不识别时区 {0}，请使用 IANA 时区名称（如 Asia/Shanghai）。</value>
+  </data>
+  <data name="StatisticsFailedInPeriod" xml:space="preserve">
+    <value>该时段内有 {0} 次失败</value>
+  </data>
+</root>

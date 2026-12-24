@@ -1,3 +1,4 @@
+using System.Globalization;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication.OpenIdConnect;
 using Microsoft.AspNetCore.Authorization;
@@ -5,6 +6,7 @@ using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.DataProtection.KeyManagement;
 using Microsoft.AspNetCore.DataProtection.Repositories;
 using Microsoft.AspNetCore.HttpOverrides;
+using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
 using MudBlazor.Services;
@@ -84,6 +86,17 @@ public static class WebInstaller
 
     public static IServiceCollection AddWebUi(this IServiceCollection services)
     {
+        services.AddLocalization();
+        services.AddOptions<RequestLocalizationOptions>()
+            .Configure<IOptions<SpeedtestWatcherOptions>>((localization, appOptions) =>
+            {
+                var supported = SupportedLanguages.All.Select(language => new CultureInfo(language.Code)).ToList();
+                localization.DefaultRequestCulture = new RequestCulture(SupportedLanguages.Normalize(appOptions.Value.DefaultLanguage));
+                localization.SupportedCultures = supported;
+                localization.SupportedUICultures = supported;
+                localization.RequestCultureProviders = [new CookieRequestCultureProvider()];
+            });
+
         services.AddRazorComponents().AddInteractiveServerComponents();
         services.AddMudServices();
 

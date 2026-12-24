@@ -49,6 +49,15 @@ public abstract class TestApp : WebApplicationFactory<Program>, IAsyncLifetime
         builder.UseSetting(SpeedtestWatcherOptionsSetup.BinDirectoryVariable, Path.Combine(_root, "bin"));
         builder.UseSetting(SpeedtestWatcherOptionsSetup.DisableAuthVariable, "false");
         builder.UseSetting(SpeedtestWatcherOptionsSetup.RunTestOnStartupVariable, "false");
+        builder.UseSetting(SpeedtestWatcherOptionsSetup.ProbeTargetsVariable, "");
+        builder.UseSetting(SpeedtestWatcherOptionsSetup.OptimalPingVariable, "");
+        builder.UseSetting(SpeedtestWatcherOptionsSetup.OptimalDownloadVariable, "");
+        builder.UseSetting(SpeedtestWatcherOptionsSetup.OptimalUploadVariable, "");
+        builder.UseSetting(SpeedtestWatcherOptionsSetup.MaxPacketLossVariable, "");
+        builder.UseSetting(SpeedtestWatcherOptionsSetup.MaxBufferbloatVariable, "");
+        builder.UseSetting(SpeedtestWatcherOptionsSetup.DefaultIntegrationsVariable, "");
+        builder.UseSetting(SpeedtestWatcherOptionsSetup.DefaultIntegrationsFileVariable, "");
+        builder.UseSetting(SpeedtestWatcherOptionsSetup.DefaultLanguageVariable, "en");
         builder.UseDefaultServiceProvider(options =>
         {
             options.ValidateOnBuild = true;

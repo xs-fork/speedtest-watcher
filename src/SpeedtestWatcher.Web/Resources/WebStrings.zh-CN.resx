@@ -1,0 +1,2067 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TryAgain" xml:space="preserve">
+    <value>重试</value>
+  </data>
+  <data name="StateViewNothingToShow" xml:space="preserve">
+    <value>暂无内容。</value>
+  </data>
+  <data name="SignIn" xml:space="preserve">
+    <value>登录</value>
+  </data>
+  <data name="Paused" xml:space="preserve">
+    <value>已暂停</value>
+  </data>
+  <data name="DashboardTitle" xml:space="preserve">
+    <value>仪表盘</value>
+  </data>
+  <data name="HistoryTitle" xml:space="preserve">
+    <value>历史记录</value>
+  </data>
+  <data name="UptimeTitle" xml:space="preserve">
+    <value>在线率</value>
+  </data>
+  <data name="SettingsTitle" xml:space="preserve">
+    <value>设置</value>
+  </data>
+  <data name="LayoutToggleNavigation" xml:space="preserve">
+    <value>切换导航栏</value>
+  </data>
+  <data name="LayoutToggleTheme" xml:space="preserve">
+    <value>切换主题</value>
+  </data>
+  <data name="Offline" xml:space="preserve">
+    <value>离线</value>
+  </data>
+  <data name="LayoutSignInRequired" xml:space="preserve">
+    <value>需要登录</value>
+  </data>
+  <data name="LayoutInstanceProtected" xml:space="preserve">
+    <value>此 {0} 实例受访问保护，请登录后继续。</value>
+  </data>
+  <data name="LayoutLoadFailedTitle" xml:space="preserve">
+    <value>无法加载 {0}</value>
+  </data>
+  <data name="LayoutLoadFailedDescription" xml:space="preserve">
+    <value>无法读取设置和测速结果，请重试。</value>
+  </data>
+  <data name="LayoutPageErrorTitle" xml:space="preserve">
+    <value>出现了一些问题</value>
+  </data>
+  <data name="LayoutPageErrorDescription" xml:space="preserve">
+    <value>当前页面未能完成操作，请重试。</value>
+  </data>
+  <data name="LayoutTestSkipped" xml:space="preserve">
+    <value>测速已跳过：{0}</value>
+  </data>
+  <data name="LayoutTestComplete" xml:space="preserve">
+    <value>测速完成：↓ {0:F1} Mbps  ↑ {1:F1} Mbps</value>
+  </data>
+  <data name="AccountMenuLabel" xml:space="preserve">
+    <value>账号</value>
+  </data>
+  <data name="AccountMenuSignedInAs" xml:space="preserve">
+    <value>当前登录</value>
+  </data>
+  <data name="SignOut" xml:space="preserve">
+    <value>退出登录</value>
+  </data>
+  <data name="UpdateAvailableVersion" xml:space="preserve">
+    <value>有可用更新：v{0}</value>
+  </data>
+  <data name="UpdateNoticeLabel" xml:space="preserve">
+    <value>有可用更新</value>
+  </data>
+  <data name="RunTestButton" xml:space="preserve">
+    <value>立即测速</value>
+  </data>
+  <data name="RunTestRunning" xml:space="preserve">
+    <value>测速中...</value>
+  </data>
+  <data name="RunTestOnServer" xml:space="preserve">
+    <value>指定服务器测速</value>
+  </data>
+  <data name="RunTestPausedTooltip" xml:space="preserve">
+    <value>测速已暂停，请在“设置”中恢复。</value>
+  </data>
+  <data name="RunTestRunningTooltip" xml:space="preserve">
+    <value>测速正在进行</value>
+  </data>
+  <data name="RunTestStartTooltip" xml:space="preserve">
+    <value>开始测速</value>
+  </data>
+  <data name="SpeedtestStarted" xml:space="preserve">
+    <value>测速已开始</value>
+  </data>
+  <data name="RunTestCantStart" xml:space="preserve">
+    <value>当前无法启动测速</value>
+  </data>
+  <data name="RunTestOnServerDialogTitle" xml:space="preserve">
+    <value>在指定服务器上测速</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="PacketLoss" xml:space="preserve">
+    <value>丢包率</value>
+  </data>
+  <data name="Bufferbloat" xml:space="preserve">
+    <value>缓冲膨胀</value>
+  </data>
+  <data name="BufferbloatDown" xml:space="preserve">
+    <value>下载缓冲膨胀</value>
+  </data>
+  <data name="BufferbloatUp" xml:space="preserve">
+    <value>上传缓冲膨胀</value>
+  </data>
+  <data name="ChartCardExpand" xml:space="preserve">
+    <value>展开 {0}</value>
+  </data>
+  <data name="ExportResults" xml:space="preserve">
+    <value>测速结果</value>
+  </data>
+  <data name="ExportShownResults" xml:space="preserve">
+    <value>当前筛选结果</value>
+  </data>
+  <data name="ExportSelectedResults" xml:space="preserve">
+    <value>已选结果</value>
+  </data>
+  <data name="AllResults" xml:space="preserve">
+    <value>全部结果</value>
+  </data>
+  <data name="ExportFormat" xml:space="preserve">
+    <value>格式</value>
+  </data>
+  <data name="ExportCsvDescription" xml:space="preserve">
+    <value>可用电子表格软件打开</value>
+  </data>
+  <data name="ExportJsonDescription" xml:space="preserve">
+    <value>可用于重新导入</value>
+  </data>
+  <data name="ExportExporting" xml:space="preserve">
+    <value>导出中...</value>
+  </data>
+  <data name="ExportButton" xml:space="preserve">
+    <value>导出</value>
+  </data>
+  <data name="ExportCounting" xml:space="preserve">
+    <value>统计中...</value>
+  </data>
+  <data name="ExportCountFailed" xml:space="preserve">
+    <value>无法统计结果数量</value>
+  </data>
+  <data name="ExportMatchingFilters" xml:space="preserve">
+    <value>符合当前筛选条件的共 {0}</value>
+  </data>
+  <data name="ExportNoFilters" xml:space="preserve">
+    <value>未应用筛选条件，共 {0}</value>
+  </data>
+  <data name="ExportSelectFirst" xml:space="preserve">
+    <value>请先在列表中选择结果</value>
+  </data>
+  <data name="SelectedCount" xml:space="preserve">
+    <value>已选 {0} 项</value>
+  </data>
+  <data name="ExportFailed" xml:space="preserve">
+    <value>无法导出结果</value>
+  </data>
+  <data name="Exported" xml:space="preserve">
+    <value>已导出 {0}</value>
+  </data>
+  <data name="ExportOneResult" xml:space="preserve">
+    <value>1 条结果</value>
+  </data>
+  <data name="ExportResultCount" xml:space="preserve">
+    <value>{0} 条结果</value>
+  </data>
+  <data name="RunWithServerIntro" xml:space="preserve">
+    <value>仅针对此处选择的服务器执行一次测速，不会修改你已保存的服务器配置。</value>
+  </data>
+  <data name="Server" xml:space="preserve">
+    <value>服务器</value>
+  </data>
+  <data name="ServerId" xml:space="preserve">
+    <value>服务器 ID</value>
+  </data>
+  <data name="ServerIdPlaceholder" xml:space="preserve">
+    <value>例如 12345</value>
+  </data>
+  <data name="ServerIdInvalid" xml:space="preserve">
+    <value>服务器 ID 必须为数字</value>
+  </data>
+  <data name="RunWithServerServerIdHelp" xml:space="preserve">
+    <value>或直接输入未在列表中的服务器 ID</value>
+  </data>
+  <data name="RunWithServerRun" xml:space="preserve">
+    <value>开始测速</value>
+  </data>
+  <data name="LoadingServers" xml:space="preserve">
+    <value>正在加载服务器列表...</value>
+  </data>
+  <data name="RunWithServerListFailed" xml:space="preserve">
+    <value>无法加载服务器列表，请在下方手动输入服务器 ID。</value>
+  </data>
+  <data name="NearestServersFirst" xml:space="preserve">
+    <value>按距离由近到远排序</value>
+  </data>
+  <data name="RunWithServerFailed" xml:space="preserve">
+    <value>无法启动测速</value>
+  </data>
+  <data name="TestDetailSkippedTitle" xml:space="preserve">
+    <value>测速已跳过</value>
+  </data>
+  <data name="TestDetailFailedTitle" xml:space="preserve">
+    <value>测速失败</value>
+  </data>
+  <data name="TestDetailTitle" xml:space="preserve">
+    <value>测速结果</value>
+  </data>
+  <data name="TestDetailSkipped" xml:space="preserve">
+    <value>此测速在执行前被跳过。</value>
+  </data>
+  <data name="TestDetailFailedHint" xml:space="preserve">
+    <value>请检查此问题是否频繁发生。</value>
+  </data>
+  <data name="TestDetailErrorDetails" xml:space="preserve">
+    <value>错误详情</value>
+  </data>
+  <data name="DownloadSpeed" xml:space="preserve">
+    <value>下载速度</value>
+  </data>
+  <data name="UploadUnit" xml:space="preserve">
+    <value>{0} 上传</value>
+  </data>
+  <data name="PingMs" xml:space="preserve">
+    <value>ms 延迟</value>
+  </data>
+  <data name="PingMsWithJitter" xml:space="preserve">
+    <value>ms 延迟 (±{0:F1})</value>
+  </data>
+  <data name="TestDetailDuration" xml:space="preserve">
+    <value>秒耗时</value>
+  </data>
+  <data name="TestDetailDataUsed" xml:space="preserve">
+    <value>消耗流量</value>
+  </data>
+  <data name="TestDetailLatency" xml:space="preserve">
+    <value>延迟</value>
+  </data>
+  <data name="TestDetailLatencyIdle" xml:space="preserve">
+    <value>空闲 {0:F0} ms</value>
+  </data>
+  <data name="TestDetailLatencyIdleAndWorst" xml:space="preserve">
+    <value>空闲 {0:F0} ms，满载峰值 {1:F0} ms</value>
+  </data>
+  <data name="TestDetailPublicIp" xml:space="preserve">
+    <value>公网 IP</value>
+  </data>
+  <data name="TestDetailMissedTargets" xml:space="preserve">
+    <value>未达标项</value>
+  </data>
+  <data name="TestDetailTime" xml:space="preserve">
+    <value>时间</value>
+  </data>
+  <data name="TestDetailStarted" xml:space="preserve">
+    <value>触发方式</value>
+  </data>
+  <data name="TestDetailStartedManually" xml:space="preserve">
+    <value>手动触发</value>
+  </data>
+  <data name="TestDetailStartedAutomatically" xml:space="preserve">
+    <value>定时自动</value>
+  </data>
+  <data name="TestDetailResult" xml:space="preserve">
+    <value>结果链接</value>
+  </data>
+  <data name="TestDetailViewOnSpeedtestNet" xml:space="preserve">
+    <value>在 Speedtest.net 查看</value>
+  </data>
+  <data name="TestDetailDelete" xml:space="preserve">
+    <value>删除记录</value>
+  </data>
+  <data name="TestDetailDeleteFailed" xml:space="preserve">
+    <value>无法删除该测速记录</value>
+  </data>
+  <data name="TestDetailDeleted" xml:space="preserve">
+    <value>测速记录已删除</value>
+  </data>
+  <data name="NotFoundPageTitle" xml:space="preserve">
+    <value>页面未找到</value>
+  </data>
+  <data name="NotFoundTitle" xml:space="preserve">
+    <value>找不到页面</value>
+  </data>
+  <data name="NotFoundDescription" xml:space="preserve">
+    <value>你访问的页面不存在或已被移动。</value>
+  </data>
+  <data name="NotFoundGoToDashboard" xml:space="preserve">
+    <value>返回仪表盘</value>
+  </data>
+  <data name="SettingsReadOnlySubtitle" xml:space="preserve">
+    <value>当前实例为只读模式，显示偏好保存在此浏览器中。</value>
+  </data>
+  <data name="SettingsReadOnlySignIn" xml:space="preserve">
+    <value>登录后即可修改调度、提供商、集成与存储配置。</value>
+  </data>
+  <data name="SettingsSubtitle" xml:space="preserve">
+    <value>配置测速频率与方式、达标阈值以及通知告警渠道。</value>
+  </data>
+  <data name="SettingsTabGeneral" xml:space="preserve">
+    <value>常规</value>
+  </data>
+  <data name="SettingsTabSchedule" xml:space="preserve">
+    <value>调度</value>
+  </data>
+  <data name="SettingsTabProvider" xml:space="preserve">
+    <value>提供商</value>
+  </data>
+  <data name="SettingsTabDisplay" xml:space="preserve">
+    <value>显示</value>
+  </data>
+  <data name="SettingsTabMonitoring" xml:space="preserve">
+    <value>监控</value>
+  </data>
+  <data name="SettingsTabIntegrations" xml:space="preserve">
+    <value>集成</value>
+  </data>
+  <data name="SettingsTabSecurity" xml:space="preserve">
+    <value>安全</value>
+  </data>
+  <data name="SettingsTabStorage" xml:space="preserve">
+    <value>存储</value>
+  </data>
+  <data name="SettingsTabAbout" xml:space="preserve">
+    <value>关于</value>
+  </data>
+  <data name="Download" xml:space="preserve">
+    <value>下载</value>
+  </data>
+  <data name="Upload" xml:space="preserve">
+    <value>上传</value>
+  </data>
+  <data name="Ping" xml:space="preserve">
+    <value>延迟</value>
+  </data>
+  <data name="Jitter" xml:space="preserve">
+    <value>抖动</value>
+  </data>
+  <data name="Average" xml:space="preserve">
+    <value>平均值</value>
+  </data>
+  <data name="Resume" xml:space="preserve">
+    <value>恢复</value>
+  </data>
+  <data name="ResumeFailed" xml:space="preserve">
+    <value>无法恢复测速</value>
+  </data>
+  <data name="Resumed" xml:space="preserve">
+    <value>测速已恢复</value>
+  </data>
+  <data name="DashboardFrom" xml:space="preserve">
+    <value>开始</value>
+  </data>
+  <data name="DashboardTo" xml:space="preserve">
+    <value>结束</value>
+  </data>
+  <data name="DashboardRange24Hours" xml:space="preserve">
+    <value>24小时</value>
+  </data>
+  <data name="SevenDays" xml:space="preserve">
+    <value>7 天</value>
+  </data>
+  <data name="ThirtyDays" xml:space="preserve">
+    <value>30 天</value>
+  </data>
+  <data name="Custom" xml:space="preserve">
+    <value>自定义</value>
+  </data>
+  <data name="PausedNotice" xml:space="preserve">
+    <value>测速当前已暂停。</value>
+  </data>
+  <data name="DashboardNoTests" xml:space="preserve">
+    <value>所选时间段内没有测速记录。</value>
+  </data>
+  <data name="DashboardLoadFailed" xml:space="preserve">
+    <value>无法加载该时间段的统计数据。</value>
+  </data>
+  <data name="DashboardTestsRun" xml:space="preserve">
+    <value>次测速</value>
+  </data>
+  <data name="DashboardPerTest" xml:space="preserve">
+    <value>每次测速</value>
+  </data>
+  <data name="DashboardDataUsed" xml:space="preserve">
+    <value>消耗流量</value>
+  </data>
+  <data name="DashboardLatestTest" xml:space="preserve">
+    <value>最近一次测速</value>
+  </data>
+  <data name="DashboardAverage" xml:space="preserve">
+    <value>平均</value>
+  </data>
+  <data name="DashboardAveragePing" xml:space="preserve">
+    <value>平均延迟</value>
+  </data>
+  <data name="DashboardAveragePingWithJitter" xml:space="preserve">
+    <value>平均延迟，抖动 {0:F1} ms</value>
+  </data>
+  <data name="DashboardRange" xml:space="preserve">
+    <value>范围</value>
+  </data>
+  <data name="DashboardRangeValue" xml:space="preserve">
+    <value>{0} – {1}</value>
+  </data>
+  <data name="DashboardMaxDetail" xml:space="preserve">
+    <value>最高 {0}</value>
+  </data>
+  <data name="DashboardJitterDetail" xml:space="preserve">
+    <value>±{0:F1} 抖动</value>
+  </data>
+  <data name="DashboardConsistency" xml:space="preserve">
+    <value>稳定性</value>
+  </data>
+  <data name="DashboardConsistencyValue" xml:space="preserve">
+    <value>{0:F0}%，±{1}</value>
+  </data>
+  <data name="DashboardLatency" xml:space="preserve">
+    <value>延迟</value>
+  </data>
+  <data name="DashboardUnderLoad" xml:space="preserve">
+    <value>满载延迟</value>
+  </data>
+  <data name="DashboardUnderLoadDescription" xml:space="preserve">
+    <value>测速占满带宽时线路响应变慢的幅度，低于 30 ms 为佳。</value>
+  </data>
+  <data name="DashboardUnderLoadDownload" xml:space="preserve">
+    <value>下载</value>
+  </data>
+  <data name="DashboardUnderLoadUpload" xml:space="preserve">
+    <value>上传</value>
+  </data>
+  <data name="DashboardPacketLoss" xml:space="preserve">
+    <value>丢包率</value>
+  </data>
+  <data name="DashboardTests" xml:space="preserve">
+    <value>测速统计</value>
+  </data>
+  <data name="DashboardTestsDescription" xml:space="preserve">
+    <value>所选时间段内的汇总。</value>
+  </data>
+  <data name="DashboardFailedCount" xml:space="preserve">
+    <value>{0} 次失败</value>
+  </data>
+  <data name="DashboardNoneFailed" xml:space="preserve">
+    <value>无失败</value>
+  </data>
+  <data name="DashboardUptimePercent" xml:space="preserve">
+    <value>在线率 {0:F2}%</value>
+  </data>
+  <data name="DashboardNoTestsYet" xml:space="preserve">
+    <value>暂无测速记录。</value>
+  </data>
+  <data name="DashboardLatestSkipped" xml:space="preserve">
+    <value>已跳过 — {0}</value>
+  </data>
+  <data name="MetYourTargets" xml:space="preserve">
+    <value>已达标</value>
+  </data>
+  <data name="MissedYourTargets" xml:space="preserve">
+    <value>未达标</value>
+  </data>
+  <data name="DashboardDownloadChart" xml:space="preserve">
+    <value>下载速度</value>
+  </data>
+  <data name="DashboardUploadChart" xml:space="preserve">
+    <value>上传速度</value>
+  </data>
+  <data name="DashboardByTimeOfDay" xml:space="preserve">
+    <value>分时段均值</value>
+  </data>
+  <data name="DashboardByTimeOfDayDescription" xml:space="preserve">
+    <value>所选时间段内按一天中各小时统计的平均值。</value>
+  </data>
+  <data name="DashboardHourAm" xml:space="preserve">
+    <value>上午{0}点</value>
+  </data>
+  <data name="DashboardHourPm" xml:space="preserve">
+    <value>下午{0}点</value>
+  </data>
+  <data name="DashboardOneTest" xml:space="preserve">
+    <value>1 次测速</value>
+  </data>
+  <data name="DashboardTestCount" xml:space="preserve">
+    <value>{0} 次测速</value>
+  </data>
+  <data name="DashboardFailedTests" xml:space="preserve">
+    <value>失败的测速</value>
+  </data>
+  <data name="DashboardFailedInPeriod" xml:space="preserve">
+    <value>该时段内有 {0} 次失败</value>
+  </data>
+  <data name="StatusCompleted" xml:space="preserve">
+    <value>已完成</value>
+  </data>
+  <data name="StatusFailed" xml:space="preserve">
+    <value>失败</value>
+  </data>
+  <data name="StatusSkipped" xml:space="preserve">
+    <value>已跳过</value>
+  </data>
+  <data name="HistoryDownloadTooltip" xml:space="preserve">
+    <value>下载速度影响网页浏览和文件下载体验，数值越高，接收数据越快。</value>
+  </data>
+  <data name="HistoryUploadTooltip" xml:space="preserve">
+    <value>上传速度影响视频会议、云备份和发送文件的速度，数值越高，发送数据越快。</value>
+  </data>
+  <data name="HistoryPingTooltip" xml:space="preserve">
+    <value>延迟（Ping）反映服务器响应速度，越低越好；抖动（Jitter）反映延迟波动幅度，越低越稳定。</value>
+  </data>
+  <data name="HistoryRecentTests" xml:space="preserve">
+    <value>最近测速</value>
+  </data>
+  <data name="HistoryFilterStatus" xml:space="preserve">
+    <value>状态</value>
+  </data>
+  <data name="HistoryFilterStartedBy" xml:space="preserve">
+    <value>触发方式</value>
+  </data>
+  <data name="HistoryFilterTargets" xml:space="preserve">
+    <value>达标情况</value>
+  </data>
+  <data name="HistoryStartedByAnything" xml:space="preserve">
+    <value>全部</value>
+  </data>
+  <data name="HistoryStartedBySchedule" xml:space="preserve">
+    <value>定时计划</value>
+  </data>
+  <data name="HistoryStartedByHand" xml:space="preserve">
+    <value>手动触发</value>
+  </data>
+  <data name="HistoryTargetsAny" xml:space="preserve">
+    <value>全部结果</value>
+  </data>
+  <data name="HistoryTargetsMet" xml:space="preserve">
+    <value>已达标</value>
+  </data>
+  <data name="HistoryTargetsMissed" xml:space="preserve">
+    <value>未达标</value>
+  </data>
+  <data name="HistoryStopSelecting" xml:space="preserve">
+    <value>退出选择</value>
+  </data>
+  <data name="HistorySelectResults" xml:space="preserve">
+    <value>选择结果</value>
+  </data>
+  <data name="HistorySelectAllShown" xml:space="preserve">
+    <value>全选当前显示</value>
+  </data>
+  <data name="HistoryClearSelection" xml:space="preserve">
+    <value>清空</value>
+  </data>
+  <data name="HistoryNoMatches" xml:space="preserve">
+    <value>没有符合筛选条件的记录。</value>
+  </data>
+  <data name="HistoryNoTests" xml:space="preserve">
+    <value>暂无测速记录，点击上方 {0} 开始第一次测速。</value>
+  </data>
+  <data name="HistoryLoadMoreFailed" xml:space="preserve">
+    <value>无法加载更多测速记录。</value>
+  </data>
+  <data name="HistoryNoMoreTests" xml:space="preserve">
+    <value>没有更多测速记录</value>
+  </data>
+  <data name="HistoryBackToTop" xml:space="preserve">
+    <value>回到顶部</value>
+  </data>
+  <data name="HistoryFilteredLoadFailed" xml:space="preserve">
+    <value>无法加载符合当前筛选条件的记录。</value>
+  </data>
+  <data name="HistoryLoadFailed" xml:space="preserve">
+    <value>无法加载测速记录。</value>
+  </data>
+  <data name="HistoryExportDialogTitle" xml:space="preserve">
+    <value>导出结果</value>
+  </data>
+  <data name="HistoryTargetPing" xml:space="preserve">
+    <value>延迟 {0} ms</value>
+  </data>
+  <data name="HistoryTargetDownload" xml:space="preserve">
+    <value>下载 {0:F1} {1}</value>
+  </data>
+  <data name="HistoryTargetUpload" xml:space="preserve">
+    <value>上传 {0:F1} {1}</value>
+  </data>
+  <data name="HistoryMissedTargetsList" xml:space="preserve">
+    <value>未达标：{0}</value>
+  </data>
+  <data name="HistoryDownloadSpeedLastTest" xml:space="preserve">
+    <value>下载速度 · 上次测速 {0}</value>
+  </data>
+  <data name="HistoryToday" xml:space="preserve">
+    <value>今天</value>
+  </data>
+  <data name="HistoryYesterday" xml:space="preserve">
+    <value>昨天</value>
+  </data>
+  <data name="HistoryTestDetailsDialogTitle" xml:space="preserve">
+    <value>测速详情</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="UptimeSubtitle" xml:space="preserve">
+    <value>连接监控记录的线路断网与在线情况。</value>
+  </data>
+  <data name="UptimeMonitoringOff" xml:space="preserve">
+    <value>连接监控当前已关闭，请在“设置 → 监控”中开启。</value>
+  </data>
+  <data name="UptimeConnection" xml:space="preserve">
+    <value>连接状态</value>
+  </data>
+  <data name="UptimeConnectionDescription" xml:space="preserve">
+    <value>监控每 {0} 探测一次。在线率仅统计程序运行监控的时段，重启不计为在线或断网。</value>
+  </data>
+  <data name="UptimeLastOutage" xml:space="preserve">
+    <value>上次断网</value>
+  </data>
+  <data name="UptimeDownLast30Days" xml:space="preserve">
+    <value>近 30 天断网时长</value>
+  </data>
+  <data name="UptimeOutagesLast30Days" xml:space="preserve">
+    <value>近 30 天断网次数</value>
+  </data>
+  <data name="UptimeNoOutageInAYear" xml:space="preserve">
+    <value>近一年无断网</value>
+  </data>
+  <data name="UptimeDownFor" xml:space="preserve">
+    <value>已断网 {0}，始于 {1}。</value>
+  </data>
+  <data name="UptimeLatency" xml:space="preserve">
+    <value>连接延迟</value>
+  </data>
+  <data name="UptimeLatencyDescription" xml:space="preserve">
+    <value>最快响应探测目标的耗时。各轮次会聚合为时间槽均值，30 天数据也可清晰展示。</value>
+  </data>
+  <data name="UptimeNoRounds" xml:space="preserve">
+    <value>该时间段内暂无探测记录。</value>
+  </data>
+  <data name="UptimeAnswerTime" xml:space="preserve">
+    <value>响应耗时</value>
+  </data>
+  <data name="UptimeKeyAnswered" xml:space="preserve">
+    <value>正常响应</value>
+  </data>
+  <data name="UptimeKeySomeFailed" xml:space="preserve">
+    <value>部分轮次失败</value>
+  </data>
+  <data name="UptimeKeyNoAnswer" xml:space="preserve">
+    <value>无响应</value>
+  </data>
+  <data name="UptimeKeyTesting" xml:space="preserve">
+    <value>测速进行中</value>
+  </data>
+  <data name="UptimeLastYear" xml:space="preserve">
+    <value>近一年概览</value>
+  </data>
+  <data name="UptimeKeyNoOutage" xml:space="preserve">
+    <value>无断网</value>
+  </data>
+  <data name="UptimeKeyHoursDown" xml:space="preserve">
+    <value>断网数小时</value>
+  </data>
+  <data name="UptimeOutages" xml:space="preserve">
+    <value>断网记录</value>
+  </data>
+  <data name="UptimeNoOutages" xml:space="preserve">
+    <value>暂无断网记录。</value>
+  </data>
+  <data name="UptimeStarted" xml:space="preserve">
+    <value>开始时间</value>
+  </data>
+  <data name="UptimeEnded" xml:space="preserve">
+    <value>结束时间</value>
+  </data>
+  <data name="UptimeDownForColumn" xml:space="preserve">
+    <value>持续时长</value>
+  </data>
+  <data name="UptimeRemove" xml:space="preserve">
+    <value>移除</value>
+  </data>
+  <data name="UptimeStillDown" xml:space="preserve">
+    <value>仍处于断网</value>
+  </data>
+  <data name="UptimeDeleteOutageLabel" xml:space="preserve">
+    <value>删除始于 {0:u} 的断网记录</value>
+  </data>
+  <data name="UptimeTypical" xml:space="preserve">
+    <value>典型值 {0:F0} ms</value>
+  </data>
+  <data name="UptimeFailedRound" xml:space="preserve">
+    <value>{0} 轮失败</value>
+  </data>
+  <data name="UptimeFailedRounds" xml:space="preserve">
+    <value>{0} 轮失败</value>
+  </data>
+  <data name="UptimeSlotNoAnswer" xml:space="preserve">
+    <value>无响应</value>
+  </data>
+  <data name="UptimeSlotRound" xml:space="preserve">
+    <value>{0} 轮</value>
+  </data>
+  <data name="UptimeSlotRounds" xml:space="preserve">
+    <value>{0} 轮</value>
+  </data>
+  <data name="UptimeSlotFailed" xml:space="preserve">
+    <value>{0} 次失败</value>
+  </data>
+  <data name="UptimeSlotDuringTest" xml:space="preserve">
+    <value>其中 {0} 次在测速期间</value>
+  </data>
+  <data name="Uptime24Hours" xml:space="preserve">
+    <value>24 小时</value>
+  </data>
+  <data name="UptimeOnline" xml:space="preserve">
+    <value>在线</value>
+  </data>
+  <data name="UptimeUnknown" xml:space="preserve">
+    <value>未知</value>
+  </data>
+  <data name="UptimeSince" xml:space="preserve">
+    <value>自 {0} 起</value>
+  </data>
+  <data name="UptimeNoRoundsYet" xml:space="preserve">
+    <value>尚无探测记录</value>
+  </data>
+  <data name="UptimeDayNoOutages" xml:space="preserve">
+    <value>{0:d MMM yyyy}：无断网</value>
+  </data>
+  <data name="UptimeDayOneOutage" xml:space="preserve">
+    <value>{0:d MMM yyyy}：{1} 次断网，共 {2}</value>
+  </data>
+  <data name="UptimeDayOutages" xml:space="preserve">
+    <value>{0:d MMM yyyy}：{1} 次断网，共 {2}</value>
+  </data>
+  <data name="UptimeDeleteTitle" xml:space="preserve">
+    <value>删除此断网记录？</value>
+  </data>
+  <data name="UptimeDeleteMessage" xml:space="preserve">
+    <value>删除后将不再计入在线率统计，此操作无法撤销。</value>
+  </data>
+  <data name="UptimeDeleteFailed" xml:space="preserve">
+    <value>无法删除该断网记录</value>
+  </data>
+  <data name="UptimeDeleted" xml:space="preserve">
+    <value>断网记录已删除</value>
+  </data>
+  <data name="Saving" xml:space="preserve">
+    <value>保存中...</value>
+  </data>
+  <data name="EnterHttpUrl" xml:space="preserve">
+    <value>请输入完整的 http(s) URL</value>
+  </data>
+  <data name="PingTargetLabel" xml:space="preserve">
+    <value>延迟 (ms)</value>
+  </data>
+  <data name="DownloadTargetLabel" xml:space="preserve">
+    <value>下载 (Mbps)</value>
+  </data>
+  <data name="UploadTargetLabel" xml:space="preserve">
+    <value>上传 (Mbps)</value>
+  </data>
+  <data name="OoklaTermsOfService" xml:space="preserve">
+    <value>Ookla 服务条款</value>
+  </data>
+  <data name="OoklaEula" xml:space="preserve">
+    <value>Ookla 最终用户许可协议</value>
+  </data>
+  <data name="OoklaPrivacyPolicy" xml:space="preserve">
+    <value>Ookla 隐私政策</value>
+  </data>
+  <data name="WelcomePageTitle" xml:space="preserve">
+    <value>欢迎</value>
+  </data>
+  <data name="WelcomeStep" xml:space="preserve">
+    <value>第 {0} 步，共 {1} 步</value>
+  </data>
+  <data name="WelcomeTitle" xml:space="preserve">
+    <value>欢迎使用 {0}！</value>
+  </data>
+  <data name="WelcomeIntro" xml:space="preserve">
+    <value>让我们完成 {0} 的初始配置，只需片刻即可完成。</value>
+  </data>
+  <data name="WelcomeProviderTitle" xml:space="preserve">
+    <value>选择测速提供商</value>
+  </data>
+  <data name="WelcomeProviderDescription" xml:space="preserve">
+    <value>所选提供商将用于执行测速，你之后可以随时在“设置”中更改。</value>
+  </data>
+  <data name="WelcomeTargetsTitle" xml:space="preserve">
+    <value>设置理想目标值</value>
+  </data>
+  <data name="WelcomeTargetsDescription" xml:space="preserve">
+    <value>输入宽带套餐的签约速率，测速结果将据此进行颜色标注和达标判定。</value>
+  </data>
+  <data name="WelcomeTermsTitle" xml:space="preserve">
+    <value>接受 Ookla 条款</value>
+  </data>
+  <data name="WelcomeTermsDescription" xml:space="preserve">
+    <value>Ookla 要求先接受其相关条款，{0} 才能使用它运行测速。</value>
+  </data>
+  <data name="WelcomeAcceptTerms" xml:space="preserve">
+    <value>我已阅读并接受上述条款</value>
+  </data>
+  <data name="WelcomeBack" xml:space="preserve">
+    <value>上一步</value>
+  </data>
+  <data name="WelcomeDone" xml:space="preserve">
+    <value>完成</value>
+  </data>
+  <data name="WelcomeContinue" xml:space="preserve">
+    <value>继续</value>
+  </data>
+  <data name="WelcomeFinished" xml:space="preserve">
+    <value>{0} 已配置完成，将按默认每小时一次的计划运行测速。</value>
+  </data>
+  <data name="AboutChangelog" xml:space="preserve">
+    <value>更新日志</value>
+  </data>
+  <data name="AboutUpdateCheckFailed" xml:space="preserve">
+    <value>无法检查更新。</value>
+  </data>
+  <data name="AboutDescription" xml:space="preserve">
+    <value>一款自托管网络测速管理工具，定期测试网络连接并记录历史结果，帮助你持续监控宽带质量。</value>
+  </data>
+  <data name="AboutLinks" xml:space="preserve">
+    <value>相关链接</value>
+  </data>
+  <data name="AboutReleases" xml:space="preserve">
+    <value>发布版本</value>
+  </data>
+  <data name="AboutReportIssue" xml:space="preserve">
+    <value>反馈问题</value>
+  </data>
+  <data name="AboutSponsor" xml:space="preserve">
+    <value>赞助支持</value>
+  </data>
+  <data name="DisplayTitle" xml:space="preserve">
+    <value>显示偏好</value>
+  </data>
+  <data name="DisplayDescription" xml:space="preserve">
+    <value>时间格式、速率单位与语言保存在当前浏览器中；其余设置对所有使用此实例的用户生效。</value>
+  </data>
+  <data name="DisplayTimeFormat" xml:space="preserve">
+    <value>时间格式</value>
+  </data>
+  <data name="Display24Hour" xml:space="preserve">
+    <value>24 小时制</value>
+  </data>
+  <data name="Display24HourDescription" xml:space="preserve">
+    <value>例如显示为 14:30</value>
+  </data>
+  <data name="Display12Hour" xml:space="preserve">
+    <value>12 小时制</value>
+  </data>
+  <data name="Display12HourDescription" xml:space="preserve">
+    <value>例如显示为 2:30 PM</value>
+  </data>
+  <data name="DisplaySpeedUnit" xml:space="preserve">
+    <value>速率单位</value>
+  </data>
+  <data name="DisplayMbpsDescription" xml:space="preserve">
+    <value>兆比特每秒（Mbps）— 标准测速单位</value>
+  </data>
+  <data name="DisplayMBytesDescription" xml:space="preserve">
+    <value>兆字节每秒（MB/s）— 浏览器与下载工具常用单位</value>
+  </data>
+  <data name="DisplayDateFormat" xml:space="preserve">
+    <value>日期格式</value>
+  </data>
+  <data name="DisplayDashboardCharts" xml:space="preserve">
+    <value>仪表盘图表</value>
+  </data>
+  <data name="DisplayStartAtZero" xml:space="preserve">
+    <value>图表纵轴从 0 开始</value>
+  </data>
+  <data name="DisplayStartAtZeroDescription" xml:space="preserve">
+    <value>关闭时会自动缩放至实际数据范围</value>
+  </data>
+  <data name="DisplayDayFirst" xml:space="preserve">
+    <value>日在前</value>
+  </data>
+  <data name="DisplayMonthFirst" xml:space="preserve">
+    <value>月在前</value>
+  </data>
+  <data name="DisplayYearFirst" xml:space="preserve">
+    <value>年在前</value>
+  </data>
+  <data name="DisplayLast24Hours" xml:space="preserve">
+    <value>最近 24 小时</value>
+  </data>
+  <data name="DisplayLast24HoursDescription" xml:space="preserve">
+    <value>打开仪表盘时默认显示今日结果</value>
+  </data>
+  <data name="DisplayLast7Days" xml:space="preserve">
+    <value>最近 7 天</value>
+  </data>
+  <data name="DisplayLast7DaysDescription" xml:space="preserve">
+    <value>一周的测速结果</value>
+  </data>
+  <data name="DisplayLast30Days" xml:space="preserve">
+    <value>最近 30 天</value>
+  </data>
+  <data name="DisplayLast30DaysDescription" xml:space="preserve">
+    <value>一个月的测速结果</value>
+  </data>
+  <data name="DisplayPreferencesSaved" xml:space="preserve">
+    <value>偏好设置已保存</value>
+  </data>
+  <data name="DisplaySettingsSaved" xml:space="preserve">
+    <value>显示设置已保存</value>
+  </data>
+  <data name="GeneralTargetsTitle" xml:space="preserve">
+    <value>理想目标值</value>
+  </data>
+  <data name="GeneralTargetsDescription" xml:space="preserve">
+    <value>你的宽带签约速率。测速结果会据此标注颜色并判定是否健康，未达标时集成可发送告警。</value>
+  </data>
+  <data name="GeneralMaximums" xml:space="preserve">
+    <value>可选上限</value>
+  </data>
+  <data name="GeneralMaximumsDescription" xml:space="preserve">
+    <value>仅当测速包含对应指标时才参与判定，不提供该指标的提供商不会误判未达标。留空表示不限制。</value>
+  </data>
+  <data name="GeneralMaxPacketLoss" xml:space="preserve">
+    <value>最大丢包率 (%)</value>
+  </data>
+  <data name="GeneralMaxPacketLossHelp" xml:space="preserve">
+    <value>仅 Ookla 与 iperf3 会测量丢包率</value>
+  </data>
+  <data name="GeneralMaxBufferbloat" xml:space="preserve">
+    <value>最大缓冲膨胀 (ms)</value>
+  </data>
+  <data name="GeneralMaxBufferbloatHelp" xml:space="preserve">
+    <value>同时适用于下载和上传，低于 30 ms 为佳</value>
+  </data>
+  <data name="GeneralSaveTargets" xml:space="preserve">
+    <value>保存目标值</value>
+  </data>
+  <data name="GeneralUseRecommended" xml:space="preserve">
+    <value>使用推荐值</value>
+  </data>
+  <data name="GeneralRecommendationsFailed" xml:space="preserve">
+    <value>无法加载推荐值。</value>
+  </data>
+  <data name="GeneralRecommendationsLater" xml:space="preserve">
+    <value>至少完成 10 次测速后将显示推荐值。</value>
+  </data>
+  <data name="GeneralChecksTitle" xml:space="preserve">
+    <value>测速前检查</value>
+  </data>
+  <data name="GeneralChecksDescription" xml:space="preserve">
+    <value>在每次测速开始前执行的检查，未执行的测速会记录为“已跳过”。</value>
+  </data>
+  <data name="GeneralCheckConnection" xml:space="preserve">
+    <value>先检查网络连接</value>
+  </data>
+  <data name="GeneralCheckConnectionDescription" xml:space="preserve">
+    <value>断网时跳过测速，而不是记录为失败</value>
+  </data>
+  <data name="GeneralCheckUrl" xml:space="preserve">
+    <value>检查 URL</value>
+  </data>
+  <data name="GeneralCheckUrlHelp" xml:space="preserve">
+    <value>需返回当前公网 IP 地址，用于和下方跳过列表比对</value>
+  </data>
+  <data name="GeneralSkipIps" xml:space="preserve">
+    <value>当公网 IP 为以下地址时跳过测速</value>
+  </data>
+  <data name="GeneralSkipIpsHelp" xml:space="preserve">
+    <value>以逗号分隔，适合开启 VPN 或备用线路时使用。留空表示始终测速。</value>
+  </data>
+  <data name="GeneralSaveChecks" xml:space="preserve">
+    <value>保存检查设置</value>
+  </data>
+  <data name="GeneralProbeTargetsTitle" xml:space="preserve">
+    <value>探测目标</value>
+  </data>
+  <data name="GeneralProbeTargetsDescription" xml:space="preserve">
+    <value>{0} 用于建立 TCP 连接的主机列表。连接监控用它们判断线路是否在线，每次测速也会用它们测量缓冲膨胀。</value>
+  </data>
+  <data name="GeneralProbeTargets" xml:space="preserve">
+    <value>探测目标</value>
+  </data>
+  <data name="GeneralProbeTargetsInvalid" xml:space="preserve">
+    <value>每个目标需为 host 或 host:port（不填端口时默认为 443）</value>
+  </data>
+  <data name="GeneralProbeTargetsHelp" xml:space="preserve">
+    <value>以逗号分隔（未指定端口时默认使用 443）。建议至少填 3 个：只填 1 个时单次抖动就会被误判为断网。</value>
+  </data>
+  <data name="GeneralResetProbeTargets" xml:space="preserve">
+    <value>恢复默认</value>
+  </data>
+  <data name="GeneralSaveProbeTargets" xml:space="preserve">
+    <value>保存目标</value>
+  </data>
+  <data name="GeneralTargetsSaved" xml:space="preserve">
+    <value>理想目标值已保存</value>
+  </data>
+  <data name="GeneralChecksSaved" xml:space="preserve">
+    <value>测速前检查已保存</value>
+  </data>
+  <data name="GeneralProbeTargetsSaved" xml:space="preserve">
+    <value>探测目标已保存</value>
+  </data>
+  <data name="GeneralRecommended" xml:space="preserve">
+    <value>推荐值：{0} {1}</value>
+  </data>
+  <data name="MonitoringTitle" xml:space="preserve">
+    <value>连接监控</value>
+  </data>
+  <data name="MonitoringDescription" xml:space="preserve">
+    <value>按较短间隔向各探测目标发起 TCP 连接，即使当前没有运行测速也能准确记录断网起止时间。相同目标也会用于测速期间的缓冲膨胀测量。</value>
+  </data>
+  <data name="MonitoringWatch" xml:space="preserve">
+    <value>监控网络连接</value>
+  </data>
+  <data name="MonitoringWatchDescription" xml:space="preserve">
+    <value>关闭后不再记录断网和在线率，但缓冲膨胀测量仍会使用下方目标。</value>
+  </data>
+  <data name="MonitoringProbing" xml:space="preserve">
+    <value>当前探测目标：{0}。由于缓冲膨胀测量也会使用它们，目标列表位于 {1}。</value>
+  </data>
+  <data name="MonitoringTargetsLink" xml:space="preserve">
+    <value>设置 → 常规</value>
+  </data>
+  <data name="MonitoringInterval" xml:space="preserve">
+    <value>探测间隔（秒）</value>
+  </data>
+  <data name="MonitoringIntervalHelp" xml:space="preserve">
+    <value>介于 {0} 到 {1} 秒之间</value>
+  </data>
+  <data name="MonitoringRoundsDown" xml:space="preserve">
+    <value>判定断网所需连续失败轮数</value>
+  </data>
+  <data name="MonitoringRoundsUp" xml:space="preserve">
+    <value>判定恢复所需连续成功轮数</value>
+  </data>
+  <data name="MonitoringTestAfterReconnect" xml:space="preserve">
+    <value>重连后自动测速</value>
+  </data>
+  <data name="MonitoringTestAfterReconnectDescription" xml:space="preserve">
+    <value>线路恢复后自动运行一次测速，每小时最多触发一次</value>
+  </data>
+  <data name="MonitoringSave" xml:space="preserve">
+    <value>保存监控设置</value>
+  </data>
+  <data name="MonitoringStoredTitle" xml:space="preserve">
+    <value>数据存储说明</value>
+  </data>
+  <data name="MonitoringStoredDescription" xml:space="preserve">
+    <value>探测轮次记录保留 30 天用于延迟历史图表；断网记录与测速结果留存周期一致。</value>
+  </data>
+  <data name="MonitoringRoundPassesLabel" xml:space="preserve">
+    <value>单轮通过条件</value>
+  </data>
+  <data name="MonitoringRoundPasses" xml:space="preserve">
+    <value>至少有一个目标在 2 秒内响应</value>
+  </data>
+  <data name="MonitoringRoundsDuringTestLabel" xml:space="preserve">
+    <value>测速期间的探测</value>
+  </data>
+  <data name="MonitoringRoundsDuringTest" xml:space="preserve">
+    <value>计入延迟记录，但绝不触发断网判定</value>
+  </data>
+  <data name="MonitoringUptimeCountsLabel" xml:space="preserve">
+    <value>在线率统计范围</value>
+  </data>
+  <data name="MonitoringUptimeCounts" xml:space="preserve">
+    <value>仅统计应用处于监控状态的时段</value>
+  </data>
+  <data name="MonitoringBufferbloatSampled" xml:space="preserve">
+    <value>每次测速前后自动采样，无论是否开启监控</value>
+  </data>
+  <data name="MonitoringRestartNote" xml:space="preserve">
+    <value>应用重启或容器停止既不计为在线也不计为断网，因此停机一周不会被误算为离线一周。</value>
+  </data>
+  <data name="MonitoringSeeUptime" xml:space="preserve">
+    <value>查看在线率页面</value>
+  </data>
+  <data name="MonitoringNoTargets" xml:space="preserve">
+    <value>无（尚未配置探测目标）</value>
+  </data>
+  <data name="MonitoringDownHint" xml:space="preserve">
+    <value>约无响应 {0} 后开始记录断网</value>
+  </data>
+  <data name="MonitoringSaved" xml:space="preserve">
+    <value>监控设置已保存</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="ScheduleTitle" xml:space="preserve">
+    <value>测速计划</value>
+  </data>
+  <data name="ScheduleRegularTitle" xml:space="preserve">
+    <value>常规计划</value>
+  </data>
+  <data name="ScheduleDescription" xml:space="preserve">
+    <value>{0} 自动运行测速的频率。开启“不健康计划”后，当最近一次测速未达标时会自动切换为更高频率。Cron 表达式按 UTC 时间计算。</value>
+  </data>
+  <data name="ScheduleCustomDescription" xml:space="preserve">
+    <value>自定义 Cron 表达式</value>
+  </data>
+  <data name="ScheduleCronExpression" xml:space="preserve">
+    <value>Cron 表达式</value>
+  </data>
+  <data name="ScheduleCronInvalid" xml:space="preserve">
+    <value>无效的 Cron 表达式</value>
+  </data>
+  <data name="ScheduleNextTest" xml:space="preserve">
+    <value>下次测速：{0}</value>
+  </data>
+  <data name="ScheduleMonthlyData" xml:space="preserve">
+    <value>按近期网速估算每月约消耗 {0}</value>
+  </data>
+  <data name="ScheduleCronHelp" xml:space="preserve">
+    <value>Cron 语法帮助</value>
+  </data>
+  <data name="ScheduleOffset" xml:space="preserve">
+    <value>对两个计划启用随机偏移</value>
+  </data>
+  <data name="ScheduleOffsetDescription" xml:space="preserve">
+    <value>每次测速略微延迟启动：最多延迟 5 分钟，且不超过相邻测速间隔的四分之一</value>
+  </data>
+  <data name="ScheduleSave" xml:space="preserve">
+    <value>保存计划</value>
+  </data>
+  <data name="ScheduleUnhealthyTitle" xml:space="preserve">
+    <value>不健康计划</value>
+  </data>
+  <data name="ScheduleUnhealthyOffNote" xml:space="preserve">
+    <value>已关闭，将始终使用常规计划。</value>
+  </data>
+  <data name="ScheduleFirstTestAfterMiss" xml:space="preserve">
+    <value>未达标后的首次复测：{0}</value>
+  </data>
+  <data name="ScheduleHourlyData" xml:space="preserve">
+    <value>按近期网速估算，此频率每小时约消耗 {0}，直到测速再次达标为止。</value>
+  </data>
+  <data name="SchedulePauseTitle" xml:space="preserve">
+    <value>暂停测速</value>
+  </data>
+  <data name="SchedulePauseDescription" xml:space="preserve">
+    <value>临时停止自动测速。</value>
+  </data>
+  <data name="ScheduleResumeTests" xml:space="preserve">
+    <value>恢复测速</value>
+  </data>
+  <data name="SchedulePauseCustom" xml:space="preserve">
+    <value>自定义时长</value>
+  </data>
+  <data name="SchedulePauseCustomDescription" xml:space="preserve">
+    <value>暂停指定小时数</value>
+  </data>
+  <data name="SchedulePauseHours" xml:space="preserve">
+    <value>小时数</value>
+  </data>
+  <data name="SchedulePauseHoursInvalid" xml:space="preserve">
+    <value>请输入大于 0 且不超过 {0:0} 的小时数</value>
+  </data>
+  <data name="SchedulePauseHoursHelp" xml:space="preserve">
+    <value>最长 30 天，如需更久请选择无限期暂停。</value>
+  </data>
+  <data name="SchedulePauseTests" xml:space="preserve">
+    <value>暂停测速</value>
+  </data>
+  <data name="ScheduleEvery30Minutes" xml:space="preserve">
+    <value>每 30 分钟</value>
+  </data>
+  <data name="ScheduleEvery3Hours" xml:space="preserve">
+    <value>每 3 小时</value>
+  </data>
+  <data name="ScheduleEvery3HoursDescription" xml:space="preserve">
+    <value>每天 8 次</value>
+  </data>
+  <data name="ScheduleEvery6Hours" xml:space="preserve">
+    <value>每 6 小时</value>
+  </data>
+  <data name="ScheduleEvery6HoursDescription" xml:space="preserve">
+    <value>每天 4 次</value>
+  </data>
+  <data name="ScheduleEvery15Minutes" xml:space="preserve">
+    <value>每 15 分钟</value>
+  </data>
+  <data name="ScheduleEvery15MinutesDescription" xml:space="preserve">
+    <value>对异常线路进行最密集的跟踪</value>
+  </data>
+  <data name="ScheduleEvery30MinutesDescription" xml:space="preserve">
+    <value>常规每小时频率的两倍</value>
+  </data>
+  <data name="ScheduleEveryHour" xml:space="preserve">
+    <value>每小时</value>
+  </data>
+  <data name="ScheduleEveryHourDescription" xml:space="preserve">
+    <value>仅在常规计划间隔更长时有意义</value>
+  </data>
+  <data name="ScheduleEveryHourRecommended" xml:space="preserve">
+    <value>每天 24 次（推荐）</value>
+  </data>
+  <data name="SchedulePauseIndefinitely" xml:space="preserve">
+    <value>无限期</value>
+  </data>
+  <data name="SchedulePauseIndefinitelyDescription" xml:space="preserve">
+    <value>直到你手动恢复</value>
+  </data>
+  <data name="SchedulePauseSkipNext" xml:space="preserve">
+    <value>跳过下一次</value>
+  </data>
+  <data name="SchedulePauseSkipNextDescription" xml:space="preserve">
+    <value>跳过下一次计划测速后自动恢复</value>
+  </data>
+  <data name="SchedulePauseSkipDay" xml:space="preserve">
+    <value>跳过一天</value>
+  </data>
+  <data name="SchedulePauseSkipDayDescription" xml:space="preserve">
+    <value>24 小时后自动恢复</value>
+  </data>
+  <data name="ScheduleSaved" xml:space="preserve">
+    <value>计划已保存</value>
+  </data>
+  <data name="SchedulePauseFailed" xml:space="preserve">
+    <value>无法暂停测速</value>
+  </data>
+  <data name="SchedulePaused" xml:space="preserve">
+    <value>测速已暂停</value>
+  </data>
+  <data name="ProviderTitle" xml:space="preserve">
+    <value>测速提供商</value>
+  </data>
+  <data name="ProviderDescription" xml:space="preserve">
+    <value>选择执行测速的服务提供商以及连接方式。</value>
+  </data>
+  <data name="ProviderInterface" xml:space="preserve">
+    <value>网络接口</value>
+  </data>
+  <data name="ProviderInterfacesFailed" xml:space="preserve">
+    <value>无法列出本机的网络接口</value>
+  </data>
+  <data name="ProviderInterfaceHelp" xml:space="preserve">
+    <value>发起测速所使用的本地源地址</value>
+  </data>
+  <data name="ProviderDefaultRoute" xml:space="preserve">
+    <value>默认路由</value>
+  </data>
+  <data name="ProviderLibreUrl" xml:space="preserve">
+    <value>自定义 LibreSpeed 服务器 URL</value>
+  </data>
+  <data name="ProviderLibreUrlHelp" xml:space="preserve">
+    <value>将替代公共服务器列表选择</value>
+  </data>
+  <data name="ProviderServerChoice" xml:space="preserve">
+    <value>测速服务器选择方式</value>
+  </data>
+  <data name="ProviderServerAuto" xml:space="preserve">
+    <value>自动选择</value>
+  </data>
+  <data name="ProviderServerAutoDescription" xml:space="preserve">
+    <value>由 {0} 为每次测速自动选择最佳服务器</value>
+  </data>
+  <data name="ProviderServerRandom" xml:space="preserve">
+    <value>随机选择</value>
+  </data>
+  <data name="ProviderServerRandomDescription" xml:space="preserve">
+    <value>每次测速从你的列表中随机选取不同服务器</value>
+  </data>
+  <data name="ProviderServerSingle" xml:space="preserve">
+    <value>固定单服</value>
+  </data>
+  <data name="ProviderServerSingleDescription" xml:space="preserve">
+    <value>始终针对同一台服务器测速</value>
+  </data>
+  <data name="ProviderChooseServer" xml:space="preserve">
+    <value>选择服务器</value>
+  </data>
+  <data name="ProviderEnterOrChooseServer" xml:space="preserve">
+    <value>输入或选择服务器</value>
+  </data>
+  <data name="ProviderServerIdHelp" xml:space="preserve">
+    <value>使用未出现在列表中的指定服务器</value>
+  </data>
+  <data name="ProviderAllowList" xml:space="preserve">
+    <value>仅限以下服务器</value>
+  </data>
+  <data name="ProviderAllowListDescription" xml:space="preserve">
+    <value>每次测速从下方列表中随机挑选</value>
+  </data>
+  <data name="ProviderDenyList" xml:space="preserve">
+    <value>排除以下服务器</value>
+  </data>
+  <data name="ProviderDenyListDescription" xml:space="preserve">
+    <value>每次测速从附近服务器中随机挑选，但跳过下方列表</value>
+  </data>
+  <data name="ProviderServers" xml:space="preserve">
+    <value>服务器</value>
+  </data>
+  <data name="ProviderAddServerId" xml:space="preserve">
+    <value>添加服务器 ID</value>
+  </data>
+  <data name="ProviderAddServerIdHelp" xml:space="preserve">
+    <value>用于添加不在列表中的服务器</value>
+  </data>
+  <data name="ProviderAddServerIdLabel" xml:space="preserve">
+    <value>添加服务器 ID</value>
+  </data>
+  <data name="ProviderNothingExcluded" xml:space="preserve">
+    <value>尚未排除任何服务器，将可使用任意附近服务器。</value>
+  </data>
+  <data name="ProviderNothingChosen" xml:space="preserve">
+    <value>尚未指定服务器，将由提供商为每次测速自动选择。</value>
+  </data>
+  <data name="ProviderAcceptOoklaTerms" xml:space="preserve">
+    <value>我已阅读并接受 Ookla 的 {0}、{1} 和 {2}。</value>
+  </data>
+  <data name="ProviderEula" xml:space="preserve">
+    <value>最终用户许可协议</value>
+  </data>
+  <data name="ProviderPrivacyPolicy" xml:space="preserve">
+    <value>隐私政策</value>
+  </data>
+  <data name="ProviderTermsOfService" xml:space="preserve">
+    <value>服务条款</value>
+  </data>
+  <data name="ProviderServerListFailed" xml:space="preserve">
+    <value>无法加载服务器列表，你仍可手动输入服务器 ID。</value>
+  </data>
+  <data name="ProviderServerFallback" xml:space="preserve">
+    <value>服务器 {0}</value>
+  </data>
+  <data name="ProviderIperf3Servers" xml:space="preserve">
+    <value>你的 iperf3 服务器</value>
+  </data>
+  <data name="ProviderAddIperf3Server" xml:space="preserve">
+    <value>添加服务器</value>
+  </data>
+  <data name="ProviderAddIperf3ServerHelp" xml:space="preserve">
+    <value>主机和端口，例如 192.168.1.10:5201</value>
+  </data>
+  <data name="Iperf3ServerInvalid" xml:space="preserve">
+    <value>请输入主机和端口，例如 192.168.1.10:5201</value>
+  </data>
+  <data name="ProviderNoIperf3Servers" xml:space="preserve">
+    <value>尚未添加服务器，请至少添加一台以执行测速。</value>
+  </data>
+  <data name="ProviderInterfaceSaved" xml:space="preserve">
+    <value>{0}（当前已保存）</value>
+  </data>
+  <data name="ProviderSaved" xml:space="preserve">
+    <value>提供商设置已保存</value>
+  </data>
+  <data name="IntegrationsTitle" xml:space="preserve">
+    <value>集成</value>
+  </data>
+  <data name="IntegrationsDescription" xml:space="preserve">
+    <value>将测速结果和告警推送到其他服务。</value>
+  </data>
+  <data name="IntegrationsEmpty" xml:space="preserve">
+    <value>暂无集成，添加一个以向外部服务发送测速结果或告警。</value>
+  </data>
+  <data name="IntegrationsLoadFailed" xml:space="preserve">
+    <value>无法加载集成列表。</value>
+  </data>
+  <data name="IntegrationsName" xml:space="preserve">
+    <value>集成名称</value>
+  </data>
+  <data name="IntegrationsSending" xml:space="preserve">
+    <value>发送中...</value>
+  </data>
+  <data name="IntegrationsSendTest" xml:space="preserve">
+    <value>发送测试</value>
+  </data>
+  <data name="IntegrationsAdd" xml:space="preserve">
+    <value>添加集成</value>
+  </data>
+  <data name="IntegrationsRequired" xml:space="preserve">
+    <value>必填</value>
+  </data>
+  <data name="IntegrationsTooLong" xml:space="preserve">
+    <value>最多 {0} 个字符</value>
+  </data>
+  <data name="IntegrationsInvalidFormat" xml:space="preserve">
+    <value>格式无效</value>
+  </data>
+  <data name="IntegrationsSaved" xml:space="preserve">
+    <value>{0} 已保存</value>
+  </data>
+  <data name="IntegrationsSaveFailed" xml:space="preserve">
+    <value>无法保存集成，请检查高亮字段。</value>
+  </data>
+  <data name="IntegrationsTestSucceeded" xml:space="preserve">
+    <value>{0} 测试成功</value>
+  </data>
+  <data name="IntegrationsTestFailed" xml:space="preserve">
+    <value>{0} 测试失败。{1}</value>
+  </data>
+  <data name="IntegrationsSendTestFailed" xml:space="preserve">
+    <value>无法发送测试</value>
+  </data>
+  <data name="IntegrationsDeleteTitle" xml:space="preserve">
+    <value>删除集成</value>
+  </data>
+  <data name="IntegrationsDeleteMessage" xml:space="preserve">
+    <value>确定删除“{0}”？删除后将停止发送通知。</value>
+  </data>
+  <data name="IntegrationsDeleteFailed" xml:space="preserve">
+    <value>无法删除该集成</value>
+  </data>
+  <data name="IntegrationsRemoved" xml:space="preserve">
+    <value>集成已移除</value>
+  </data>
+  <data name="IntegrationsNotSaved" xml:space="preserve">
+    <value>尚未保存</value>
+  </data>
+  <data name="IntegrationsLastRunFailed" xml:space="preserve">
+    <value>上次运行失败</value>
+  </data>
+  <data name="IntegrationsLastRun" xml:space="preserve">
+    <value>上次运行于 {0}</value>
+  </data>
+  <data name="IntegrationsNeverRun" xml:space="preserve">
+    <value>从未执行</value>
+  </data>
+  <data name="SecurityDisabledByEnvironment" xml:space="preserve">
+    <value>登录验证已被环境变量 {0} 关闭</value>
+  </data>
+  <data name="SecurityDisabledByEnvironmentDescription" xml:space="preserve">
+    <value>无论下方保存了何种设置，任何能访问此实例的人都拥有完全权限。请修正设置后移除该环境变量并重启 {0}。</value>
+  </data>
+  <data name="SecuritySignInTitle" xml:space="preserve">
+    <value>登录认证</value>
+  </data>
+  <data name="SecuritySignInDescription" xml:space="preserve">
+    <value>要求用户通过 OpenID Connect 身份提供商（如 Authentik、Authelia、Keycloak 或 Pocket ID）登录。</value>
+  </data>
+  <data name="SecuritySignedInAs" xml:space="preserve">
+    <value>当前登录：{0}</value>
+  </data>
+  <data name="SecurityRequireSignIn" xml:space="preserve">
+    <value>要求登录</value>
+  </data>
+  <data name="SecurityRequireSignInDescription" xml:space="preserve">
+    <value>开启前会先校验身份提供商连通性</value>
+  </data>
+  <data name="SecurityProviderUrl" xml:space="preserve">
+    <value>提供商 URL</value>
+  </data>
+  <data name="SecurityProviderUrlHelp" xml:space="preserve">
+    <value>身份提供商为此应用提供的 Issuer URL</value>
+  </data>
+  <data name="SecurityClientId" xml:space="preserve">
+    <value>Client ID</value>
+  </data>
+  <data name="SecurityClientSecret" xml:space="preserve">
+    <value>Client Secret</value>
+  </data>
+  <data name="SecurityShowSecret" xml:space="preserve">
+    <value>显示或隐藏 Client Secret</value>
+  </data>
+  <data name="SecuritySecretSavedPlaceholder" xml:space="preserve">
+    <value>已保存</value>
+  </data>
+  <data name="SecurityRemoveSecret" xml:space="preserve">
+    <value>移除已保存的密钥</value>
+  </data>
+  <data name="SecurityScopes" xml:space="preserve">
+    <value>Scopes</value>
+  </data>
+  <data name="SecurityScopesHelp" xml:space="preserve">
+    <value>以空格分隔，openid 会始终自动包含。</value>
+  </data>
+  <data name="SecurityRedirectUri" xml:space="preserve">
+    <value>回调地址（Redirect URI）</value>
+  </data>
+  <data name="SecurityCopyRedirectUri" xml:space="preserve">
+    <value>复制回调地址</value>
+  </data>
+  <data name="SecurityRedirectUriHelp" xml:space="preserve">
+    <value>请在身份提供商中注册此地址</value>
+  </data>
+  <data name="SecurityPlainHttp" xml:space="preserve">
+    <value>当前页面使用明文 HTTP，许多身份提供商仅接受 HTTPS 回调地址。</value>
+  </data>
+  <data name="SecurityVisitors" xml:space="preserve">
+    <value>未登录访客权限</value>
+  </data>
+  <data name="SecurityNoAccess" xml:space="preserve">
+    <value>禁止访问</value>
+  </data>
+  <data name="SecurityNoAccessDescription" xml:space="preserve">
+    <value>必须先登录才能查看任何内容</value>
+  </data>
+  <data name="SecurityReadOnly" xml:space="preserve">
+    <value>只读访问</value>
+  </data>
+  <data name="SecurityReadOnlyDescription" xml:space="preserve">
+    <value>可查看测速结果，但无法运行测速或修改设置</value>
+  </data>
+  <data name="SecurityCheckingProvider" xml:space="preserve">
+    <value>正在检查身份提供商...</value>
+  </data>
+  <data name="SecurityApiTokenTitle" xml:space="preserve">
+    <value>API 令牌</value>
+  </data>
+  <data name="SecurityApiTokenDescription" xml:space="preserve">
+    <value>供 Prometheus 和脚本使用（无法通过浏览器登录），请以 Bearer Token 方式发送。</value>
+  </data>
+  <data name="SecurityCopyTokenNow" xml:space="preserve">
+    <value>请立即复制此令牌，之后将不再显示。</value>
+  </data>
+  <data name="SecurityCopyToken" xml:space="preserve">
+    <value>复制 API 令牌</value>
+  </data>
+  <data name="SecurityTokenSet" xml:space="preserve">
+    <value>已设置令牌。</value>
+  </data>
+  <data name="SecurityNoToken" xml:space="preserve">
+    <value>尚未创建令牌。</value>
+  </data>
+  <data name="SecurityReplaceToken" xml:space="preserve">
+    <value>更换令牌</value>
+  </data>
+  <data name="SecurityCreateToken" xml:space="preserve">
+    <value>创建令牌</value>
+  </data>
+  <data name="SecurityRevoke" xml:space="preserve">
+    <value>吊销</value>
+  </data>
+  <data name="SecurityTokenNeeded" xml:space="preserve">
+    <value>开启登录且未允许访客只读时需要此令牌。Prometheus 配置示例：</value>
+  </data>
+  <data name="SecuritySecretSaved" xml:space="preserve">
+    <value>已保存密钥，留空将保持不变。</value>
+  </data>
+  <data name="SecuritySecretEmpty" xml:space="preserve">
+    <value>若身份提供商中配置为公共客户端，请留空。</value>
+  </data>
+  <data name="SecuritySaveFailed" xml:space="preserve">
+    <value>无法保存登录设置</value>
+  </data>
+  <data name="SecuritySignInOn" xml:space="preserve">
+    <value>已开启登录认证，正在跳转至身份提供商...</value>
+  </data>
+  <data name="SecuritySaved" xml:space="preserve">
+    <value>登录设置已保存</value>
+  </data>
+  <data name="SecurityReplaceTokenTitle" xml:space="preserve">
+    <value>更换 API 令牌</value>
+  </data>
+  <data name="SecurityReplaceTokenMessage" xml:space="preserve">
+    <value>当前令牌将立即失效，所有依赖它的服务都需要更新为新令牌。</value>
+  </data>
+  <data name="SecurityReplace" xml:space="preserve">
+    <value>更换</value>
+  </data>
+  <data name="SecurityCreateTokenFailed" xml:space="preserve">
+    <value>无法创建令牌</value>
+  </data>
+  <data name="SecurityRevokeTokenTitle" xml:space="preserve">
+    <value>吊销 API 令牌</value>
+  </data>
+  <data name="SecurityRevokeTokenMessage" xml:space="preserve">
+    <value>所有使用该令牌的服务（如 Prometheus）将立即失去访问权限。</value>
+  </data>
+  <data name="SecurityRevokeTokenFailed" xml:space="preserve">
+    <value>无法吊销令牌</value>
+  </data>
+  <data name="SecurityTokenRevoked" xml:space="preserve">
+    <value>API 令牌已吊销</value>
+  </data>
+  <data name="SecurityCopied" xml:space="preserve">
+    <value>已复制</value>
+  </data>
+  <data name="SecurityCopyFailed" xml:space="preserve">
+    <value>无法自动复制，请手动选中文本复制。</value>
+  </data>
+  <data name="ListAnd" xml:space="preserve">
+    <value>{0} 和 {1}</value>
+  </data>
+  <data name="StorageDatabase" xml:space="preserve">
+    <value>数据库</value>
+  </data>
+  <data name="StorageStoredTests" xml:space="preserve">
+    <value>已存测速数</value>
+  </data>
+  <data name="StorageDatabaseSize" xml:space="preserve">
+    <value>数据库大小</value>
+  </data>
+  <data name="StorageInfoFailed" xml:space="preserve">
+    <value>无法加载数据库信息。</value>
+  </data>
+  <data name="StorageRetentionTitle" xml:space="preserve">
+    <value>数据留存</value>
+  </data>
+  <data name="StorageRetentionDescription" xml:space="preserve">
+    <value>测速结果在自动清理前保留的时间。</value>
+  </data>
+  <data name="StorageKeepFor" xml:space="preserve">
+    <value>测速结果保留</value>
+  </data>
+  <data name="StorageRetentionCustom" xml:space="preserve">
+    <value>自定义...</value>
+  </data>
+  <data name="StorageDays" xml:space="preserve">
+    <value>天数</value>
+  </data>
+  <data name="StorageDaysHelp" xml:space="preserve">
+    <value>填 0 表示永久保留</value>
+  </data>
+  <data name="StorageDaysInvalid" xml:space="preserve">
+    <value>请输入 0 到 10000 之间的天数</value>
+  </data>
+  <data name="StorageSaveRetention" xml:space="preserve">
+    <value>保存留存设置</value>
+  </data>
+  <data name="StorageDataTitle" xml:space="preserve">
+    <value>数据导入导出</value>
+  </data>
+  <data name="StorageDataDescription" xml:space="preserve">
+    <value>将所有测速结果和连接监控历史导出为单个 JSON 文件，或导入从 {0} 导出的文件。</value>
+  </data>
+  <data name="StorageExportData" xml:space="preserve">
+    <value>导出数据</value>
+  </data>
+  <data name="StorageImportData" xml:space="preserve">
+    <value>导入数据</value>
+  </data>
+  <data name="StorageBackupTitle" xml:space="preserve">
+    <value>设置备份</value>
+  </data>
+  <data name="StorageBackupDescription" xml:space="preserve">
+    <value>以 JSON 文件形式导出或导入设置、集成和推荐值。</value>
+  </data>
+  <data name="StorageExportSettings" xml:space="preserve">
+    <value>导出设置</value>
+  </data>
+  <data name="StorageImportSettings" xml:space="preserve">
+    <value>导入设置</value>
+  </data>
+  <data name="StorageDangerZone" xml:space="preserve">
+    <value>危险操作区</value>
+  </data>
+  <data name="StorageDangerZoneDescription" xml:space="preserve">
+    <value>以下为永久性操作，执行后无法撤销。</value>
+  </data>
+  <data name="StorageDeleteData" xml:space="preserve">
+    <value>清空数据</value>
+  </data>
+  <data name="StorageFactoryReset" xml:space="preserve">
+    <value>恢复出厂设置</value>
+  </data>
+  <data name="StorageRetention90Days" xml:space="preserve">
+    <value>90 天</value>
+  </data>
+  <data name="StorageRetention180Days" xml:space="preserve">
+    <value>180 天</value>
+  </data>
+  <data name="StorageRetentionOneYear" xml:space="preserve">
+    <value>1 年（默认）</value>
+  </data>
+  <data name="StorageRetentionForever" xml:space="preserve">
+    <value>永久保留</value>
+  </data>
+  <data name="StorageRetentionSaved" xml:space="preserve">
+    <value>留存周期已更新</value>
+  </data>
+  <data name="StorageExportFailed" xml:space="preserve">
+    <value>导出失败</value>
+  </data>
+  <data name="StorageNotADataExport" xml:space="preserve">
+    <value>该文件不是有效的 {0} 数据导出文件</value>
+  </data>
+  <data name="StorageDataImportFailed" xml:space="preserve">
+    <value>导入数据文件时发生错误</value>
+  </data>
+  <data name="StorageOneResult" xml:space="preserve">
+    <value>1 条测速结果</value>
+  </data>
+  <data name="StorageResultCount" xml:space="preserve">
+    <value>{0:N0} 条测速结果</value>
+  </data>
+  <data name="StorageOneOutage" xml:space="preserve">
+    <value>1 条断网记录</value>
+  </data>
+  <data name="StorageOutageCount" xml:space="preserve">
+    <value>{0:N0} 条断网记录</value>
+  </data>
+  <data name="StorageOneWatchSession" xml:space="preserve">
+    <value>1 条监控会话</value>
+  </data>
+  <data name="StorageWatchSessionCount" xml:space="preserve">
+    <value>{0:N0} 条监控会话</value>
+  </data>
+  <data name="StorageOneProbeRound" xml:space="preserve">
+    <value>1 条探测轮次</value>
+  </data>
+  <data name="StorageProbeRoundCount" xml:space="preserve">
+    <value>{0:N0} 条探测轮次</value>
+  </data>
+  <data name="StorageDataNothingNew" xml:space="preserve">
+    <value>没有可导入的新数据。</value>
+  </data>
+  <data name="StorageDataOneSkipped" xml:space="preserve">
+    <value>1 条记录已存在或被跳过。</value>
+  </data>
+  <data name="StorageDataSkippedCount" xml:space="preserve">
+    <value>{0:N0} 条记录已存在或被跳过。</value>
+  </data>
+  <data name="StorageNotASettingsExport" xml:space="preserve">
+    <value>该文件不是有效的 {0} 设置备份文件</value>
+  </data>
+  <data name="StorageSettingsImportFailed" xml:space="preserve">
+    <value>导入设置文件时发生错误</value>
+  </data>
+  <data name="StorageOneSetting" xml:space="preserve">
+    <value>1 项设置</value>
+  </data>
+  <data name="StorageSettingCount" xml:space="preserve">
+    <value>{0:N0} 项设置</value>
+  </data>
+  <data name="StorageOneIntegration" xml:space="preserve">
+    <value>1 个集成</value>
+  </data>
+  <data name="StorageIntegrationCount" xml:space="preserve">
+    <value>{0:N0} 个集成</value>
+  </data>
+  <data name="StorageRecommendations" xml:space="preserve">
+    <value>推荐值</value>
+  </data>
+  <data name="StorageImportedList" xml:space="preserve">
+    <value>已导入 {0}。</value>
+  </data>
+  <data name="StorageOneSkipped" xml:space="preserve">
+    <value>1 项无效并已跳过。</value>
+  </data>
+  <data name="StorageSkippedCount" xml:space="preserve">
+    <value>{0:N0} 项无效并已跳过。</value>
+  </data>
+  <data name="StorageDeleteDataMessage" xml:space="preserve">
+    <value>确定删除全部测速结果、断网记录、监控会话和探测轮次？此操作无法撤销。</value>
+  </data>
+  <data name="StorageDeleteAll" xml:space="preserve">
+    <value>全部删除</value>
+  </data>
+  <data name="StorageDeleteDataFailed" xml:space="preserve">
+    <value>无法删除数据</value>
+  </data>
+  <data name="StorageDataDeleted" xml:space="preserve">
+    <value>所有数据已清空</value>
+  </data>
+  <data name="StorageFactoryResetMessage" xml:space="preserve">
+    <value>确定重置所有设置（包括登录配置）并清空全部集成？你的测速历史记录将被保留。</value>
+  </data>
+  <data name="StorageReset" xml:space="preserve">
+    <value>重置</value>
+  </data>
+  <data name="StorageFactoryResetFailed" xml:space="preserve">
+    <value>无法重置设置</value>
+  </data>
+  <data name="HtmlLanguage" xml:space="preserve">
+    <value>zh-CN</value>
+  </data>
+  <data name="UnknownError" xml:space="preserve">
+    <value>未知错误</value>
+  </data>
+  <data name="JustNow" xml:space="preserve">
+    <value>刚刚</value>
+  </data>
+  <data name="OneMinuteAgo" xml:space="preserve">
+    <value>1 分钟前</value>
+  </data>
+  <data name="MinutesAgo" xml:space="preserve">
+    <value>{0} 分钟前</value>
+  </data>
+  <data name="OneHourAgo" xml:space="preserve">
+    <value>1 小时前</value>
+  </data>
+  <data name="HoursAgo" xml:space="preserve">
+    <value>{0} 小时前</value>
+  </data>
+  <data name="OneDayAgo" xml:space="preserve">
+    <value>1 天前</value>
+  </data>
+  <data name="DaysAgo" xml:space="preserve">
+    <value>{0} 天前</value>
+  </data>
+  <data name="SettingsSaveFailed" xml:space="preserve">
+    <value>无法保存更改，请重试。</value>
+  </data>
+  <data name="AuthSignedOutTitle" xml:space="preserve">
+    <value>你已退出登录</value>
+  </data>
+  <data name="AuthSignedOutMessage" xml:space="preserve">
+    <value>你已退出 {0}，你的身份提供商侧可能仍保持登录状态。</value>
+  </data>
+  <data name="AuthSignInAgain" xml:space="preserve">
+    <value>重新登录</value>
+  </data>
+  <data name="AuthFailedTitle" xml:space="preserve">
+    <value>登录失败</value>
+  </data>
+  <data name="AuthFailedReason" xml:space="preserve">
+    <value>身份提供商未能完成登录认证。</value>
+  </data>
+  <data name="AuthFailedNote" xml:space="preserve">
+    <value>如果登录设置填写有误，请使用环境变量 {1} 启动 {0}。此时登录验证会临时关闭，你可以在“安全”标签页修正配置后移除该变量并重启。</value>
+  </data>
+  <data name="LinkPreviewNoTests" xml:space="preserve">
+    <value>尚无已完成的测速</value>
+  </data>
+  <data name="LinkPreviewLatestTest" xml:space="preserve">
+    <value>最近测速：{0} UTC</value>
+  </data>
+  <data name="LinkPreviewJitter" xml:space="preserve">
+    <value>±{0} ms 抖动</value>
+  </data>
+  <data name="LinkPreviewHeader" xml:space="preserve">
+    <value>{0} 网络性能</value>
+  </data>
+  <data name="LinkPreviewPing" xml:space="preserve">
+    <value>延迟</value>
+  </data>
+  <data name="LinkPreviewDownload" xml:space="preserve">
+    <value>下载</value>
+  </data>
+  <data name="LinkPreviewUpload" xml:space="preserve">
+    <value>上传</value>
+  </data>
+  <data name="LinkPreviewDescription" xml:space="preserve">
+    <value>定时互联网测速与实时性能监控仪表盘。</value>
+  </data>
+  <data name="LinkPreviewImageAlt" xml:space="preserve">
+    <value>最近一次测速的延迟、下载和上传速率</value>
+  </data>
+  <data name="ErrorUnstableConnection" xml:space="preserve">
+    <value>测速期间网络连接不稳定</value>
+  </data>
+  <data name="ErrorTookTooLong" xml:space="preserve">
+    <value>测速耗时过长已被取消</value>
+  </data>
+  <data name="ErrorNoPermission" xml:space="preserve">
+    <value>{0} 没有权限启动此次测速</value>
+  </data>
+  <data name="ErrorResourceUnavailable" xml:space="preserve">
+    <value>由于资源暂时不可用，无法执行测速</value>
+  </data>
+  <data name="ErrorNoRoute" xml:space="preserve">
+    <value>无法路由到目标主机，未能执行测速</value>
+  </data>
+  <data name="ErrorConnectionRefused" xml:space="preserve">
+    <value>目标连接被拒绝，未能执行测速</value>
+  </data>
+  <data name="ErrorOoklaConfiguration" xml:space="preserve">
+    <value>Ookla 无法从 speedtest.net 下载测速配置</value>
+  </data>
+  <data name="IntegrationFieldUrl" xml:space="preserve">
+    <value>服务器 URL</value>
+  </data>
+  <data name="IntegrationFieldToken" xml:space="preserve">
+    <value>令牌</value>
+  </data>
+  <data name="IntegrationFieldDisplayName" xml:space="preserve">
+    <value>显示名称</value>
+  </data>
+  <data name="IntegrationFieldSendFailed" xml:space="preserve">
+    <value>发送失败告警</value>
+  </data>
+  <data name="IntegrationFieldSendUnhealthy" xml:space="preserve">
+    <value>测速未达标时发送告警</value>
+  </data>
+  <data name="IntegrationFieldUnhealthyMessage" xml:space="preserve">
+    <value>未达标消息模板</value>
+  </data>
+  <data name="IntegrationFieldSendHealthyAgain" xml:space="preserve">
+    <value>测速恢复达标时发送通知</value>
+  </data>
+  <data name="IntegrationFieldHealthyAgainMessage" xml:space="preserve">
+    <value>恢复达标消息模板</value>
+  </data>
+  <data name="IntegrationFieldSendSkipped" xml:space="preserve">
+    <value>测速被跳过时发送通知</value>
+  </data>
+  <data name="IntegrationFieldSendConnectionLost" xml:space="preserve">
+    <value>断网时发送告警</value>
+  </data>
+  <data name="IntegrationFieldConnectionLostMessage" xml:space="preserve">
+    <value>断网告警消息模板</value>
+  </data>
+  <data name="IntegrationFieldSendConnectionRestored" xml:space="preserve">
+    <value>网络恢复时发送通知</value>
+  </data>
+  <data name="IntegrationFieldConnectionRestoredMessage" xml:space="preserve">
+    <value>网络恢复消息模板</value>
+  </data>
+  <data name="IntegrationFieldSkippedMessage" xml:space="preserve">
+    <value>跳过测速消息模板</value>
+  </data>
+  <data name="IntegrationFieldSendFinished" xml:space="preserve">
+    <value>测速完成时发送通知</value>
+  </data>
+  <data name="IntegrationFieldFinishedMessage" xml:space="preserve">
+    <value>完成消息模板</value>
+  </data>
+  <data name="IntegrationFieldErrorMessage" xml:space="preserve">
+    <value>错误消息模板</value>
+  </data>
+  <data name="IntegrationFieldPriority" xml:space="preserve">
+    <value>优先级</value>
+  </data>
+  <data name="IntegrationFieldTags" xml:space="preserve">
+    <value>标签</value>
+  </data>
+  <data name="IntegrationFieldTitle" xml:space="preserve">
+    <value>通知标题</value>
+  </data>
+  <data name="IntegrationFieldInterval" xml:space="preserve">
+    <value>间隔（分钟）</value>
+  </data>
+  <data name="IntegrationFieldWebhookUrl" xml:space="preserve">
+    <value>Webhook URL</value>
+  </data>
+  <data name="IntegrationFieldAppToken" xml:space="preserve">
+    <value>App Token</value>
+  </data>
+  <data name="IntegrationTelegramToken" xml:space="preserve">
+    <value>Bot Token</value>
+  </data>
+  <data name="IntegrationTelegramChatId" xml:space="preserve">
+    <value>Chat ID</value>
+  </data>
+  <data name="IntegrationTelegramMessageThreadId" xml:space="preserve">
+    <value>消息话题 ID</value>
+  </data>
+  <data name="IntegrationPushoverUserKey" xml:space="preserve">
+    <value>User Key</value>
+  </data>
+  <data name="IntegrationAppriseUrl" xml:space="preserve">
+    <value>Apprise API URL</value>
+  </data>
+  <data name="IntegrationAppriseUrls" xml:space="preserve">
+    <value>Apprise URL 列表</value>
+  </data>
+  <data name="IntegrationAppriseKey" xml:space="preserve">
+    <value>配置 Key（替代 URL 列表）</value>
+  </data>
+  <data name="IntegrationHealthchecksUrl" xml:space="preserve">
+    <value>Healthchecks URL</value>
+  </data>
+  <data name="IntegrationHealthchecksInterval" xml:space="preserve">
+    <value>心跳间隔（分钟）</value>
+  </data>
+  <data name="IntegrationNtfyTopic" xml:space="preserve">
+    <value>Topic</value>
+  </data>
+  <data name="IntegrationNtfyToken" xml:space="preserve">
+    <value>访问令牌</value>
+  </data>
+  <data name="IntegrationNtfyPriority" xml:space="preserve">
+    <value>默认优先级 (1-5)</value>
+  </data>
+  <data name="IntegrationNtfyErrorPriority" xml:space="preserve">
+    <value>错误优先级 (1-5)</value>
+  </data>
+  <data name="IntegrationWebhookSendStarted" xml:space="preserve">
+    <value>发送测速开始事件</value>
+  </data>
+  <data name="IntegrationWebhookSendAlive" xml:space="preserve">
+    <value>发送心跳保活事件</value>
+  </data>
+  <data name="IntegrationWebhookSendRecommendations" xml:space="preserve">
+    <value>发送推荐值更新事件</value>
+  </data>
+  <data name="IntegrationWebhookSendUnhealthy" xml:space="preserve">
+    <value>发送未达标告警事件</value>
+  </data>
+  <data name="IntegrationWebhookSendHealthyAgain" xml:space="preserve">
+    <value>发送恢复达标事件</value>
+  </data>
+  <data name="IntegrationWebhookSendSkipped" xml:space="preserve">
+    <value>发送测速跳过事件</value>
+  </data>
+  <data name="IntegrationWebhookSendConnectionLost" xml:space="preserve">
+    <value>发送断网告警事件</value>
+  </data>
+  <data name="IntegrationWebhookSendConnectionRestored" xml:space="preserve">
+    <value>发送网络恢复事件</value>
+  </data>
+  <data name="IntegrationWebhookSendConfigUpdates" xml:space="preserve">
+    <value>发送配置变更事件</value>
+  </data>
+  <data name="IntegrationWebhookInterval" xml:space="preserve">
+    <value>心跳间隔（分钟）</value>
+  </data>
+  <data name="IntegrationExampleUnhealthyMessage" xml:space="preserve">
+    <value>下载 %download% Mbps，上传 %upload% Mbps，延迟 %ping% ms — 目标 %threshold_download%/%threshold_upload%/%threshold_ping%</value>
+  </data>
+  <data name="IntegrationExampleHealthyAgainMessage" xml:space="preserve">
+    <value>已恢复达标：下载 %download% Mbps，上传 %upload% Mbps，延迟 %ping% ms</value>
+  </data>
+  <data name="IntegrationExampleSkippedMessage" xml:space="preserve">
+    <value>[%year%-%month%-%day% %hour%:%minute%] 已跳过：%error%</value>
+  </data>
+  <data name="IntegrationExampleConnectionLostMessage" xml:space="preserve">
+    <value>网络自 %since% 起中断</value>
+  </data>
+  <data name="IntegrationExampleConnectionRestoredMessage" xml:space="preserve">
+    <value>网络在中断 %downtime% 后已恢复</value>
+  </data>
+  <data name="IntegrationExampleErrorMessage" xml:space="preserve">
+    <value>[%year%-%month%-%day% %hour%:%minute%] 错误：%error%</value>
+  </data>
+  <data name="IntegrationExampleDiscordName" xml:space="preserve">
+    <value>{0} 通知</value>
+  </data>
+  <data name="IntegrationExampleAppriseTags" xml:space="preserve">
+    <value>可选，例如 admin, devops 或 all</value>
+  </data>
+  <data name="IntegrationExampleNtfyToken" xml:space="preserve">
+    <value>可选，用于受保护的服务器</value>
+  </data>
+  <data name="IntegrationExampleAppToken" xml:space="preserve">
+    <value>App Token</value>
+  </data>
+  <data name="IntegrationExampleApiToken" xml:space="preserve">
+    <value>API Token</value>
+  </data>
+  <data name="IntegrationExampleUserKey" xml:space="preserve">
+    <value>User Key</value>
+  </data>
+  <data name="IntegrationExampleBotToken" xml:space="preserve">
+    <value>Bot Token</value>
+  </data>
+  <data name="IntegrationExampleChatId" xml:space="preserve">
+    <value>Chat ID</value>
+  </data>
+  <data name="IntegrationExampleMessageThreadId" xml:space="preserve">
+    <value>消息话题 ID（可选，用于群组话题）</value>
+  </data>
+  <data name="DisplayLanguage" xml:space="preserve">
+    <value>语言</value>
+  </data>
+  <data name="LayoutChangeLanguage" xml:space="preserve">
+    <value>切换语言</value>
+  </data>
+</root>

@@ -1,5 +1,7 @@
+@using System.Globalization
 @inject PreferencesService PreferencesService
 @inject SettingsStateService Settings
+@inject NavigationManager Navigation
 @inject ISnackbar Snackbar
 
 <SurfaceCard Icon="@Icons.Material.Filled.Tune" Title="@WebStrings.DisplayTitle" FullHeight="false"
@@ -57,6 +59,18 @@
                            Color="Color.Primary" />
             </div>
         </MudItem>
+
+        <MudItem xs="12" md="6">
+            <MudText Typo="Typo.body2" Class="font-weight-bold mb-2">@WebStrings.DisplayLanguage</MudText>
+            <div class="sw-option-list">
+                @foreach (var language in SupportedLanguages.All)
+                {
+                    <OptionCard Title="@language.NativeName" Description="@language.Code" Icon="@Icons.Material.Filled.Translate"
+                                Active="@(CurrentLanguage == language.Code)"
+                                OnClick="@(() => ChangeLanguage(language.Code))" />
+                }
+            </div>
+        </MudItem>
     </MudGrid>
 </SurfaceCard>
 
@@ -80,6 +94,16 @@
     private string ChartRange => Settings.Current.Display.ChartRange;
 
     private bool BeginAtZero => Settings.Current.Display.ChartBeginAtZero;
+
+    private static string CurrentLanguage => SupportedLanguages.Normalize(CultureInfo.CurrentUICulture.Name);
+
+    private void ChangeLanguage(string code)
+    {
+        if (code == CurrentLanguage) return;
+
+        var returnUrl = "/" + Navigation.ToBaseRelativePath(Navigation.Uri);
+        Navigation.NavigateTo($"/culture/set?culture={Uri.EscapeDataString(code)}&redirectUri={Uri.EscapeDataString(returnUrl)}", forceLoad: true);
+    }
 
     private static string Example(string dateFormat) =>
         DisplayFormat.FormatDate(new DateTime(2026, 9, 16), dateFormat);

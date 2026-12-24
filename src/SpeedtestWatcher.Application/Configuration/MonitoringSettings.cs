@@ -10,6 +10,8 @@ public sealed record MonitoringSettings(
     int RoundsToGoUp,
     bool TestAfterReconnect)
 {
+    public const int DefaultPort = 443;
+
     public const string DefaultTargets = "1.1.1.1:443,8.8.8.8:443,9.9.9.9:443";
 
     public const int ShortestInterval = 5;
