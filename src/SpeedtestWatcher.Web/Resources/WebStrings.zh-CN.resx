@@ -2070,4 +2070,10 @@
   <data name="ProviderServersRefreshed" xml:space="preserve">
     <value>服务器列表已刷新</value>
   </data>
+  <data name="StatusRunning" xml:space="preserve">
+    <value>进行中</value>
+  </data>
+  <data name="HistoryTestInProgress" xml:space="preserve">
+    <value>正在测量网络速度，完成后自动更新...</value>
+  </data>
 </root>

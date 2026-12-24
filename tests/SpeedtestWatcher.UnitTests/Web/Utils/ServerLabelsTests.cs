@@ -1,5 +1,6 @@
 using System.Globalization;
 using SpeedtestWatcher.Application.Models;
+using SpeedtestWatcher.Application.Models.Dtos;
 using SpeedtestWatcher.Web.Utils;
 
 namespace SpeedtestWatcher.UnitTests.Web.Utils;
@@ -35,6 +36,25 @@ public sealed class ServerLabelsTests
 
             Assert.Equal("中国联通 - 南京, 中国 (12 km)", ServerLabels.For(domestic));
             Assert.Equal("NTT - 东京, 日本 (1800 km)", ServerLabels.For(overseas));
+        }
+        finally
+        {
+            CultureInfo.CurrentUICulture = original;
+        }
+    }
+
+    [Fact]
+    public void ResultDescriptionShowsProviderAndLocalizedServerNode()
+    {
+        var original = CultureInfo.CurrentUICulture;
+        try
+        {
+            CultureInfo.CurrentUICulture = new CultureInfo("zh-CN");
+            var ookla = new SpeedtestDto { ServerId = 5475, ServerName = "China Unicom", ServerHost = "nj.unicom.example:8080", ResultId = "abc" };
+            var iperf = new SpeedtestDto { ServerId = 0, ServerName = "192.168.1.10:5201", ServerHost = "192.168.1.10:5201" };
+
+            Assert.Equal("Ookla · 中国联通 (#5475)", ServerLabels.DescribeResult(ookla));
+            Assert.Equal("iperf3 · 192.168.1.10:5201", ServerLabels.DescribeResult(iperf));
         }
         finally
         {

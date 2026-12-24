@@ -98,9 +98,9 @@
                     @(IsManual ? WebStrings.TestDetailStartedManually : WebStrings.TestDetailStartedAutomatically)
                 </MudChip>
             </DataRow>
-            @if (!string.IsNullOrEmpty(Test.ServerName))
+            @if (ServerLabels.DescribeResult(Test) is { } serverSummary)
             {
-                <DataRow Label="@WebStrings.Server" Value="@Test.ServerName" />
+                <DataRow Label="@WebStrings.Server" Value="@serverSummary" />
             }
             @if (!string.IsNullOrEmpty(Test.ResultId))
             {
@@ -119,7 +119,7 @@
             </MudButton>
         }
         <MudSpacer />
-        <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="@(() => MudDialog.Close())">@WebStrings.Close</MudButton>
+        <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="@(() => MudDialog.Cancel())">@WebStrings.Close</MudButton>
     </DialogActions>
 </MudDialog>
 

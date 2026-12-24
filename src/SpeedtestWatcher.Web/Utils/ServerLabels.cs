@@ -1,6 +1,7 @@
 using System.Collections.Frozen;
 using System.Globalization;
 using SpeedtestWatcher.Application.Models;
+using SpeedtestWatcher.Application.Models.Dtos;
 
 namespace SpeedtestWatcher.Web.Utils;
 
@@ -170,6 +171,33 @@ public static class ServerLabels
             : location.Length > 0 ? location : server.Host ?? server.Id;
 
         return server.Distance is { } distance ? $"{head} ({distance.ToString(CultureInfo.InvariantCulture)} km)" : head;
+    }
+
+    public static string? DescribeResult(SpeedtestDto test)
+    {
+        var chinese = CultureInfo.CurrentUICulture.Name.StartsWith("zh", StringComparison.OrdinalIgnoreCase);
+        var provider = InferProvider(test);
+        var rawName = !string.IsNullOrWhiteSpace(test.ServerName) ? test.ServerName.Trim() : test.ServerHost?.Trim();
+        var serverName = chinese ? TranslateSponsor(TranslateCity(rawName)) : rawName;
+
+        var serverPart = !string.IsNullOrWhiteSpace(serverName)
+            ? test.ServerId > 0 ? $"{serverName} (#{test.ServerId.ToString(CultureInfo.InvariantCulture)})" : serverName
+            : test.ServerId > 0 ? $"#{test.ServerId.ToString(CultureInfo.InvariantCulture)}" : null;
+
+        if (provider == null) return serverPart;
+        if (serverPart == null) return provider;
+        return serverPart.StartsWith(provider, StringComparison.OrdinalIgnoreCase) ? serverPart : $"{provider} · {serverPart}";
+    }
+
+    private static string? InferProvider(SpeedtestDto test)
+    {
+        if (!string.IsNullOrWhiteSpace(test.ResultId)) return "Ookla";
+        if (test.ServerHost?.Contains("cloudflare", StringComparison.OrdinalIgnoreCase) == true
+            || test.ServerName?.Contains("cloudflare", StringComparison.OrdinalIgnoreCase) == true)
+            return "Cloudflare";
+        if (test.ServerHost?.StartsWith("http", StringComparison.OrdinalIgnoreCase) == true) return "LibreSpeed";
+        if (test.ServerId == 0 && !string.IsNullOrWhiteSpace(test.ServerHost) && test.ServerHost == test.ServerName) return "iperf3";
+        return null;
     }
 
     private static string? TranslateCountry(string? country) =>

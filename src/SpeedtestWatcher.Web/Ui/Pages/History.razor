@@ -84,7 +84,7 @@
     </div>
 }
 
-<StateView Loading="@(_list.Loading && _list.Items.Count == 0)" Empty="@(_list.Items.Count == 0 && !_list.Loading)"
+<StateView Loading="@(_list.Loading && _list.Items.Count == 0 && !ShowRunningRow)" Empty="@(_list.Items.Count == 0 && !_list.Loading && !ShowRunningRow)"
            ErrorMessage="@LoadError" OnRetry="RetryLoadAsync">
     <EmptyContent>
         @if (_list.Filter.IsActive)
@@ -98,9 +98,22 @@
     </EmptyContent>
     <ChildContent>
         <MudList T="SpeedtestDto" Class="sw-card sw-surface mud-elevation-1 rounded-lg pa-1">
-            @foreach (var group in TestGroups)
+            @{
+                var groups = TestGroups;
+                var hasTodayGroup = groups.Count > 0 && groups[0].Label == WebStrings.HistoryToday;
+            }
+            @if (ShowRunningRow && !hasTodayGroup)
+            {
+                <MudListSubheader Class="sw-list-subheader">@WebStrings.HistoryToday</MudListSubheader>
+                @RunningRow
+            }
+            @foreach (var group in groups)
             {
                 <MudListSubheader Class="sw-list-subheader">@group.Label</MudListSubheader>
+                @if (ShowRunningRow && group.Label == WebStrings.HistoryToday)
+                {
+                    @RunningRow
+                }
                 @foreach (var test in group.Tests)
                 {
                     <MudListItem T="SpeedtestDto" OnClick="@(() => RowClicked(test))" Class="rounded-lg">
@@ -171,6 +184,15 @@
                                         </MudText>
                                     </div>
                                 </MudItem>
+                                @if (ServerLabels.DescribeResult(test) is { } serverInfo)
+                                {
+                                    <MudItem xs="12" Class="pt-0">
+                                        <div class="d-flex align-center gap-1 sw-muted" title="@(test.ServerHost ?? serverInfo)">
+                                            <MudIcon Icon="@Icons.Material.Filled.Dns" Size="Size.Small" Style="font-size:14px;" />
+                                            <MudText Typo="Typo.caption" Class="sw-muted">@serverInfo</MudText>
+                                        </div>
+                                    </MudItem>
+                                }
                             }
                         </MudGrid>
                     </MudListItem>
@@ -238,9 +260,31 @@
 
     private static RenderFragment RunTestButtonName => @<strong>@WebStrings.RunTestButton</strong>;
 
+    private RenderFragment RunningRow => @<MudListItem T="SpeedtestDto" Class="rounded-lg">
+        <MudGrid Spacing="2" Class="align-center">
+            <MudItem xs="6" sm="3">
+                <div class="d-flex align-center gap-2">
+                    <MudProgressCircular Color="Color.Primary" Indeterminate="true" Size="Size.Small" Style="width:16px;height:16px;" />
+                    <MudText Typo="Typo.body2">@PreferencesService.FormatTime(PreferencesService.ToLocal(_runningStartedAt ?? DateTime.UtcNow))</MudText>
+                </div>
+            </MudItem>
+            <MudItem xs="12" sm="9">
+                <div class="d-flex align-center gap-2">
+                    <MudChip T="string" Color="Color.Primary" Size="Size.Small" Variant="Variant.Outlined">@WebStrings.StatusRunning</MudChip>
+                    <MudText Typo="Typo.caption" Class="sw-muted">@WebStrings.HistoryTestInProgress</MudText>
+                </div>
+            </MudItem>
+        </MudGrid>
+    </MudListItem>;
+
     private PagedTestList _list = null!;
     private Timer? _timer;
     private List<double> _downloadHistory = [];
+    private DateTime? _runningStartedAt;
+    private CultureInfo _culture = CultureInfo.CurrentCulture;
+    private CultureInfo _uiCulture = CultureInfo.CurrentUICulture;
+
+    private bool ShowRunningRow => StatusService.Running && !_list.Filter.IsActive;
 
     private FilterChoice<TestStatus> _status = StatusChoices[0];
     private FilterChoice<TestType> _type = TypeChoices[0];
@@ -266,11 +310,20 @@
 
     protected override async Task OnInitializedAsync()
     {
+        _culture = CultureInfo.CurrentCulture;
+        _uiCulture = CultureInfo.CurrentUICulture;
+        if (StatusService.Running) _runningStartedAt = DateTime.UtcNow;
+
         _list = new PagedTestList((filter, afterId, limit) => Results.ListAsync(afterId, limit, filter.Status, filter.Type, filter.Healthy));
         RecentResultsService.OnChange += OnRecentResultsChanged;
         RecentResultsService.ResultAdded += OnResultAdded;
         StatusService.OnChange += OnStateChanged;
-        _timer = new Timer(_ => InvokeAsync(StateHasChanged), null, 0, 10000);
+        _timer = new Timer(_ => InvokeAsync(() =>
+        {
+            CultureInfo.CurrentCulture = _culture;
+            CultureInfo.CurrentUICulture = _uiCulture;
+            StateHasChanged();
+        }), null, 0, 10000);
         BuildDownloadHistory();
 
         await _list.ReloadAsync(TestFilter.None);
@@ -288,7 +341,12 @@
         InvokeAsync(StateHasChanged);
     }
 
-    private void OnStateChanged() => InvokeAsync(StateHasChanged);
+    private void OnStateChanged()
+    {
+        if (StatusService.Running) _runningStartedAt ??= DateTime.UtcNow;
+        else _runningStartedAt = null;
+        InvokeAsync(StateHasChanged);
+    }
 
     private void BuildDownloadHistory()
     {
@@ -400,7 +458,7 @@
         var dialog = await DialogService.ShowAsync<TestDetailDialog>(WebStrings.HistoryTestDetailsDialogTitle, parameters, options);
         var result = await dialog.Result;
 
-        if (result is { Canceled: false })
+        if (result is { Canceled: false, Data: true })
         {
             _list.Remove(test.Id);
             _selected.Remove(test.Id);

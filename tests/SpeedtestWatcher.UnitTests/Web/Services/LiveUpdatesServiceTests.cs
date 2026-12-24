@@ -157,7 +157,7 @@ public sealed class LiveUpdatesServiceTests : IDisposable
                 CultureInfo.CurrentCulture = english;
                 CultureInfo.CurrentUICulture = english;
                 _events.PublishTestStarted();
-            });
+            }, TestContext.Current.CancellationToken);
 
             Assert.Equal("zh-CN", await observedUiCulture.Task);
         }

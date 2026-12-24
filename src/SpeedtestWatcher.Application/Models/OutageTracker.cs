@@ -21,6 +21,12 @@ public sealed class OutageTracker
             return ConnectionChange.WentDown;
         }
 
+        if (Health == ConnectionHealth.Unknown && passed)
+        {
+            Health = ConnectionHealth.Up;
+            return ConnectionChange.None;
+        }
+
         if (Health == ConnectionHealth.Up || _passedInARow < settings.RoundsToGoUp) return ConnectionChange.None;
 
         var wasDown = Health == ConnectionHealth.Down;

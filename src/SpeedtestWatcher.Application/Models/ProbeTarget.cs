@@ -46,6 +46,9 @@ public sealed record ProbeTarget(string Host, int Port)
     public static IReadOnlyList<ProbeTarget> ParseList(IEnumerable<string> values, int? defaultPort = null) =>
         [.. values.Select(value => Parse(value, defaultPort)).OfType<ProbeTarget>()];
 
+    public string ToDisplayString(int defaultPort) =>
+        Port == defaultPort ? Host : ToString();
+
     public override string ToString() =>
         Host.Contains(':', StringComparison.Ordinal) ? $"[{Host}]:{Port}" : $"{Host}:{Port}";
 }

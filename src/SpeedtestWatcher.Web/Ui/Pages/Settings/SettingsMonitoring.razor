@@ -72,8 +72,8 @@
     private string TargetSummary => Saved.Targets.Count switch
     {
         0 => WebStrings.MonitoringNoTargets,
-        1 => Saved.Targets[0].ToString(),
-        _ => string.Join(", ", Saved.Targets)
+        1 => Saved.Targets[0].ToDisplayString(MonitoringSettings.DefaultPort),
+        _ => string.Join(", ", Saved.Targets.Select(target => target.ToDisplayString(MonitoringSettings.DefaultPort)))
     };
 
     private bool Valid =>

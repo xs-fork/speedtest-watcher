@@ -42,6 +42,16 @@ public class ProbeTargetTests
     }
 
     [Theory]
+    [InlineData("223.5.5.5", 443, "223.5.5.5")]
+    [InlineData("114.114.114.114", 53, "114.114.114.114:53")]
+    [InlineData("2606:4700:4700::1111", 443, "2606:4700:4700::1111")]
+    [InlineData("2606:4700:4700::1111", 8443, "[2606:4700:4700::1111]:8443")]
+    public void DisplayStringOmitsTheDefaultPortOnly(string host, int port, string expected)
+    {
+        Assert.Equal(expected, new ProbeTarget(host, port).ToDisplayString(443));
+    }
+
+    [Theory]
     [InlineData("223.5.5.5", "223.5.5.5", 443)]
     [InlineData(" cloudflare.com ", "cloudflare.com", 443)]
     [InlineData("2606:4700:4700::1111", "2606:4700:4700::1111", 443)]

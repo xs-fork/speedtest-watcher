@@ -41,6 +41,13 @@ public class OutageTrackerTests
     }
 
     [Fact]
+    public void TheFirstGoodRoundBringsAnUnknownConnectionOnlineRightAway()
+    {
+        Assert.Equal([ConnectionChange.None], Record([true]));
+        Assert.Equal(ConnectionHealth.Up, _tracker.Health);
+    }
+
+    [Fact]
     public void ForgettingLeavesTheLineUnknownAgain()
     {
         Record([false, false, false]);

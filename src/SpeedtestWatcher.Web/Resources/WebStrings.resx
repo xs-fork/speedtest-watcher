@@ -2070,4 +2070,10 @@
   <data name="ProviderServersRefreshed" xml:space="preserve">
     <value>Server list refreshed</value>
   </data>
+  <data name="StatusRunning" xml:space="preserve">
+    <value>Running</value>
+  </data>
+  <data name="HistoryTestInProgress" xml:space="preserve">
+    <value>Measuring your connection...</value>
+  </data>
 </root>
