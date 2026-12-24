@@ -306,6 +306,7 @@
     private DashboardCharts _charts = DashboardCharts.Empty;
     private List<FailureRow> _failures = [];
     private bool _compact;
+    private bool _disposed;
 
     private readonly LineChartOptions _downloadOptions = new() { LineStrokeWidth = 2, YAxisLines = true, XAxisLines = false, ChartPalette = [MetricStatus.ChartDownload, MetricStatus.ChartAverage] };
     private readonly LineChartOptions _uploadOptions = new() { LineStrokeWidth = 2, YAxisLines = true, XAxisLines = false, ChartPalette = [MetricStatus.ChartUpload, MetricStatus.ChartAverage] };
@@ -330,8 +331,9 @@
     protected override async Task OnInitializedAsync()
     {
         RecentResultsService.OnChange += OnStateChanged;
+        RecentResultsService.ResultAdded += OnResultAdded;
         StatusService.OnChange += OnStateChanged;
-        Settings.OnChange += OnStateChanged;
+        Settings.OnChange += OnSettingsChanged;
 
         var configured = Settings.Current.Display.ChartRange;
         _range = RangeOptions.Any(option => option.Id == configured) ? configured : "7d";
@@ -376,11 +378,31 @@
         }
     }
 
-    private void OnStateChanged() => InvokeAsync(StateHasChanged);
-
-    private async Task LoadStatisticsAsync()
+    private void OnStateChanged()
     {
-        _loading = true;
+        if (!_disposed) InvokeAsync(StateHasChanged);
+    }
+
+    private void OnSettingsChanged() => InvokeAsync(() =>
+    {
+        if (_disposed) return;
+        if (_stats != null) BuildCharts(_stats);
+        StateHasChanged();
+    });
+
+    private void OnResultAdded(SpeedtestDto _) => InvokeAsync(async () =>
+    {
+        if (_disposed) return;
+        if (_range != CustomRange) ApplyRange();
+        await LoadStatisticsAsync(showLoading: false);
+        if (!_disposed) StateHasChanged();
+    });
+
+    private Task LoadStatisticsAsync() => LoadStatisticsAsync(showLoading: true);
+
+    private async Task LoadStatisticsAsync(bool showLoading)
+    {
+        if (showLoading) _loading = true;
 
         var pattern = _range == CustomRange ? "yyyy-MM-dd" : "s";
         var from = (_from ?? Today.AddDays(-7)).ToString(pattern, CultureInfo.InvariantCulture);
@@ -488,8 +510,10 @@
 
     public void Dispose()
     {
+        _disposed = true;
         RecentResultsService.OnChange -= OnStateChanged;
+        RecentResultsService.ResultAdded -= OnResultAdded;
         StatusService.OnChange -= OnStateChanged;
-        Settings.OnChange -= OnStateChanged;
+        Settings.OnChange -= OnSettingsChanged;
     }
 }
