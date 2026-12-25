@@ -1505,6 +1505,11 @@
             "description": "Left out for read-only visitors.",
             "default": "none"
           },
+          "rateLimitErrors": {
+            "type": "string",
+            "description": "Left out for read-only visitors.",
+            "default": "Limit reached,Too Many Requests,rate limit"
+          },
           "monitoringEnabled": {
             "type": "string",
             "description": "Visible to everyone who can read the settings.",

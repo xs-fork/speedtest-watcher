@@ -33,6 +33,7 @@
   "ooklaServerIds": "none",
   "ping": "25",
   "provider": "ookla",
+  "rateLimitErrors": "Limit reached,Too Many Requests,rate limit",
   "retentionDays": "365",
   "scheduleOffset": "true",
   "serverListMode": "allow",
