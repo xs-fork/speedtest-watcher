@@ -26,13 +26,11 @@ RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-ins
 
 COPY --from=build /app/publish .
 
-RUN mkdir -p /app/data /app/bin && chown -R ${APP_UID}:${APP_UID} /app/data /app/bin
+RUN mkdir -p /app/data /app/bin && chmod 777 /app/data /app/bin
 
 ARG PORT=2003
 ENV PORT=${PORT}
 ENV DOTNET_RUNNING_IN_CONTAINER=true
-
-USER ${APP_UID}
 
 VOLUME ["/app/data", "/app/bin"]
 EXPOSE ${PORT}
