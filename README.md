@@ -118,6 +118,7 @@ Most configuration is stored in the SQLite database and managed through the brow
 |---|---|---|
 | `PORT` | `2003` | Port the app listens on. Change the port mapping in `docker-compose.yml` to match |
 | `DISABLE_AUTH` | — | Set to `true` to turn sign-in off regardless of the saved settings. Use it to recover from a broken sign-in setup |
+| `DISABLE_UPDATE_CHECK` | `true` | Disables checking GitHub Releases for newer versions. Set to `false` to enable automatic update checks |
 | `RUN_TEST_ON_STARTUP` | — | Set to `true` to run a test 5 seconds after the app starts |
 | `DATA_DIRECTORY` | `data` in the working directory | Folder for the database, sign-in keys and cached server lists. The Docker image mounts a volume at `/app/data`, so leave it unset there |
 | `BIN_DIRECTORY` | `bin` in the working directory | Folder the speedtest command-line tools are downloaded to. The Docker image mounts a volume at `/app/bin`, so leave it unset there |

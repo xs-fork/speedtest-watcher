@@ -10,6 +10,7 @@ public sealed class SpeedtestWatcherOptionsSetup : IConfigureOptions<SpeedtestWa
     public const string DataDirectoryVariable = "DATA_DIRECTORY";
     public const string BinDirectoryVariable = "BIN_DIRECTORY";
     public const string DisableAuthVariable = "DISABLE_AUTH";
+    public const string DisableUpdateCheckVariable = "DISABLE_UPDATE_CHECK";
     public const string RunTestOnStartupVariable = "RUN_TEST_ON_STARTUP";
     public const string ProbeTargetsVariable = "PROBE_TARGETS";
     public const string OptimalPingVariable = "OPTIMAL_PING";
@@ -44,6 +45,8 @@ public sealed class SpeedtestWatcherOptionsSetup : IConfigureOptions<SpeedtestWa
         options.DataDirectory = Path.GetFullPath(Value(DataDirectoryVariable) ?? options.DataDirectory);
         options.BinDirectory = Path.GetFullPath(Value(BinDirectoryVariable) ?? options.BinDirectory);
         options.DisableAuth = IsSwitchedOn(Value(DisableAuthVariable));
+        if (Value(DisableUpdateCheckVariable) is { } disableUpdateCheck)
+            options.DisableUpdateCheck = IsSwitchedOn(disableUpdateCheck);
         options.RunTestOnStartup = IsSwitchedOn(Value(RunTestOnStartupVariable));
         options.ProbeTargets = Value(ProbeTargetsVariable);
         options.OptimalPing = Value(OptimalPingVariable);

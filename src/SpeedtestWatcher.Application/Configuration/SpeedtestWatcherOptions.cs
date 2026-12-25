@@ -12,6 +12,8 @@ public sealed class SpeedtestWatcherOptions
 
     public bool DisableAuth { get; set; }
 
+    public bool DisableUpdateCheck { get; set; } = true;
+
     public bool RunTestOnStartup { get; set; }
 
     public string? ProbeTargets { get; set; }

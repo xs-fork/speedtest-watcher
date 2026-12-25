@@ -1,5 +1,7 @@
 using System.Text.Json;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
+using SpeedtestWatcher.Application.Configuration;
 using SpeedtestWatcher.Application.Services.Interfaces;
 using SpeedtestWatcher.Application.Utils;
 
@@ -13,19 +15,27 @@ internal sealed partial class GitHubReleaseService : IReleaseService, IDisposabl
     private readonly IHttpClientFactory _httpClientFactory;
     private readonly TimeProvider _time;
     private readonly ILogger<GitHubReleaseService> _logger;
+    private readonly bool _disableUpdateCheck;
     private readonly SemaphoreSlim _lock = new(1, 1);
     private string? _latestVersion;
     private DateTimeOffset _askAgainAt = DateTimeOffset.MinValue;
 
-    public GitHubReleaseService(IHttpClientFactory httpClientFactory, TimeProvider time, ILogger<GitHubReleaseService> logger)
+    public GitHubReleaseService(
+        IHttpClientFactory httpClientFactory,
+        TimeProvider time,
+        ILogger<GitHubReleaseService> logger,
+        IOptions<SpeedtestWatcherOptions>? options = null)
     {
         _httpClientFactory = httpClientFactory;
         _time = time;
         _logger = logger;
+        _disableUpdateCheck = options?.Value.DisableUpdateCheck ?? false;
     }
 
     public async Task<string?> GetLatestVersionAsync(CancellationToken cancellationToken = default)
     {
+        if (_disableUpdateCheck) return null;
+
         await _lock.WaitAsync(cancellationToken);
         try
         {

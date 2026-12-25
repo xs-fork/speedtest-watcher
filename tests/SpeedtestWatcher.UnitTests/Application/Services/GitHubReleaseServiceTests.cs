@@ -1,5 +1,7 @@
 using System.Net;
+using Microsoft.Extensions.Options;
 using Microsoft.Extensions.Time.Testing;
+using SpeedtestWatcher.Application.Configuration;
 using SpeedtestWatcher.TestSupport;
 using SpeedtestWatcher.Application.Services;
 
@@ -70,6 +72,20 @@ public sealed class GitHubReleaseServiceTests : IDisposable
 
         Assert.All(answers, answer => Assert.Equal("1.4.0", answer));
         Assert.Single(_handler.Requests);
+    }
+
+    [Fact]
+    public async Task DisabledUpdateCheckMakesNoRequests()
+    {
+        using var disabled = new GitHubReleaseService(
+            new StubHttpClientFactory(_handler),
+            _time,
+            _logger,
+            Options.Create(new SpeedtestWatcherOptions { DisableUpdateCheck = true }));
+
+        Assert.Null(await disabled.GetLatestVersionAsync(TestContext.Current.CancellationToken));
+        Assert.Empty(_handler.Requests);
+        Assert.Empty(_logger.Warnings);
     }
 
     public void Dispose() => _releases.Dispose();
