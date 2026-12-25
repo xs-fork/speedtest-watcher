@@ -82,6 +82,32 @@ public sealed class SchedulerTests : IDisposable
         Assert.Equal(new DateTimeOffset(2026, 9, 22, 12, 2, 0, TimeSpan.Zero), _time.GetUtcNow());
     }
 
+    [Fact(Timeout = 15000)]
+    public async Task HourlyScheduleWaitsAFullHourFromStartupInsteadOfTopOfHour()
+    {
+        var cancellationToken = TestContext.Current.CancellationToken;
+        var startedAt = new DateTimeOffset(2026, 9, 22, 12, 50, 0, TimeSpan.Zero);
+        var time = new WaitAwareTimeProvider(startedAt);
+        var runner = new SignallingRunner();
+        _services = await RunTestServices.BuildAsync(_database, runner, cancellationToken, configure: services =>
+        {
+            services.AddSingleton<TimeProvider>(time);
+            services.AddSingleton(Options.Create(new SpeedtestWatcherOptions()));
+        });
+        await SaveAsync(new Dictionary<string, string> { ["cron"] = "0 * * * *", ["scheduleOffset"] = "false" }, cancellationToken);
+
+        using var scheduler = ActivatorUtilities.CreateInstance<SpeedtestSchedulerService>(_services);
+        await scheduler.StartAsync(cancellationToken);
+        var wait = await time.NextWaitAsync(cancellationToken);
+
+        Assert.Equal(TimeSpan.FromHours(1), wait);
+        time.Advance(wait);
+        await runner.Ran.WaitAsync(cancellationToken);
+
+        await scheduler.StopAsync(cancellationToken);
+        Assert.Equal(startedAt.AddHours(1), time.GetUtcNow());
+    }
+
     private async Task SaveAsync(Dictionary<string, string> changes, CancellationToken cancellationToken)
     {
         using var scope = _services!.CreateScope();

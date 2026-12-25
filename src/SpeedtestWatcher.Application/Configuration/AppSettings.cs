@@ -69,7 +69,8 @@ public sealed record AppSettings(
                 ServerListMode: Choice<ServerListMode>("serverListMode"),
                 Ookla: new ServerChoice(Optional("ooklaId"), List("ooklaServerIds")),
                 Libre: new ServerChoice(Optional("libreId"), List("libreServerIds")),
-                Iperf3Servers: ProbeTarget.ParseList(List("iperf3Servers"))),
+                Iperf3Servers: ProbeTarget.ParseList(List("iperf3Servers")),
+                RateLimitErrors: List("rateLimitErrors")),
             PreTestChecks: new PreTestCheckSettings(Flag("internetCheckEnabled"), Text("internetCheckUrl"), List("skipIps")),
             Monitoring: new MonitoringSettings(
                 Enabled: Flag("monitoringEnabled"),

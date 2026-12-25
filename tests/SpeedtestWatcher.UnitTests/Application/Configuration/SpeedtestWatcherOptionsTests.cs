@@ -14,7 +14,8 @@ public sealed class SpeedtestWatcherOptionsTests
             OptimalDownload = "500",
             OptimalUpload = "100",
             MaxPacketLoss = "1.5",
-            MaxBufferbloat = "40"
+            MaxBufferbloat = "40",
+            RateLimitErrors = "Limit reached,quota exceeded"
         };
 
         Assert.Equal("223.5.5.5:443,119.29.29.29:443,114.114.114.114:53", options.EffectiveProbeTargets);
@@ -23,6 +24,7 @@ public sealed class SpeedtestWatcherOptionsTests
         Assert.Equal("100", options.EffectiveDefault(SettingDefinitions.Find("upload")!));
         Assert.Equal("1.5", options.EffectiveDefault(SettingDefinitions.Find("maxPacketLoss")!));
         Assert.Equal("40", options.EffectiveDefault(SettingDefinitions.Find("maxBufferbloat")!));
+        Assert.Equal("Limit reached,quota exceeded", options.EffectiveDefault(SettingDefinitions.Find("rateLimitErrors")!));
     }
 
     [Fact]

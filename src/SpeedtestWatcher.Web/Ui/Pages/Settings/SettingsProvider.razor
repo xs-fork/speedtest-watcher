@@ -163,6 +163,12 @@
         }
     }
 
+    <MudDivider Class="my-4" />
+
+    <MudTextField T="string" @bind-Value="_rateLimitErrors" Label="@WebStrings.ProviderRateLimitErrors"
+                  Placeholder="@ProviderSettings.DefaultRateLimitErrors" Variant="Variant.Outlined" Margin="Margin.Dense" Immediate="true"
+                  HelperText="@WebStrings.ProviderRateLimitErrorsHelp" Class="mb-2" />
+
     @if (_provider == SpeedtestProvider.Ookla)
     {
         <div class="d-flex align-center mt-4">
@@ -195,6 +201,7 @@
     private string _serverId = SettingDefinitions.Unset;
     private string _customId = "";
     private string _libreUrl = "";
+    private string _rateLimitErrors = "";
     private bool _acceptedOokla;
     private bool _serversLoading;
     private bool _interfacesUnavailable;
@@ -252,6 +259,7 @@
         _serverIds[SpeedtestProvider.Ookla] = Saved.Ookla.ListedIds.ToList();
         _serverIds[SpeedtestProvider.Libre] = Saved.Libre.ListedIds.ToList();
         _serverIds[SpeedtestProvider.Iperf3] = Saved.Iperf3Servers.Select(server => server.ToString()).ToList();
+        _rateLimitErrors = string.Join(", ", Saved.RateLimitErrors);
 
         await Task.WhenAll(LoadInterfacesAsync(), LoadServersAsync(_provider));
     }
@@ -408,6 +416,10 @@
             AddIfChanged("iperf3Servers", SelectedIdList.Count > 0 ? string.Join(",", SelectedIdList) : SettingDefinitions.Unset, ConfiguredIperf3Servers());
         }
         AddIfChanged("interface", _interface, Saved.Interface ?? SettingDefinitions.Unset);
+        var rateLimitErrors = _rateLimitErrors.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        var rateLimitValue = rateLimitErrors.Length > 0 ? string.Join(",", rateLimitErrors) : SettingDefinitions.Unset;
+        var savedRateLimitValue = Saved.RateLimitErrors.Count > 0 ? string.Join(",", Saved.RateLimitErrors) : SettingDefinitions.Unset;
+        AddIfChanged("rateLimitErrors", rateLimitValue, savedRateLimitValue);
 
         var result = await Settings.SaveAsync([.. changes]);
         _saving = false;

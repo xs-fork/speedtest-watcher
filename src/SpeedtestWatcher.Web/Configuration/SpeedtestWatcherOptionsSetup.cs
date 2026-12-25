@@ -17,6 +17,7 @@ public sealed class SpeedtestWatcherOptionsSetup : IConfigureOptions<SpeedtestWa
     public const string OptimalUploadVariable = "OPTIMAL_UPLOAD";
     public const string MaxPacketLossVariable = "MAX_PACKET_LOSS";
     public const string MaxBufferbloatVariable = "MAX_BUFFERBLOAT";
+    public const string RateLimitErrorsVariable = "RATE_LIMIT_ERRORS";
     public const string DefaultIntegrationsVariable = "DEFAULT_INTEGRATIONS";
     public const string DefaultIntegrationsFileVariable = "DEFAULT_INTEGRATIONS_FILE";
     public const string DefaultLanguageVariable = "DEFAULT_LANGUAGE";
@@ -48,6 +49,7 @@ public sealed class SpeedtestWatcherOptionsSetup : IConfigureOptions<SpeedtestWa
         options.OptimalUpload = Value(OptimalUploadVariable);
         options.MaxPacketLoss = Value(MaxPacketLossVariable);
         options.MaxBufferbloat = Value(MaxBufferbloatVariable);
+        options.RateLimitErrors = Value(RateLimitErrorsVariable);
         options.DefaultIntegrationsJson = Value(DefaultIntegrationsVariable);
         options.DefaultIntegrationsFile = Value(DefaultIntegrationsFileVariable) is { } file ? Path.GetFullPath(file) : null;
         options.DefaultLanguage = SupportedLanguages.Normalize(Value(DefaultLanguageVariable));

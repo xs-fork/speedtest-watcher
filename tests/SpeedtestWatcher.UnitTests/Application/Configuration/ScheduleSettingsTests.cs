@@ -50,4 +50,40 @@ public class ScheduleSettingsTests
         Assert.Equal(_midnight.AddHours(1), schedule.NextRunAfter(_midnight, unhealthy: true));
         Assert.False(schedule.HasUnhealthySchedule);
     }
+
+    [Theory]
+    [InlineData("0 * * * *", 60)]
+    [InlineData("0 0,3,6,9,12,15,18,21 * * *", 180)]
+    [InlineData("0 0,6,12,18 * * *", 360)]
+    [InlineData("0 */2 * * *", 120)]
+    [InlineData("*/15 * * * *", 15)]
+    [InlineData("0,30 * * * *", 30)]
+    public void FixedIntervalSchedulesAdvanceFromStartTimeInsteadOfSnappingToTheHour(string cron, int expectedMinutes)
+    {
+        var startedAt = new DateTime(2026, 9, 1, 8, 50, 0, DateTimeKind.Utc);
+        var schedule = new ScheduleSettings(cron, RandomOffset: false);
+
+        Assert.Equal(startedAt.AddMinutes(expectedMinutes), schedule.NextRunAfter(startedAt));
+    }
+
+    [Theory]
+    [InlineData("*/15 * * * *", 15)]
+    [InlineData("0,30 * * * *", 30)]
+    [InlineData("0 * * * *", 60)]
+    public void UnhealthyFixedIntervalPresetsAlsoAdvanceFromStartTime(string unhealthyCron, int expectedMinutes)
+    {
+        var startedAt = new DateTime(2026, 9, 1, 8, 50, 0, DateTimeKind.Utc);
+        var schedule = new ScheduleSettings("0 0,6,12,18 * * *", RandomOffset: false, UnhealthyCron: unhealthyCron);
+
+        Assert.Equal(startedAt.AddMinutes(expectedMinutes), schedule.NextRunAfter(startedAt, unhealthy: true));
+    }
+
+    [Fact]
+    public void SpecificClockTimeSchedulesStillFollowCron()
+    {
+        var startedAt = new DateTime(2026, 9, 1, 8, 50, 0, DateTimeKind.Utc);
+        var schedule = new ScheduleSettings("23 * * * *", RandomOffset: false);
+
+        Assert.Equal(new DateTime(2026, 9, 1, 9, 23, 0, DateTimeKind.Utc), schedule.NextRunAfter(startedAt));
+    }
 }

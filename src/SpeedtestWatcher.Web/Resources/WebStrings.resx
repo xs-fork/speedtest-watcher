@@ -1368,6 +1368,12 @@
   <data name="ProviderInterfaceSaved" xml:space="preserve">
     <value>{0} (currently saved)</value>
   </data>
+  <data name="ProviderRateLimitErrors" xml:space="preserve">
+    <value>Rate-limit errors (no retry)</value>
+  </data>
+  <data name="ProviderRateLimitErrorsHelp" xml:space="preserve">
+    <value>Comma-separated error keywords that skip retries when matched (case-insensitive). Leave blank to always retry.</value>
+  </data>
   <data name="ProviderSaved" xml:space="preserve">
     <value>The provider settings have been saved</value>
   </data>

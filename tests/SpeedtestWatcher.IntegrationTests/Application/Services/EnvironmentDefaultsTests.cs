@@ -148,6 +148,40 @@ public sealed class EnvironmentDefaultsTests : IDisposable
         Assert.Contains("https://file.example/hook", hook.Data, StringComparison.Ordinal);
     }
 
+    [Fact]
+    public async Task SingleQuotedComposeJsonIsAcceptedAndInvalidJsonDoesNotWriteMarker()
+    {
+        var cancellationToken = TestContext.Current.CancellationToken;
+        var invalidOptions = Options.Create(new SpeedtestWatcherOptions
+        {
+            DataDirectory = _dataDirectory,
+            DefaultIntegrationsJson = "not-json"
+        });
+
+        await using (var db = _database.NewContext())
+        {
+            var repository = new IntegrationRepository(db);
+            await CreateSeeder(repository, invalidOptions).SeedDefaultsAsync(cancellationToken: cancellationToken);
+            Assert.False(File.Exists(invalidOptions.Value.IntegrationsSeedMarkerPath));
+        }
+
+        var quotedOptions = Options.Create(new SpeedtestWatcherOptions
+        {
+            DataDirectory = _dataDirectory,
+            DefaultIntegrationsJson = "'[{\"name\":\"webhook\",\"displayName\":\"DingTalk\",\"data\":{\"url\":\"http://dingtalk-proxy:5217/\",\"send_connection_lost\":true}}]'"
+        });
+
+        await using (var db = _database.NewContext())
+        {
+            var repository = new IntegrationRepository(db);
+            await CreateSeeder(repository, quotedOptions).SeedDefaultsAsync(cancellationToken: cancellationToken);
+
+            var hook = Assert.Single(await repository.ListAllAsync(cancellationToken));
+            Assert.Equal("DingTalk", hook.DisplayName);
+            Assert.Contains("http://dingtalk-proxy:5217/", hook.Data, StringComparison.Ordinal);
+        }
+    }
+
     private static IntegrationSeedService CreateSeeder(IntegrationRepository repository, IOptions<SpeedtestWatcherOptions> options) =>
         new(repository, TestIntegrations.Dispatcher(repository, new RecordingHandler()), options, NullLogger<IntegrationSeedService>.Instance);
 

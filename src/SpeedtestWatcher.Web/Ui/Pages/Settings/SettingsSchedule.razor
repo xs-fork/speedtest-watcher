@@ -195,7 +195,7 @@
     {
         try
         {
-            var next = CronExpression.Parse(cron, CronFormat.Standard).GetNextOccurrence(DateTime.UtcNow, TimeZoneInfo.Utc);
+            var next = new ScheduleSettings(cron, RandomOffset: false).NextRunAfter(DateTime.UtcNow);
             return next is { } utc ? PreferencesService.ToLocal(utc) : null;
         }
         catch (CronFormatException)

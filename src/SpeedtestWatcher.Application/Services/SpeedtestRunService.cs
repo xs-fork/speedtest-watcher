@@ -164,6 +164,11 @@ public sealed partial class SpeedtestRunService
             var customUrl = CustomUrl(provider, settings.Provider, failedCustomUrls);
             (result, bufferbloat) = await MeasuredRunAsync(provider, serverId, customUrl, settings.Provider.Interface, cancellationToken);
             if (result.Success) break;
+            if (settings.Provider.IsRateLimitError(result.Error))
+            {
+                LogRateLimited(result.Error);
+                break;
+            }
 
             if (!string.IsNullOrWhiteSpace(serverId)) failedServerIds.Add(serverId);
             if (result.ServerId > 0) failedServerIds.Add(result.ServerId.ToString(CultureInfo.InvariantCulture));
@@ -297,6 +302,9 @@ public sealed partial class SpeedtestRunService
 
     [LoggerMessage(Level = LogLevel.Warning, Message = "Speedtest failed ({Error}). Retrying once...")]
     private partial void LogRetrying(string? error);
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "Speedtest hit rate limit ({Error}). Skipping retries.")]
+    private partial void LogRateLimited(string? error);
 
     [LoggerMessage(Level = LogLevel.Information, Message = "Speedtest skipped: {Reason}")]
     private partial void LogSkipped(string reason);

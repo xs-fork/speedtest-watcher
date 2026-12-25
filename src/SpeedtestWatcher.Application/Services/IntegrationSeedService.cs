@@ -46,7 +46,9 @@ internal sealed partial class IntegrationSeedService : IIntegrationSeedService
         var rawJson = await ReadRawJsonAsync(cancellationToken);
         if (rawJson == null) return;
 
-        var seeded = await ApplyJsonAsync(rawJson, cancellationToken);
+        var (parsed, seeded) = await ApplyJsonAsync(rawJson, cancellationToken);
+        if (!parsed) return;
+
         await WriteMarkerAsync(cancellationToken);
 
         if (seeded > 0) LogSeeded(seeded);
@@ -70,17 +72,19 @@ internal sealed partial class IntegrationSeedService : IIntegrationSeedService
         return _options.DefaultIntegrationsJson;
     }
 
-    private async Task<int> ApplyJsonAsync(string rawJson, CancellationToken cancellationToken)
+    private async Task<(bool Parsed, int Seeded)> ApplyJsonAsync(string rawJson, CancellationToken cancellationToken)
     {
+        var normalized = UnwrapSingleQuotes(rawJson);
+
         JsonDocument document;
         try
         {
-            document = JsonDocument.Parse(rawJson);
+            document = JsonDocument.Parse(normalized);
         }
         catch (JsonException ex)
         {
             LogInvalidJson(ex);
-            return 0;
+            return (false, 0);
         }
 
         using (document)
@@ -88,7 +92,7 @@ internal sealed partial class IntegrationSeedService : IIntegrationSeedService
             if (document.RootElement.ValueKind != JsonValueKind.Array)
             {
                 LogExpectedArray();
-                return 0;
+                return (false, 0);
             }
 
             var seeded = 0;
@@ -97,8 +101,16 @@ internal sealed partial class IntegrationSeedService : IIntegrationSeedService
                 if (await SeedEntryAsync(entry, cancellationToken)) seeded++;
             }
 
-            return seeded;
+            return (true, seeded);
         }
+    }
+
+    private static string UnwrapSingleQuotes(string text)
+    {
+        var trimmed = text.Trim();
+        return trimmed.Length >= 2 && trimmed[0] == '\'' && trimmed[^1] == '\''
+            ? trimmed[1..^1].Trim()
+            : trimmed;
     }
 
     private async Task<bool> SeedEntryAsync(JsonElement entry, CancellationToken cancellationToken)

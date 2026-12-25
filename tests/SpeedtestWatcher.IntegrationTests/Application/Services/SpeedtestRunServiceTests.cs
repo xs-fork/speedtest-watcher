@@ -154,6 +154,33 @@ public sealed class SpeedtestRunServiceTests : IDisposable
         Assert.All(runner.CustomUrls, url => Assert.Contains(url, _iperf3Servers));
     }
 
+    [Fact(Timeout = 15000)]
+    public async Task RateLimitErrorSkipsRetriesImmediately()
+    {
+        var cancellationToken = TestContext.Current.CancellationToken;
+        var runner = new FailsFirstRunner { FirstError = "Ookla couldn't run the test: Limit reached:." };
+        var runs = await RunsAsync(runner, cancellationToken);
+
+        var result = await runs.RunAsync(TestType.Auto, cancellationToken: cancellationToken);
+
+        Assert.False(result.Success);
+        Assert.Equal(1, runner.Calls);
+    }
+
+    [Fact(Timeout = 15000)]
+    public async Task CustomRateLimitErrorSettingAppliesImmediately()
+    {
+        var cancellationToken = TestContext.Current.CancellationToken;
+        var runner = new FailsFirstRunner { FirstError = "Provider quota exceeded" };
+        var runs = await RunsAsync(runner, cancellationToken);
+        await SaveAsync(cancellationToken, ("rateLimitErrors", "Limit reached,quota exceeded"));
+
+        var result = await runs.RunAsync(TestType.Auto, cancellationToken: cancellationToken);
+
+        Assert.False(result.Success);
+        Assert.Equal(1, runner.Calls);
+    }
+
     private async Task SaveAsync(CancellationToken cancellationToken, params (string Key, string Value)[] changes)
     {
         using var scope = _services!.CreateScope();
@@ -197,6 +224,7 @@ public sealed class SpeedtestRunServiceTests : IDisposable
         public List<string?> CustomUrls { get; } = [];
         public Task RunStarted => _started.Task;
         public Func<Task>? BeforeRetry { get; set; }
+        public string FirstError { get; set; } = "Network unreachable";
 
         public void HoldNextRun()
         {
@@ -233,7 +261,7 @@ public sealed class SpeedtestRunServiceTests : IDisposable
             lock (_gate) _active--;
 
             return call == 1
-                ? new SpeedtestExecutionResult { Success = false, Error = "Network unreachable" }
+                ? new SpeedtestExecutionResult { Success = false, Error = FirstError }
                 : new SpeedtestExecutionResult { Success = true, Ping = 10, Download = 100, Upload = 50 };
         }
     }

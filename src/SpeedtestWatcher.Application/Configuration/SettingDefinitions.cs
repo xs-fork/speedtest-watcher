@@ -40,6 +40,7 @@ public static partial class SettingDefinitions
         new("ooklaServerIds", Unset, SettingVisibility.FullAccessOnly, UnsetOr(ServerIds)),
         new("libreServerIds", Unset, SettingVisibility.FullAccessOnly, UnsetOr(ServerIds)),
         new("iperf3Servers", Unset, SettingVisibility.FullAccessOnly, UnsetOr(Iperf3Servers)),
+        new("rateLimitErrors", ProviderSettings.DefaultRateLimitErrors, SettingVisibility.FullAccessOnly),
 
         new("monitoringEnabled", "true", SettingVisibility.Everyone, Boolean),
         new("monitoringTargets", MonitoringSettings.DefaultTargets, SettingVisibility.FullAccessOnly, ProbeTargets),

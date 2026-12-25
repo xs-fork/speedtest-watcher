@@ -1368,6 +1368,12 @@
   <data name="ProviderInterfaceSaved" xml:space="preserve">
     <value>{0}（当前已保存）</value>
   </data>
+  <data name="ProviderRateLimitErrors" xml:space="preserve">
+    <value>限流异常关键词（不重试）</value>
+  </data>
+  <data name="ProviderRateLimitErrorsHelp" xml:space="preserve">
+    <value>逗号分隔的错误关键词（不区分大小写）。测速报错包含任一关键词时立即停止重试，留空则始终重试。</value>
+  </data>
   <data name="ProviderSaved" xml:space="preserve">
     <value>提供商设置已保存</value>
   </data>

@@ -26,6 +26,8 @@ public sealed class SpeedtestWatcherOptions
 
     public string? MaxBufferbloat { get; set; }
 
+    public string? RateLimitErrors { get; set; }
+
     public string? DefaultIntegrationsJson { get; set; }
 
     public string? DefaultIntegrationsFile { get; set; }
@@ -51,6 +53,7 @@ public sealed class SpeedtestWatcherOptions
         "upload" => OptimalUpload,
         "maxPacketLoss" => MaxPacketLoss,
         "maxBufferbloat" => MaxBufferbloat,
+        "rateLimitErrors" => RateLimitErrors,
         _ => null
     };
 
