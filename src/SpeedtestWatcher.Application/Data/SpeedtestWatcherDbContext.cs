@@ -64,6 +64,8 @@ internal class SpeedtestWatcherDbContext : DbContext
             entity.Property(e => e.ResultId).HasColumnName("resultId");
             entity.Property(e => e.Time).HasColumnName("time").HasDefaultValue(0);
             entity.Property(e => e.Created).HasColumnName("created");
+            entity.HasIndex(e => new { e.Created, e.Id });
+            entity.HasIndex(e => new { e.Status, e.Created });
         });
 
         modelBuilder.Entity<ConfigEntry>(entity =>
@@ -107,6 +109,7 @@ internal class SpeedtestWatcherDbContext : DbContext
             entity.Property(e => e.StartedAt).HasColumnName("startedAt");
             entity.Property(e => e.EndedAt).HasColumnName("endedAt");
             entity.HasIndex(e => e.StartedAt);
+            entity.HasIndex(e => e.EndedAt);
         });
 
         modelBuilder.Entity<WatchSession>(entity =>

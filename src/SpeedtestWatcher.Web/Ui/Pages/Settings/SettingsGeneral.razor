@@ -131,7 +131,9 @@
         || _maxPacketLoss != Targets.PacketLoss
         || _maxBufferbloat != Targets.Bufferbloat;
 
-    private bool CheckUrlValid => WebAddress.IsHttp(_internetCheckUrl);
+    private bool CheckUrlValid =>
+        _internetCheckUrl.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries) is { Length: > 0 } urls
+        && urls.All(WebAddress.IsHttp);
 
     private List<string> SkipIpList => _skipIps.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).ToList();
 

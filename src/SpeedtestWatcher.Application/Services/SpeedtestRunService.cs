@@ -133,6 +133,21 @@ public sealed partial class SpeedtestRunService
         if (provider == SpeedtestProvider.None) return Failure("No provider selected");
         if (ProviderProblem(settings.Provider) is { } problem) return Failure(problem);
 
+        if (type == TestType.Auto && settings.Schedule.MonthlyDataCapGb is > 0 and var capGb)
+        {
+            var now = DateTime.UtcNow;
+            var monthStart = new DateTime(now.Year, now.Month, 1, 0, 0, 0, DateTimeKind.Utc);
+            var usedBytes = await _results.SumBytesSinceAsync(monthStart, cancellationToken);
+            var capBytes = (long)(capGb * 1024d * 1024d * 1024d);
+            if (usedBytes >= capBytes)
+            {
+                var usedGb = usedBytes / (1024d * 1024d * 1024d);
+                var reason = $"Monthly data cap reached ({usedGb:F1} / {capGb:F1} GB)";
+                await RecordSkippedAsync(type, reason, null, cancellationToken);
+                return new SpeedtestExecutionResult { Success = false, Skipped = true, Error = reason };
+            }
+        }
+
         var check = await _connectivity.CheckAsync(settings.PreTestChecks, cancellationToken);
         if (!check.Proceed)
         {
@@ -178,6 +193,7 @@ public sealed partial class SpeedtestRunService
         var previous = result.Success ? await _results.GetLatestCompletedAsync(cancellationToken) : null;
         var test = Record(result, type, settings.Targets, check.PublicIp, bufferbloat);
         test.Id = await _results.CreateAsync(test, cancellationToken);
+        _events.PublishTestFinished(SpeedtestDto.From(test));
 
         if (result.Success)
         {
@@ -195,7 +211,6 @@ public sealed partial class SpeedtestRunService
             await _dispatcher.PublishAsync(new TestFailed(test), cancellationToken);
         }
 
-        _events.PublishTestFinished(SpeedtestDto.From(test));
         return result;
     }
 

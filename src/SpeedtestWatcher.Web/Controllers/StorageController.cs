@@ -39,11 +39,20 @@ public class StorageController : ControllerBase
     /// <remarks>
     /// Downloads <c>speedtest-watcher-data.json</c>: every result, and the connection monitoring history (outages, watch sessions and probe rounds). It can be imported again with <c>PUT /api/storage/data</c>.
     /// </remarks>
+    /// <param name="compress">Return a gzip-compressed backup (<c>speedtest-watcher-data.json.gz</c>) when <c>true</c>.</param>
     /// <response code="200">The file.</response>
     [HttpGet("data")]
     [ProducesResponseType<Stream>(StatusCodes.Status200OK, "application/json")]
-    public async Task<IActionResult> ExportData(CancellationToken cancellationToken) =>
-        (await _data.ExportAsync(cancellationToken)).ToFileResult();
+    public async Task<IActionResult> ExportData([FromQuery] bool compress = false, CancellationToken cancellationToken = default)
+    {
+        if (!_data.CanExport) return Forbid();
+
+        var fileName = compress ? "speedtest-watcher-data.json.gz" : "speedtest-watcher-data.json";
+        Response.ContentType = compress ? "application/gzip" : "application/json";
+        Response.Headers.ContentDisposition = $"attachment; filename={fileName}";
+        await _data.WriteExportAsync(Response.Body, compress, cancellationToken);
+        return new EmptyResult();
+    }
 
     /// <summary>
     /// Restore a data backup

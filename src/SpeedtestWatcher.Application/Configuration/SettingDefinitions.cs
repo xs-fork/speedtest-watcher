@@ -1,7 +1,6 @@
 using SpeedtestWatcher.Application.Resources;
 using System.Collections.Frozen;
 using System.Globalization;
-using System.Net;
 using System.Text.RegularExpressions;
 using Cronos;
 using SpeedtestWatcher.Application.Enums;
@@ -29,6 +28,7 @@ public static partial class SettingDefinitions
         new("cron", "0 * * * *", SettingVisibility.FullAccessOnly, Cron),
         new("scheduleOffset", "true", SettingVisibility.FullAccessOnly, Boolean),
         new("unhealthyCron", Unset, SettingVisibility.FullAccessOnly, UnsetOr(Cron)),
+        new("monthlyDataCapGb", Unset, SettingVisibility.FullAccessOnly, UnsetOr(Number)),
 
         new("provider", SpeedtestProvider.None.ToName(), SettingVisibility.Everyone, OneOf<SpeedtestProvider>(() => ApplicationStrings.SettingInvalidProvider)),
         new("interface", Unset, SettingVisibility.Everyone),
@@ -50,7 +50,7 @@ public static partial class SettingDefinitions
         new("monitoringTestAfterReconnect", "false", SettingVisibility.Everyone, Boolean),
 
         new("internetCheckEnabled", "true", SettingVisibility.Everyone, Boolean),
-        new("internetCheckUrl", "https://icanhazip.com", SettingVisibility.FullAccessOnly, HttpUrl),
+        new("internetCheckUrl", "https://icanhazip.com", SettingVisibility.FullAccessOnly, HttpUrls),
         new("skipIps", Unset, SettingVisibility.FullAccessOnly, UnsetOr(IpAddresses)),
 
         new("chartRange", "7d", SettingVisibility.Everyone, OneOf(() => ApplicationStrings.SettingInvalidChartRange, "24h", "7d", "30d")),
@@ -83,6 +83,12 @@ public static partial class SettingDefinitions
 
     private static string? HttpUrl(string value) => WebAddress.IsHttp(value) ? null : ApplicationStrings.SettingUrlNeeded;
 
+    private static string? HttpUrls(string value) =>
+        value.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries) is { Length: > 0 } parts
+        && parts.All(WebAddress.IsHttp)
+            ? null
+            : ApplicationStrings.SettingUrlNeeded;
+
     private static string? Boolean(string value) =>
         value is "true" or "false" ? null : ApplicationStrings.SettingBooleanNeeded;
 
@@ -110,7 +116,7 @@ public static partial class SettingDefinitions
             : ApplicationStrings.Format(ApplicationStrings.SettingRoundsRange, MonitoringSettings.MostRounds);
 
     private static string? IpAddresses(string value) =>
-        value.Split(',').All(part => IPAddress.TryParse(part.Trim(), out _)) ? null : ApplicationStrings.SettingSkipIpsInvalid;
+        value.Split(',').All(part => IpRule.IsValid(part)) ? null : ApplicationStrings.SettingSkipIpsInvalid;
 
     private static string? RetentionDays(string value) =>
         int.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out var days) && days is >= 0 and <= MaxRetentionDays

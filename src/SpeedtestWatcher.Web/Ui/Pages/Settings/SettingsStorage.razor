@@ -60,7 +60,7 @@
                 <MudButton Variant="Variant.Outlined" StartIcon="@Icons.Material.Filled.Download" OnClick="ExportDataAsync">
                     @WebStrings.StorageExportData
                 </MudButton>
-                <MudFileUpload T="IBrowserFile" @ref="_dataUpload" Accept=".json" MaxFileSize="MaxDataImportBytes" FilesChanged="ImportDataAsync">
+                <MudFileUpload T="IBrowserFile" @ref="_dataUpload" Accept=".json,.gz" MaxFileSize="MaxDataImportBytes" FilesChanged="ImportDataAsync">
                     <SelectedTemplate />
                     <CustomContent>
                         <MudButton Variant="Variant.Outlined" StartIcon="@Icons.Material.Filled.UploadFile" Disabled="_importing"
@@ -192,8 +192,7 @@
 
     private async Task ImportDataAsync(IBrowserFile? file)
     {
-        var text = await ReadDataTextAsync(file);
-        var backup = text != null ? DataBackupFile.Parse(text) : null;
+        var backup = await ReadDataBackupAsync(file);
         if (backup == null)
         {
             Snackbar.Add(WebStrings.Format(WebStrings.StorageNotADataExport, ProjectInfo.Name), Severity.Error);
@@ -318,7 +317,7 @@
         }
     }
 
-    private async Task<string?> ReadDataTextAsync(IBrowserFile? file)
+    private async Task<DataBackupDto?> ReadDataBackupAsync(IBrowserFile? file)
     {
         if (file == null) return null;
 
@@ -326,8 +325,7 @@
         try
         {
             await using var stream = file.OpenReadStream(MaxDataImportBytes);
-            using var reader = new StreamReader(stream, Encoding.UTF8);
-            return await reader.ReadToEndAsync();
+            return await DataBackupFile.ParseStreamAsync(stream);
         }
         catch (IOException ex)
         {

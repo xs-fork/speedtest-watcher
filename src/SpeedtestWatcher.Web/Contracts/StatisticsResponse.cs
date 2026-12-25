@@ -74,6 +74,11 @@ public sealed record StatisticsResponse
     public required IReadOnlyList<HourlyAverageResponse> HourlyAverages { get; init; }
 
     /// <summary>
+    /// Averages of the completed tests grouped by server, ordered by test count descending.
+    /// </summary>
+    public required IReadOnlyList<ServerAverageResponse> ServerAverages { get; init; }
+
+    /// <summary>
     /// Chart points, oldest first. Up to 300 tests give one point each. More are averaged into 300 equal slices of the period, and slices without tests are left out.
     /// </summary>
     public required IReadOnlyList<ChartPointResponse> Points { get; init; }
@@ -104,6 +109,7 @@ public sealed record StatisticsResponse
         BufferbloatUp = MetricSummaryResponse.From(statistics.BufferbloatUp),
         DataUsedBytes = statistics.DataUsedBytes,
         HourlyAverages = statistics.HourlyAverages.Select(HourlyAverageResponse.From).ToList(),
+        ServerAverages = (statistics.ServerAverages ?? []).Select(ServerAverageResponse.From).ToList(),
         Points = statistics.ChartPoints.Select(ChartPointResponse.From).ToList(),
         RawDataPoints = statistics.RawDataPoints,
         Downsampled = statistics.Downsampled

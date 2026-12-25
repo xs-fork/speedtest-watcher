@@ -42,7 +42,7 @@ public static class ApplicationInstaller
         services.AddDbContext<SpeedtestWatcherDbContext>((provider, options) =>
         {
             var databasePath = provider.GetRequiredService<IOptions<SpeedtestWatcherOptions>>().Value.DatabasePath;
-            options.UseSqlite($"Data Source={databasePath};Cache=Shared");
+            options.UseSqlite($"Data Source={databasePath}").AddInterceptors(SqlitePragmaInterceptor.Instance);
         });
 
         services.AddScoped<ISpeedtestRepository, SpeedtestRepository>();

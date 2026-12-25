@@ -91,6 +91,10 @@
             <MudSwitch @bind-Value="_scheduleOffset" Color="Color.Primary" />
         </div>
 
+        <MudNumericField T="double?" @bind-Value="_monthlyDataCapGb" Label="@WebStrings.ScheduleMonthlyDataCap" Variant="Variant.Outlined"
+                         Margin="Margin.Dense" Min="0" Clearable="true" Immediate="true"
+                         HelperText="@WebStrings.ScheduleMonthlyDataCapHelp" Class="sw-narrow-field mb-4" />
+
         <div class="d-flex flex-wrap align-center justify-space-between gap-2">
             <MudButton Variant="Variant.Filled" Color="Color.Primary"
                        Disabled="@(!ScheduleDirty || !ScheduleValid)" OnClick="SaveScheduleAsync">
@@ -173,6 +177,7 @@
     private string _cronMode = EveryHour;
     private string _customCron = EveryHour;
     private bool _scheduleOffset;
+    private double? _monthlyDataCapGb;
 
     private bool _unhealthyOn;
     private string _unhealthyMode = EveryFifteenMinutes;
@@ -207,7 +212,8 @@
     private bool ScheduleDirty =>
         EffectiveCron != Settings.Current.Schedule.Cron
         || _scheduleOffset != Settings.Current.Schedule.RandomOffset
-        || EffectiveUnhealthyCron != Settings.Current.Schedule.UnhealthyCron;
+        || EffectiveUnhealthyCron != Settings.Current.Schedule.UnhealthyCron
+        || _monthlyDataCapGb != Settings.Current.Schedule.MonthlyDataCapGb;
 
     private bool ScheduleValid => NextRun != null && (!_unhealthyOn || UnhealthyNextRun != null);
 
@@ -238,6 +244,7 @@
         _cronMode = CronPresets.Any(p => p.Cron == cron) ? cron : CustomMode;
         _customCron = cron;
         _scheduleOffset = Settings.Current.Schedule.RandomOffset;
+        _monthlyDataCapGb = Settings.Current.Schedule.MonthlyDataCapGb;
 
         if (Settings.Current.Schedule.UnhealthyCron is { } unhealthyCron)
         {
@@ -261,10 +268,14 @@
 
     private async Task SaveScheduleAsync()
     {
+        var capValue = _monthlyDataCapGb is > 0 and var cap
+            ? cap.ToString(System.Globalization.CultureInfo.InvariantCulture)
+            : SettingDefinitions.Unset;
         var result = await Settings.SaveAsync(
             ("cron", EffectiveCron),
             ("scheduleOffset", _scheduleOffset ? "true" : "false"),
-            ("unhealthyCron", EffectiveUnhealthyCron ?? SettingDefinitions.Unset));
+            ("unhealthyCron", EffectiveUnhealthyCron ?? SettingDefinitions.Unset),
+            ("monthlyDataCapGb", capValue));
         if (result.Succeeded) Snackbar.Add(WebStrings.ScheduleSaved, Severity.Success);
         else Snackbar.Add(result.Message ?? SettingsStateService.SaveFailed, Severity.Error);
     }

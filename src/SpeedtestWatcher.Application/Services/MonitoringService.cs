@@ -41,7 +41,7 @@ public sealed class MonitoringService
         var snapshot = _state.Current;
         var watching = (await _settings.GetAsync(cancellationToken)).Monitoring.Watching;
         var sessions = await _monitoring.ListWatchSessionsSinceAsync(now.AddDays(-30), cancellationToken);
-        var outages = await _monitoring.ListOutagesSinceAsync(now.AddDays(-30), MostOutagesListed, cancellationToken);
+        var outages = await _monitoring.ListAllOutagesSinceAsync(now.AddDays(-30), cancellationToken);
         var open = await _monitoring.GetOpenOutageAsync(cancellationToken);
 
         return new MonitoringStatusDto(
@@ -59,7 +59,7 @@ public sealed class MonitoringService
     public async Task<UptimeDto> UptimeAsync(DateTime fromUtc, DateTime toUtc, CancellationToken cancellationToken = default)
     {
         var sessions = await _monitoring.ListWatchSessionsSinceAsync(fromUtc, cancellationToken);
-        var outages = await _monitoring.ListOutagesSinceAsync(fromUtc, MostOutagesListed, cancellationToken);
+        var outages = await _monitoring.ListAllOutagesSinceAsync(fromUtc, cancellationToken);
         return Uptime.Over(fromUtc, toUtc, sessions, outages, DateTime.UtcNow);
     }
 
@@ -74,7 +74,7 @@ public sealed class MonitoringService
     {
         var now = DateTime.UtcNow;
         TimeZones.TryFindTimeZone(timeZoneId ?? "", out var timeZone);
-        var outages = await _monitoring.ListOutagesSinceAsync(now.AddDays(-DaysInTheYearView), MostOutagesListed, cancellationToken);
+        var outages = await _monitoring.ListAllOutagesSinceAsync(now.AddDays(-DaysInTheYearView), cancellationToken);
         return Uptime.ByDay(DaysInTheYearView, outages, timeZone, now);
     }
 

@@ -13,19 +13,24 @@ namespace SpeedtestWatcher.Application.Services;
 
 internal partial class IntegrationDispatchService : IIntegrationDispatchService
 {
+    private const int MaxConcurrentDispatches = 4;
+
     private readonly IIntegrationRepository _repository;
     private readonly Dictionary<string, IIntegrationTypeService> _integrations;
     private readonly HeartbeatScheduleService _heartbeats;
+    private readonly DeferredIntegrationQueue _deferred;
     private readonly ILogger<IntegrationDispatchService> _logger;
 
     public IntegrationDispatchService(
         IIntegrationRepository repository,
         IEnumerable<IIntegrationTypeService> integrations,
         HeartbeatScheduleService heartbeats,
-        ILogger<IntegrationDispatchService> logger)
+        ILogger<IntegrationDispatchService> logger,
+        DeferredIntegrationQueue? deferred = null)
     {
         _repository = repository;
         _heartbeats = heartbeats;
+        _deferred = deferred ?? new DeferredIntegrationQueue();
         _logger = logger;
 
         var byName = new Dictionary<string, IIntegrationTypeService>(StringComparer.OrdinalIgnoreCase);
@@ -39,34 +44,78 @@ internal partial class IntegrationDispatchService : IIntegrationDispatchService
     public async Task PublishAsync(IntegrationEvent integrationEvent, CancellationToken cancellationToken = default)
     {
         var stored = await _repository.ListAllAsync(cancellationToken);
+        if (stored.Count == 0) return;
 
-        foreach (var integration in stored)
+        using var gate = new SemaphoreSlim(MaxConcurrentDispatches);
+        var activityUpdates = new System.Collections.Concurrent.ConcurrentQueue<(string Id, bool Failed)>();
+
+        await Task.WhenAll(stored.Select(async integration =>
         {
-            var settings = IntegrationSettings.Parse(integration.Data);
-            if (settings == null)
-            {
-                LogUnreadableSettings(integration.Name, integration.Id);
-                await _repository.UpdateActivityAsync(integration.Id, true, cancellationToken);
-                continue;
-            }
-
-            if (integrationEvent is Heartbeat && !_heartbeats.IsDue(integration.Id, settings.GetInt("interval", 1))) continue;
-
+            await gate.WaitAsync(cancellationToken);
             try
             {
-                var result = await HandleAsync(integration, integrationEvent, settings, cancellationToken);
-                if (result.Outcome == IntegrationOutcome.NotApplicable) continue;
-
-                if (result.Outcome == IntegrationOutcome.Failed)
-                    LogIntegrationFailed(integration.Name, integration.Id, result.Error);
-
-                await _repository.UpdateActivityAsync(integration.Id, result.Outcome == IntegrationOutcome.Failed, cancellationToken);
+                var failed = await DispatchOneAsync(integration, integrationEvent, cancellationToken);
+                if (failed.HasValue)
+                {
+                    activityUpdates.Enqueue((integration.Id, failed.Value));
+                }
             }
-            catch (Exception ex) when (ex is not OperationCanceledException || !cancellationToken.IsCancellationRequested)
+            finally
             {
-                LogDispatchFailed(ex, integration.Name, integration.Id);
-                await _repository.UpdateActivityAsync(integration.Id, true, cancellationToken);
+                gate.Release();
             }
+        }));
+
+        foreach (var (id, failed) in activityUpdates)
+        {
+            await _repository.UpdateActivityAsync(id, failed, cancellationToken);
+        }
+    }
+
+    private async Task<bool?> DispatchOneAsync(IntegrationData integration, IntegrationEvent integrationEvent, CancellationToken cancellationToken)
+    {
+        var settings = IntegrationSettings.Parse(integration.Data);
+        if (settings == null)
+        {
+            LogUnreadableSettings(integration.Name, integration.Id);
+            return true;
+        }
+
+        if (integrationEvent is Heartbeat && !_heartbeats.IsDue(integration.Id, settings.GetInt("interval", 1))) return null;
+
+        if (integrationEvent is ConnectionRestored)
+        {
+            foreach (var pending in _deferred.Drain(integration.Id))
+            {
+                try
+                {
+                    await HandleAsync(integration, pending, settings, cancellationToken);
+                }
+                catch (Exception ex) when (ex is not OperationCanceledException || !cancellationToken.IsCancellationRequested)
+                {
+                    LogDispatchFailed(ex, integration.Name, integration.Id);
+                }
+            }
+        }
+
+        try
+        {
+            var result = await HandleAsync(integration, integrationEvent, settings, cancellationToken);
+            if (result.Outcome == IntegrationOutcome.NotApplicable) return null;
+
+            if (result.Outcome == IntegrationOutcome.Failed)
+            {
+                LogIntegrationFailed(integration.Name, integration.Id, result.Error);
+                if (integrationEvent is ConnectionLost) _deferred.Enqueue(integration.Id, integrationEvent);
+            }
+
+            return result.Outcome == IntegrationOutcome.Failed;
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException || !cancellationToken.IsCancellationRequested)
+        {
+            LogDispatchFailed(ex, integration.Name, integration.Id);
+            if (integrationEvent is ConnectionLost) _deferred.Enqueue(integration.Id, integrationEvent);
+            return true;
         }
     }
 

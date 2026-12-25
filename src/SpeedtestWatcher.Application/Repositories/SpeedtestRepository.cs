@@ -24,21 +24,25 @@ internal class SpeedtestRepository : ISpeedtestRepository
 
     public async Task<Speedtest?> GetByIdAsync(int id, CancellationToken cancellationToken = default)
     {
-        return await _db.Speedtests.FindAsync([id], cancellationToken);
+        return await _db.Speedtests.AsNoTracking().FirstOrDefaultAsync(t => t.Id == id, cancellationToken);
     }
 
     public async Task<Speedtest?> GetLatestAsync(CancellationToken cancellationToken = default)
     {
         return await _db.Speedtests
+            .AsNoTracking()
             .OrderByDescending(t => t.Created)
+            .ThenByDescending(t => t.Id)
             .FirstOrDefaultAsync(cancellationToken);
     }
 
     public async Task<Speedtest?> GetLatestCompletedAsync(CancellationToken cancellationToken = default)
     {
         return await _db.Speedtests
+            .AsNoTracking()
             .Where(t => t.Status == TestStatus.Completed)
             .OrderByDescending(t => t.Created)
+            .ThenByDescending(t => t.Id)
             .FirstOrDefaultAsync(cancellationToken);
     }
 
@@ -81,7 +85,7 @@ internal class SpeedtestRepository : ISpeedtestRepository
 
     private IQueryable<Speedtest> Filter(TestStatus? status, TestType? type, bool? healthy)
     {
-        var query = _db.Speedtests.AsQueryable();
+        var query = _db.Speedtests.AsNoTracking();
 
         if (status is { } wantedStatus)
         {
@@ -104,18 +108,14 @@ internal class SpeedtestRepository : ISpeedtestRepository
     public async Task<List<Speedtest>> ListAllAsync(CancellationToken cancellationToken = default)
     {
         return await _db.Speedtests
+            .AsNoTracking()
             .OrderByDescending(t => t.Created)
             .ToListAsync(cancellationToken);
     }
 
     public async Task<bool> DeleteByIdAsync(int id, CancellationToken cancellationToken = default)
     {
-        var entity = await _db.Speedtests.FindAsync([id], cancellationToken);
-        if (entity == null) return false;
-
-        _db.Speedtests.Remove(entity);
-        await _db.SaveChangesAsync(cancellationToken);
-        return true;
+        return await _db.Speedtests.Where(t => t.Id == id).ExecuteDeleteAsync(cancellationToken) > 0;
     }
 
     public async Task<bool> DeleteAllAsync(CancellationToken cancellationToken = default)
@@ -159,6 +159,7 @@ internal class SpeedtestRepository : ISpeedtestRepository
     public async Task<List<Speedtest>> ListCreatedBetweenAsync(DateTime fromUtc, DateTime toUtc, CancellationToken cancellationToken = default)
     {
         return await _db.Speedtests
+            .AsNoTracking()
             .Where(t => t.Created >= fromUtc && t.Created <= toUtc)
             .OrderBy(t => t.Created)
             .ToListAsync(cancellationToken);

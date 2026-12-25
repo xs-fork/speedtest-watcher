@@ -28,6 +28,10 @@ public sealed class SpeedtestWatcherOptions
 
     public string? RateLimitErrors { get; set; }
 
+    public string? MonthlyDataCapGb { get; set; }
+
+    public string? TrustedProxies { get; set; }
+
     public string? DefaultIntegrationsJson { get; set; }
 
     public string? DefaultIntegrationsFile { get; set; }
@@ -54,6 +58,7 @@ public sealed class SpeedtestWatcherOptions
         "maxPacketLoss" => MaxPacketLoss,
         "maxBufferbloat" => MaxBufferbloat,
         "rateLimitErrors" => RateLimitErrors,
+        "monthlyDataCapGb" => MonthlyDataCapGb,
         _ => null
     };
 

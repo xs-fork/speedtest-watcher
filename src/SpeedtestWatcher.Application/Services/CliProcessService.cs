@@ -44,14 +44,18 @@ internal partial class CliProcessService : ICliProcessService
             process.StartInfo = psi;
             var stdoutBuilder = new StringBuilder();
             var stderrBuilder = new StringBuilder();
+            var stdoutDone = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+            var stderrDone = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
 
             process.OutputDataReceived += (_, e) =>
             {
-                if (e.Data != null) stdoutBuilder.AppendLine(e.Data);
+                if (e.Data == null) stdoutDone.TrySetResult();
+                else stdoutBuilder.AppendLine(e.Data);
             };
             process.ErrorDataReceived += (_, e) =>
             {
-                if (e.Data != null) stderrBuilder.AppendLine(e.Data);
+                if (e.Data == null) stderrDone.TrySetResult();
+                else stderrBuilder.AppendLine(e.Data);
             };
 
             process.Start();
@@ -64,6 +68,7 @@ internal partial class CliProcessService : ICliProcessService
             try
             {
                 await process.WaitForExitAsync(linkedCts.Token);
+                await Task.WhenAll(stdoutDone.Task, stderrDone.Task).WaitAsync(TimeSpan.FromSeconds(5), linkedCts.Token);
             }
             catch (OperationCanceledException)
             {

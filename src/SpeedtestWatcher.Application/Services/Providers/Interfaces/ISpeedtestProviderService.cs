@@ -19,6 +19,8 @@ public interface ISpeedtestProviderService
 
     string? DownloadUrl(PlatformTarget target);
 
+    string? DownloadSha256(PlatformTarget target) => null;
+
     ToolArguments BuildArguments(RunOptions options);
 
     SpeedtestExecutionResult ParseResult(ToolOutput output, RunOptions options);

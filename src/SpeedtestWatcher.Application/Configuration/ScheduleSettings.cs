@@ -4,7 +4,7 @@ using Cronos;
 
 namespace SpeedtestWatcher.Application.Configuration;
 
-public sealed partial record ScheduleSettings(string Cron, bool RandomOffset, string? UnhealthyCron = null)
+public sealed partial record ScheduleSettings(string Cron, bool RandomOffset, string? UnhealthyCron = null, double? MonthlyDataCapGb = null)
 {
     private const int MostRunsCounted = 50_000;
 

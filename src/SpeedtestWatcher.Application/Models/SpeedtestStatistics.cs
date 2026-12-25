@@ -18,4 +18,5 @@ public sealed record SpeedtestStatistics(
     long DataUsedBytes,
     int RawDataPoints,
     bool Downsampled,
-    DateRangeDto DateRange);
+    DateRangeDto DateRange,
+    IReadOnlyList<ServerAverageDto>? ServerAverages = null);

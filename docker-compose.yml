@@ -25,6 +25,9 @@ services:
       - OPTIMAL_UPLOAD=${OPTIMAL_UPLOAD:-50}
       - MAX_PACKET_LOSS=${MAX_PACKET_LOSS:-}
       - MAX_BUFFERBLOAT=${MAX_BUFFERBLOAT:-}
+      - MONTHLY_DATA_CAP_GB=${MONTHLY_DATA_CAP_GB:-}
+      # Optional comma-separated reverse proxy IPs/CIDRs (or "*" for all). Defaults to loopback + private LAN/Docker networks.
+      - TRUSTED_PROXIES=${TRUSTED_PROXIES:-}
       # Comma-separated error keywords that skip speedtest retries immediately when matched (case-insensitive).
       - RATE_LIMIT_ERRORS=${RATE_LIMIT_ERRORS:-Limit reached,Too Many Requests,rate limit}
       # Initial default integrations as a JSON array, or a file path (DEFAULT_INTEGRATIONS_FILE takes precedence).

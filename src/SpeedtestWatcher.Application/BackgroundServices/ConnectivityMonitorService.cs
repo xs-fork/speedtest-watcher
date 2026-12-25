@@ -28,6 +28,9 @@ internal sealed partial class ConnectivityMonitorService : BackgroundService
     private readonly OutageTracker _tracker = new();
 
     private CancellationTokenSource _settingsChanged = new();
+    private MonitoringSettings? _cachedSettings;
+    private volatile bool _settingsDirty = true;
+    private bool _reconciledOpenOutage;
     private int? _sessionId;
     private DateTime? _lastReconnectTest;
 
@@ -96,8 +99,16 @@ internal sealed partial class ConnectivityMonitorService : BackgroundService
         using var scope = _scopes.CreateScope();
         var monitoring = scope.ServiceProvider.GetRequiredService<IMonitoringRepository>();
 
-        _sessionId ??= (await monitoring.StartWatchingAsync(at, stoppingToken)).Id;
-        await monitoring.AddRoundAsync(new ProbeRound
+        if (!_reconciledOpenOutage)
+        {
+            _reconciledOpenOutage = true;
+            if (await monitoring.GetOpenOutageAsync(stoppingToken) != null)
+            {
+                _tracker.ResumeDown();
+            }
+        }
+
+        _sessionId = await monitoring.RecordRoundAsync(new ProbeRound
         {
             At = at,
             Passed = result.Passed,
@@ -105,9 +116,7 @@ internal sealed partial class ConnectivityMonitorService : BackgroundService
             Asked = result.Asked,
             FastestMilliseconds = result.FastestMilliseconds,
             DuringTest = duringTest
-        }, stoppingToken);
-        if (!await monitoring.KeepWatchingAsync(_sessionId.Value, at, stoppingToken))
-            _sessionId = (await monitoring.StartWatchingAsync(at, stoppingToken)).Id;
+        }, _sessionId, stoppingToken);
 
         if (duringTest && !result.Passed) return;
 
@@ -142,16 +151,29 @@ internal sealed partial class ConnectivityMonitorService : BackgroundService
         LogConnectionRestored(downtime.TotalSeconds);
         await integrations.PublishAsync(new ConnectionRestored(at, downtime), stoppingToken);
 
-        if (settings.TestAfterReconnect) await TestAfterReconnectAsync(at, services, stoppingToken);
+        if (settings.TestAfterReconnect) TriggerTestAfterReconnect(at, stoppingToken);
     }
 
-    private async Task TestAfterReconnectAsync(DateTime at, IServiceProvider services, CancellationToken stoppingToken)
+    private void TriggerTestAfterReconnect(DateTime at, CancellationToken stoppingToken)
     {
         if (_lastReconnectTest is { } last && at - last < _betweenReconnectTests) return;
 
         _lastReconnectTest = at;
         LogTestingAfterReconnect();
-        await services.GetRequiredService<SpeedtestRunService>().RunAsync(TestType.Auto, cancellationToken: stoppingToken);
+        _ = Task.Run(() => RunReconnectTestInOwnScopeAsync(stoppingToken), CancellationToken.None);
+    }
+
+    private async Task RunReconnectTestInOwnScopeAsync(CancellationToken stoppingToken)
+    {
+        try
+        {
+            using var scope = _scopes.CreateScope();
+            await scope.ServiceProvider.GetRequiredService<SpeedtestRunService>().RunAsync(TestType.Auto, cancellationToken: stoppingToken);
+        }
+        catch (Exception ex) when (!stoppingToken.IsCancellationRequested)
+        {
+            LogReconnectTestFailed(ex);
+        }
     }
 
     private void StopWatching()
@@ -159,6 +181,7 @@ internal sealed partial class ConnectivityMonitorService : BackgroundService
         if (_sessionId == null && _tracker.Health == ConnectionHealth.Unknown) return;
 
         _sessionId = null;
+        _reconciledOpenOutage = false;
         _tracker.Forget();
         _state.StopWatching();
     }
@@ -166,13 +189,22 @@ internal sealed partial class ConnectivityMonitorService : BackgroundService
     private void OnSettingsChanged(IReadOnlyDictionary<string, string> changes)
     {
         if (changes.Keys.Any(key => key.StartsWith("monitoring", StringComparison.OrdinalIgnoreCase)))
-            Interlocked.Exchange(ref _settingsChanged, new CancellationTokenSource()).Cancel();
+        {
+            _settingsDirty = true;
+            var previous = Interlocked.Exchange(ref _settingsChanged, new CancellationTokenSource());
+            previous.Cancel();
+            previous.Dispose();
+        }
     }
 
     private async Task<MonitoringSettings> ReadSettingsAsync(CancellationToken stoppingToken)
     {
+        if (!_settingsDirty && _cachedSettings is { } cached) return cached;
+
         using var scope = _scopes.CreateScope();
-        return (await scope.ServiceProvider.GetRequiredService<ISettingsRepository>().GetAsync(stoppingToken)).Monitoring;
+        _cachedSettings = (await scope.ServiceProvider.GetRequiredService<ISettingsRepository>().GetAsync(stoppingToken)).Monitoring;
+        _settingsDirty = false;
+        return _cachedSettings;
     }
 
     [LoggerMessage(Level = LogLevel.Warning, Message = "A connection probe round failed")]
@@ -186,4 +218,7 @@ internal sealed partial class ConnectivityMonitorService : BackgroundService
 
     [LoggerMessage(Level = LogLevel.Information, Message = "Running a speedtest after the connection came back")]
     private partial void LogTestingAfterReconnect();
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "The speedtest after reconnect failed")]
+    private partial void LogReconnectTestFailed(Exception exception);
 }

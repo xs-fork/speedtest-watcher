@@ -1,5 +1,6 @@
 using System.IO.Compression;
 using System.Runtime.InteropServices;
+using System.Security.Cryptography;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using SpeedtestWatcher.Application.Configuration;
@@ -40,7 +41,11 @@ internal partial class CliBinaryService : ICliBinaryService
     {
         Directory.CreateDirectory(_binDirectory);
 
-        foreach (var providerService in _providerServices.Values.Where(providerService => !File.Exists(BinaryPath(providerService)) && providerService.DownloadUrl(PlatformTarget.Current) != null))
+        var missing = _providerServices.Values
+            .Where(providerService => !File.Exists(BinaryPath(providerService)) && providerService.DownloadUrl(PlatformTarget.Current) != null)
+            .ToList();
+
+        await Task.WhenAll(missing.Select(async providerService =>
         {
             try
             {
@@ -53,7 +58,7 @@ internal partial class CliBinaryService : ICliBinaryService
             {
                 LogDownloadFailed(ex, providerService.Provider);
             }
-        }
+        }));
     }
 
     private string BinaryPath(ISpeedtestProviderService providerService) => Path.Combine(_binDirectory, FileName(providerService));
@@ -83,6 +88,16 @@ internal partial class CliBinaryService : ICliBinaryService
                 await response.Content.CopyToAsync(fs, cancellationToken);
             }
 
+            if (providerService.DownloadSha256(PlatformTarget.Current) is { Length: > 0 } expectedSha256)
+            {
+                await using var checkStream = File.OpenRead(tempFile);
+                var actualSha256 = Convert.ToHexString(await SHA256.HashDataAsync(checkStream, cancellationToken));
+                if (!actualSha256.Equals(expectedSha256.Trim(), StringComparison.OrdinalIgnoreCase))
+                {
+                    throw new InvalidDataException($"SHA-256 mismatch for {providerService.Provider}: expected {expectedSha256}, got {actualSha256}");
+                }
+            }
+
             ExtractBinary(tempFile, BinaryPath(providerService));
         }
         finally
@@ -104,38 +119,65 @@ internal partial class CliBinaryService : ICliBinaryService
     private void ExtractBinary(string archivePath, string targetPath)
     {
         var targetFileName = Path.GetFileName(targetPath);
+        var stagedPath = $"{targetPath}.tmp.{Guid.NewGuid():N}";
+        var extracted = false;
 
-        if (archivePath.EndsWith(".zip", StringComparison.OrdinalIgnoreCase))
+        try
         {
-            using var archive = ZipFile.OpenRead(archivePath);
-            foreach (var entry in archive.Entries)
+            if (archivePath.EndsWith(".zip", StringComparison.OrdinalIgnoreCase))
             {
-                if (entry.Name.Equals(targetFileName, StringComparison.OrdinalIgnoreCase) ||
-                    entry.Name.Equals(Path.GetFileNameWithoutExtension(targetFileName), StringComparison.OrdinalIgnoreCase))
+                using var archive = ZipFile.OpenRead(archivePath);
+                foreach (var entry in archive.Entries)
                 {
-                    entry.ExtractToFile(targetPath, true);
-                    SetExecutablePermissions(targetPath);
-                    return;
+                    if (entry.Name.Equals(targetFileName, StringComparison.OrdinalIgnoreCase) ||
+                        entry.Name.Equals(Path.GetFileNameWithoutExtension(targetFileName), StringComparison.OrdinalIgnoreCase))
+                    {
+                        entry.ExtractToFile(stagedPath, true);
+                        extracted = true;
+                        break;
+                    }
                 }
             }
-        }
-        else
-        {
-            using var fileStream = File.OpenRead(archivePath);
-            using var gzStream = new GZipStream(fileStream, CompressionMode.Decompress);
-            using var tarReader = new System.Formats.Tar.TarReader(gzStream);
-            while (tarReader.GetNextEntry() is { } entry)
+            else
             {
-                if (entry.EntryType is System.Formats.Tar.TarEntryType.RegularFile or System.Formats.Tar.TarEntryType.V7RegularFile)
+                using var fileStream = File.OpenRead(archivePath);
+                using var gzStream = new GZipStream(fileStream, CompressionMode.Decompress);
+                using var tarReader = new System.Formats.Tar.TarReader(gzStream);
+                while (tarReader.GetNextEntry() is { } entry)
                 {
-                    var entryName = Path.GetFileName(entry.Name);
-                    if (entryName.Equals(targetFileName, StringComparison.OrdinalIgnoreCase) ||
-                        entryName.Equals(Path.GetFileNameWithoutExtension(targetFileName), StringComparison.OrdinalIgnoreCase))
+                    if (entry.EntryType is System.Formats.Tar.TarEntryType.RegularFile or System.Formats.Tar.TarEntryType.V7RegularFile)
                     {
-                        entry.ExtractToFile(targetPath, true);
-                        SetExecutablePermissions(targetPath);
-                        return;
+                        var entryName = Path.GetFileName(entry.Name);
+                        if (entryName.Equals(targetFileName, StringComparison.OrdinalIgnoreCase) ||
+                            entryName.Equals(Path.GetFileNameWithoutExtension(targetFileName), StringComparison.OrdinalIgnoreCase))
+                        {
+                            entry.ExtractToFile(stagedPath, true);
+                            extracted = true;
+                            break;
+                        }
                     }
+                }
+            }
+
+            if (!extracted || !File.Exists(stagedPath) || new FileInfo(stagedPath).Length == 0)
+            {
+                throw new InvalidDataException($"Archive did not contain a valid {targetFileName} binary");
+            }
+
+            SetExecutablePermissions(stagedPath);
+            File.Move(stagedPath, targetPath, overwrite: true);
+        }
+        finally
+        {
+            if (File.Exists(stagedPath))
+            {
+                try
+                {
+                    File.Delete(stagedPath);
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+                {
+                    LogDownloadNotDeleted(ex, stagedPath);
                 }
             }
         }

@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Net;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication.OpenIdConnect;
 using Microsoft.AspNetCore.Authorization;
@@ -31,12 +32,44 @@ public static class WebInstaller
             .Configure<IOptions<SpeedtestWatcherOptions>, ILoggerFactory>((keyManagement, options, loggerFactory) =>
                 keyManagement.XmlRepository = new FileSystemXmlRepository(new DirectoryInfo(options.Value.KeysDirectory), loggerFactory));
 
-        services.Configure<ForwardedHeadersOptions>(options =>
-        {
-            options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto | ForwardedHeaders.XForwardedHost;
-            options.KnownIPNetworks.Clear();
-            options.KnownProxies.Clear();
-        });
+        services.AddOptions<ForwardedHeadersOptions>()
+            .Configure<IOptions<SpeedtestWatcherOptions>>((options, appOptions) =>
+            {
+                options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto | ForwardedHeaders.XForwardedHost;
+                options.KnownIPNetworks.Clear();
+                options.KnownProxies.Clear();
+
+                var configured = appOptions.Value.TrustedProxies;
+                if (string.Equals(configured, "*", StringComparison.Ordinal))
+                {
+                    return;
+                }
+
+                if (!string.IsNullOrWhiteSpace(configured))
+                {
+                    foreach (var entry in configured.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+                    {
+                        if (entry.Contains('/') && System.Net.IPNetwork.TryParse(entry, out var network))
+                        {
+                            options.KnownIPNetworks.Add(network);
+                        }
+                        else if (IPAddress.TryParse(entry, out var address))
+                        {
+                            options.KnownProxies.Add(address);
+                        }
+                    }
+
+                    return;
+                }
+
+                // Default: trust loopback and private LAN/Docker networks only (prevents public Host Header Injection).
+                options.KnownIPNetworks.Add(System.Net.IPNetwork.Parse("127.0.0.0/8"));
+                options.KnownIPNetworks.Add(System.Net.IPNetwork.Parse("10.0.0.0/8"));
+                options.KnownIPNetworks.Add(System.Net.IPNetwork.Parse("172.16.0.0/12"));
+                options.KnownIPNetworks.Add(System.Net.IPNetwork.Parse("192.168.0.0/16"));
+                options.KnownIPNetworks.Add(System.Net.IPNetwork.Parse("::1/128"));
+                options.KnownIPNetworks.Add(System.Net.IPNetwork.Parse("fc00::/7"));
+            });
 
         return services;
     }

@@ -81,7 +81,8 @@ internal sealed partial class SpeedtestSchedulerService : BackgroundService
         if ((await ReadScheduleAsync(stoppingToken)).RandomOffset && OffsetAfter(due, schedule, unhealthy) is { } offset)
         {
             LogOffset(offset.TotalSeconds);
-            await Task.Delay(offset, _time, stoppingToken);
+            if (!await BackgroundDelay.WaitUntilAsync(_time.GetUtcNow().UtcDateTime + offset, _time, stoppingToken, scheduleChanged))
+                return false;
         }
 
         return true;
@@ -92,7 +93,7 @@ internal sealed partial class SpeedtestSchedulerService : BackgroundService
 
     private void OnSettingsChanged(IReadOnlyDictionary<string, string> changes)
     {
-        if (changes.ContainsKey("cron") || changes.ContainsKey("unhealthyCron")) StartWaitingAgain();
+        if (changes.ContainsKey("cron") || changes.ContainsKey("unhealthyCron") || changes.ContainsKey("scheduleOffset")) StartWaitingAgain();
     }
 
     private void OnTestFinished(SpeedtestDto result)
@@ -103,7 +104,12 @@ internal sealed partial class SpeedtestSchedulerService : BackgroundService
         if (missedTargets != waitingWhileUnhealthy) StartWaitingAgain();
     }
 
-    private void StartWaitingAgain() => Interlocked.Exchange(ref _scheduleChanged, new CancellationTokenSource()).Cancel();
+    private void StartWaitingAgain()
+    {
+        var previous = Interlocked.Exchange(ref _scheduleChanged, new CancellationTokenSource());
+        previous.Cancel();
+        previous.Dispose();
+    }
 
     private async Task<ScheduleSettings> ReadScheduleAsync(CancellationToken stoppingToken)
     {

@@ -1,3 +1,4 @@
+using System.IO.Compression;
 using System.Text.Json;
 using SpeedtestWatcher.Application.Resources;
 using SpeedtestWatcher.Application.Models;
@@ -22,21 +23,71 @@ public sealed class DataBackupService
         _access = access;
     }
 
-    public async Task<OperationResult<ExportFile>> ExportAsync(CancellationToken cancellationToken = default)
+    public bool CanExport => _access.HasFullAccess;
+
+    public async Task<OperationResult<ExportFile>> ExportAsync(bool compress = false, CancellationToken cancellationToken = default)
     {
         if (!_access.HasFullAccess) return OperationResult.Denied();
 
-        var backup = new DataBackupDto
+        using var buffer = new MemoryStream();
+        await WriteExportCoreAsync(buffer, compress, cancellationToken);
+
+        return OperationResult.Ok(new ExportFile(
+            buffer.ToArray(),
+            compress ? "application/gzip" : "application/json",
+            compress ? "speedtest-watcher-data.json.gz" : "speedtest-watcher-data.json"));
+    }
+
+    public Task<OperationResult<ExportFile>> ExportAsync(CancellationToken cancellationToken) =>
+        ExportAsync(compress: false, cancellationToken);
+
+    public async Task<OperationResult> WriteExportAsync(Stream destination, bool compress = false, CancellationToken cancellationToken = default)
+    {
+        if (!_access.HasFullAccess) return OperationResult.Denied();
+
+        await WriteExportCoreAsync(destination, compress, cancellationToken);
+        return OperationResult.Ok();
+    }
+
+    private async Task WriteExportCoreAsync(Stream destination, bool compress, CancellationToken cancellationToken)
+    {
+        Stream target = compress ? new GZipStream(destination, CompressionLevel.Optimal, leaveOpen: true) : destination;
+        try
         {
-            Speedtests = (await _repository.ListAllSpeedtestsAsync(cancellationToken)).Select(SpeedtestImportRow.From).ToList(),
-            Outages = (await _repository.ListAllOutagesAsync(cancellationToken))
-                .Select(outage => new DataBackupOutageRow { StartedAt = outage.StartedAt, EndedAt = outage.EndedAt })
-                .ToList(),
-            WatchSessions = (await _repository.ListAllWatchSessionsAsync(cancellationToken))
-                .Select(session => new DataBackupWatchSessionRow { StartedAt = session.StartedAt, LastSeenAt = session.LastSeenAt })
-                .ToList(),
-            ProbeRounds = (await _repository.ListAllProbeRoundsAsync(cancellationToken))
-                .Select(round => new DataBackupProbeRoundRow
+            await using var writer = new Utf8JsonWriter(target);
+            writer.WriteStartObject();
+            writer.WriteNumber("version", DataBackupDto.CurrentVersion);
+            writer.WriteString("exportedAt", DateTime.UtcNow);
+
+            writer.WritePropertyName("speedtests");
+            writer.WriteStartArray();
+            await foreach (var test in _repository.StreamAllSpeedtestsAsync().WithCancellation(cancellationToken))
+            {
+                JsonSerializer.Serialize(writer, SpeedtestImportRow.From(test), _jsonOptions);
+            }
+            writer.WriteEndArray();
+
+            writer.WritePropertyName("outages");
+            writer.WriteStartArray();
+            await foreach (var outage in _repository.StreamAllOutagesAsync().WithCancellation(cancellationToken))
+            {
+                JsonSerializer.Serialize(writer, new DataBackupOutageRow { StartedAt = outage.StartedAt, EndedAt = outage.EndedAt }, _jsonOptions);
+            }
+            writer.WriteEndArray();
+
+            writer.WritePropertyName("watchSessions");
+            writer.WriteStartArray();
+            await foreach (var session in _repository.StreamAllWatchSessionsAsync().WithCancellation(cancellationToken))
+            {
+                JsonSerializer.Serialize(writer, new DataBackupWatchSessionRow { StartedAt = session.StartedAt, LastSeenAt = session.LastSeenAt }, _jsonOptions);
+            }
+            writer.WriteEndArray();
+
+            writer.WritePropertyName("probeRounds");
+            writer.WriteStartArray();
+            await foreach (var round in _repository.StreamAllProbeRoundsAsync().WithCancellation(cancellationToken))
+            {
+                JsonSerializer.Serialize(writer, new DataBackupProbeRoundRow
                 {
                     At = round.At,
                     Passed = round.Passed,
@@ -44,14 +95,17 @@ public sealed class DataBackupService
                     Asked = round.Asked,
                     FastestMilliseconds = round.FastestMilliseconds,
                     DuringTest = round.DuringTest
-                })
-                .ToList()
-        };
+                }, _jsonOptions);
+            }
+            writer.WriteEndArray();
 
-        return OperationResult.Ok(new ExportFile(
-            JsonSerializer.SerializeToUtf8Bytes(backup, _jsonOptions),
-            "application/json",
-            "speedtest-watcher-data.json"));
+            writer.WriteEndObject();
+            await writer.FlushAsync(cancellationToken);
+        }
+        finally
+        {
+            if (compress) await target.DisposeAsync();
+        }
     }
 
     public async Task<OperationResult<DataImportResultDto>> ImportAsync(DataBackupDto? backup, CancellationToken cancellationToken = default)

@@ -34,6 +34,13 @@ public sealed class OutageTracker
         return wasDown ? ConnectionChange.CameUp : ConnectionChange.None;
     }
 
+    public void ResumeDown()
+    {
+        _failedInARow = 0;
+        _passedInARow = 0;
+        Health = ConnectionHealth.Down;
+    }
+
     public void Forget()
     {
         _failedInARow = 0;

@@ -1000,6 +1000,17 @@
         ],
         "summary": "Export a data backup",
         "description": "Downloads `speedtest-watcher-data.json`: every result, and the connection monitoring history (outages, watch sessions and probe rounds). It can be imported again with `PUT /api/storage/data`.\n\n**Access:** full. Needs sign-in to be off, a signed-in browser session, or an API token.",
+        "parameters": [
+          {
+            "name": "compress",
+            "in": "query",
+            "description": "Return a gzip-compressed backup (`speedtest-watcher-data.json.gz`) when `true`.",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "The file.",
@@ -1451,6 +1462,11 @@
             "default": "true"
           },
           "unhealthyCron": {
+            "type": "string",
+            "description": "Left out for read-only visitors.",
+            "default": "none"
+          },
+          "monthlyDataCapGb": {
             "type": "string",
             "description": "Left out for read-only visitors.",
             "default": "none"
@@ -2299,7 +2315,9 @@
         "required": [
           "min",
           "avg",
-          "max"
+          "max",
+          "p50",
+          "p95"
         ],
         "type": "object",
         "properties": {
@@ -2325,6 +2343,22 @@
             ],
             "type": "number",
             "description": "The highest value.",
+            "format": "double"
+          },
+          "p50": {
+            "examples": [
+              776.88
+            ],
+            "type": "number",
+            "description": "The median (50th percentile).",
+            "format": "double"
+          },
+          "p95": {
+            "examples": [
+              924.81
+            ],
+            "type": "number",
+            "description": "The 95th percentile.",
             "format": "double"
           }
         },
@@ -2559,6 +2593,69 @@
           }
         },
         "description": "Whether a speedtest is running and whether tests are paused."
+      },
+      "ServerAverageResponse": {
+        "required": [
+          "serverId",
+          "serverName",
+          "serverHost",
+          "count",
+          "download",
+          "upload",
+          "ping",
+          "healthyRate"
+        ],
+        "type": "object",
+        "properties": {
+          "serverId": {
+            "type": "integer",
+            "description": "The server identifier, or `0` when the provider does not assign one.",
+            "format": "int32"
+          },
+          "serverName": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The server name, when reported."
+          },
+          "serverHost": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The server host, when reported."
+          },
+          "count": {
+            "type": "integer",
+            "description": "How many completed tests ran against this server in the period.",
+            "format": "int32"
+          },
+          "download": {
+            "type": "number",
+            "description": "Average download speed in Mbps.",
+            "format": "double"
+          },
+          "upload": {
+            "type": "number",
+            "description": "Average upload speed in Mbps.",
+            "format": "double"
+          },
+          "ping": {
+            "type": "integer",
+            "description": "Average ping in milliseconds.",
+            "format": "int32"
+          },
+          "healthyRate": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "Percentage of judged tests against this server that met targets, or `null` when none were judged.",
+            "format": "double"
+          }
+        },
+        "description": "Average readings of completed tests for a single server."
       },
       "SettingsBackup": {
         "type": "object",
@@ -3118,6 +3215,7 @@
           "bufferbloatUp",
           "dataUsedBytes",
           "hourlyAverages",
+          "serverAverages",
           "points",
           "rawDataPoints",
           "downsampled"
@@ -3238,6 +3336,13 @@
               "$ref": "#/components/schemas/HourlyAverageResponse"
             },
             "description": "Averages of the completed tests for each hour of the day, 0 to 23, in the requested time zone."
+          },
+          "serverAverages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServerAverageResponse"
+            },
+            "description": "Averages of the completed tests grouped by server, ordered by test count descending."
           },
           "points": {
             "type": "array",

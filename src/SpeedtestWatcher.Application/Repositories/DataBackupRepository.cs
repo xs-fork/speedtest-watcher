@@ -18,16 +18,28 @@ internal sealed class DataBackupRepository : IDataBackupRepository
     }
 
     public Task<List<Speedtest>> ListAllSpeedtestsAsync(CancellationToken cancellationToken = default) =>
-        _db.Speedtests.OrderBy(test => test.Created).ToListAsync(cancellationToken);
+        _db.Speedtests.AsNoTracking().OrderBy(test => test.Created).ToListAsync(cancellationToken);
 
     public Task<List<Outage>> ListAllOutagesAsync(CancellationToken cancellationToken = default) =>
-        _db.Outages.OrderBy(outage => outage.StartedAt).ToListAsync(cancellationToken);
+        _db.Outages.AsNoTracking().OrderBy(outage => outage.StartedAt).ToListAsync(cancellationToken);
 
     public Task<List<WatchSession>> ListAllWatchSessionsAsync(CancellationToken cancellationToken = default) =>
-        _db.WatchSessions.OrderBy(session => session.StartedAt).ToListAsync(cancellationToken);
+        _db.WatchSessions.AsNoTracking().OrderBy(session => session.StartedAt).ToListAsync(cancellationToken);
 
     public Task<List<ProbeRound>> ListAllProbeRoundsAsync(CancellationToken cancellationToken = default) =>
-        _db.ProbeRounds.OrderBy(round => round.At).ToListAsync(cancellationToken);
+        _db.ProbeRounds.AsNoTracking().OrderBy(round => round.At).ToListAsync(cancellationToken);
+
+    public IAsyncEnumerable<Speedtest> StreamAllSpeedtestsAsync() =>
+        _db.Speedtests.AsNoTracking().OrderBy(test => test.Created).AsAsyncEnumerable();
+
+    public IAsyncEnumerable<Outage> StreamAllOutagesAsync() =>
+        _db.Outages.AsNoTracking().OrderBy(outage => outage.StartedAt).AsAsyncEnumerable();
+
+    public IAsyncEnumerable<WatchSession> StreamAllWatchSessionsAsync() =>
+        _db.WatchSessions.AsNoTracking().OrderBy(session => session.StartedAt).AsAsyncEnumerable();
+
+    public IAsyncEnumerable<ProbeRound> StreamAllProbeRoundsAsync() =>
+        _db.ProbeRounds.AsNoTracking().OrderBy(round => round.At).AsAsyncEnumerable();
 
     public async Task<DataImportCounts> ImportAsync(
         List<Speedtest> speedtests,
@@ -171,5 +183,7 @@ internal sealed class DataBackupRepository : IDataBackupRepository
         await _db.Outages.ExecuteDeleteAsync(cancellationToken);
         await _db.Speedtests.ExecuteDeleteAsync(cancellationToken);
         await transaction.CommitAsync(cancellationToken);
+        await _db.Database.ExecuteSqlRawAsync("PRAGMA wal_checkpoint(TRUNCATE);", cancellationToken);
+        await _db.Database.ExecuteSqlRawAsync("VACUUM;", cancellationToken);
     }
 }

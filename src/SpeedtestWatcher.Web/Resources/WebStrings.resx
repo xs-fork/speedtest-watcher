@@ -2142,4 +2142,10 @@
   <data name="ScheduleCronPreview" xml:space="preserve">
     <value>Generated cron (UTC): {0}</value>
   </data>
+  <data name="ScheduleMonthlyDataCap" xml:space="preserve">
+    <value>Monthly data cap (GB)</value>
+  </data>
+  <data name="ScheduleMonthlyDataCapHelp" xml:space="preserve">
+    <value>Skip scheduled tests for the rest of the month once this much data has been used. Leave empty for no limit.</value>
+  </data>
 </root>

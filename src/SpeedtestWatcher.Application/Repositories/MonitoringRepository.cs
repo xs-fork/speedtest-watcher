@@ -23,9 +23,34 @@ internal class MonitoringRepository : IMonitoringRepository
         await _db.SaveChangesAsync(cancellationToken);
     }
 
+    public async Task<int> RecordRoundAsync(ProbeRound round, int? sessionId, CancellationToken cancellationToken = default)
+    {
+        _db.ProbeRounds.Add(round);
+
+        WatchSession? session = null;
+        if (sessionId is { } existingId)
+        {
+            session = await _db.WatchSessions.FindAsync([existingId], cancellationToken);
+        }
+
+        if (session != null)
+        {
+            session.LastSeenAt = round.At;
+        }
+        else
+        {
+            session = new WatchSession { StartedAt = round.At, LastSeenAt = round.At };
+            _db.WatchSessions.Add(session);
+        }
+
+        await _db.SaveChangesAsync(cancellationToken);
+        return session.Id;
+    }
+
     public async Task<List<ProbeRound>> ListRoundsSinceAsync(DateTime sinceUtc, CancellationToken cancellationToken = default)
     {
         return await _db.ProbeRounds
+            .AsNoTracking()
             .Where(round => round.At >= sinceUtc)
             .OrderBy(round => round.At)
             .ToListAsync(cancellationToken);
@@ -71,7 +96,10 @@ internal class MonitoringRepository : IMonitoringRepository
 
     public async Task<Outage?> EndOpenOutageAsync(DateTime endedAt, CancellationToken cancellationToken = default)
     {
-        var outage = await GetOpenOutageAsync(cancellationToken);
+        var outage = await _db.Outages
+            .Where(item => item.EndedAt == null)
+            .OrderByDescending(item => item.StartedAt)
+            .FirstOrDefaultAsync(cancellationToken);
         if (outage == null) return null;
 
         outage.EndedAt = endedAt;
@@ -82,6 +110,7 @@ internal class MonitoringRepository : IMonitoringRepository
     public async Task<Outage?> GetOpenOutageAsync(CancellationToken cancellationToken = default)
     {
         return await _db.Outages
+            .AsNoTracking()
             .Where(outage => outage.EndedAt == null)
             .OrderByDescending(outage => outage.StartedAt)
             .FirstOrDefaultAsync(cancellationToken);
@@ -90,9 +119,19 @@ internal class MonitoringRepository : IMonitoringRepository
     public async Task<List<Outage>> ListOutagesSinceAsync(DateTime sinceUtc, int limit, CancellationToken cancellationToken = default)
     {
         return await _db.Outages
+            .AsNoTracking()
             .Where(outage => outage.EndedAt == null || outage.EndedAt >= sinceUtc)
             .OrderByDescending(outage => outage.StartedAt)
             .Take(limit > 0 ? limit : 100)
+            .ToListAsync(cancellationToken);
+    }
+
+    public async Task<List<Outage>> ListAllOutagesSinceAsync(DateTime sinceUtc, CancellationToken cancellationToken = default)
+    {
+        return await _db.Outages
+            .AsNoTracking()
+            .Where(outage => outage.EndedAt == null || outage.EndedAt >= sinceUtc)
+            .OrderByDescending(outage => outage.StartedAt)
             .ToListAsync(cancellationToken);
     }
 
@@ -119,6 +158,7 @@ internal class MonitoringRepository : IMonitoringRepository
     public async Task<List<WatchSession>> ListWatchSessionsSinceAsync(DateTime sinceUtc, CancellationToken cancellationToken = default)
     {
         return await _db.WatchSessions
+            .AsNoTracking()
             .Where(session => session.LastSeenAt >= sinceUtc)
             .OrderBy(session => session.StartedAt)
             .ToListAsync(cancellationToken);

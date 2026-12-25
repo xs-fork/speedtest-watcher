@@ -10,6 +10,11 @@ public interface IDataBackupRepository
     Task<List<WatchSession>> ListAllWatchSessionsAsync(CancellationToken cancellationToken = default);
     Task<List<ProbeRound>> ListAllProbeRoundsAsync(CancellationToken cancellationToken = default);
 
+    IAsyncEnumerable<Speedtest> StreamAllSpeedtestsAsync();
+    IAsyncEnumerable<Outage> StreamAllOutagesAsync();
+    IAsyncEnumerable<WatchSession> StreamAllWatchSessionsAsync();
+    IAsyncEnumerable<ProbeRound> StreamAllProbeRoundsAsync();
+
     Task<DataImportCounts> ImportAsync(
         List<Speedtest> speedtests,
         List<Outage> outages,

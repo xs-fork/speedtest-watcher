@@ -76,6 +76,8 @@ namespace SpeedtestWatcher.Application.Data.Migrations
 
                     b.HasIndex("StartedAt");
 
+                    b.HasIndex("EndedAt");
+
                     b.ToTable("outages", (string)null);
                 });
 
@@ -309,6 +311,10 @@ namespace SpeedtestWatcher.Application.Data.Migrations
                         .HasColumnName("uploadBytes");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("Created", "Id");
+
+                    b.HasIndex("Status", "Created");
 
                     b.ToTable("speedtests", (string)null);
                 });

@@ -60,7 +60,7 @@ public sealed record AppSettings(
                 PositiveNumber("upload"),
                 Figure("maxPacketLoss"),
                 Figure("maxBufferbloat")),
-            Schedule: new ScheduleSettings(Text("cron"), Flag("scheduleOffset"), Valid("unhealthyCron")),
+            Schedule: new ScheduleSettings(Text("cron"), Flag("scheduleOffset"), Valid("unhealthyCron"), PositiveNumber("monthlyDataCapGb")),
             Provider: new ProviderSettings(
                 Selected: Choice<SpeedtestProvider>("provider"),
                 Interface: Optional("interface"),

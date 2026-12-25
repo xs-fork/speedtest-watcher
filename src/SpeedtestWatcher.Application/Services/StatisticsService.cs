@@ -69,7 +69,8 @@ public sealed class StatisticsService
                 Days = (int)Math.Ceiling((range.ToUtc - range.FromUtc).TotalDays),
                 FromUtc = range.FromUtc,
                 ToUtc = range.ToUtc
-            });
+            },
+            ServerAverages: ServerAverages(completed));
     }
 
     private static DateTime RangeBound(string raw, DateTime fallback, bool endOfDay, TimeZoneInfo timeZone)
@@ -85,19 +86,72 @@ public sealed class StatisticsService
         return fallback;
     }
 
-    private static MetricStatsDto<int> WholeNumberRange(List<int> values) => new()
+    private static MetricStatsDto<int> WholeNumberRange(List<int> values)
     {
-        Min = values.Min(),
-        Max = values.Max(),
-        Avg = (int)Math.Round(values.Average())
-    };
+        values.Sort();
+        return new()
+        {
+            Min = values[0],
+            Max = values[^1],
+            Avg = (int)Math.Round(values.Average()),
+            P50 = (int)Math.Round(Percentile(values, 0.50)),
+            P95 = (int)Math.Round(Percentile(values, 0.95))
+        };
+    }
 
-    private static MetricStatsDto<double> DecimalRange(List<double> values) => new()
+    private static MetricStatsDto<double> DecimalRange(List<double> values)
     {
-        Min = Math.Round(values.Min(), 2),
-        Max = Math.Round(values.Max(), 2),
-        Avg = Math.Round(values.Average(), 2)
-    };
+        values.Sort();
+        return new()
+        {
+            Min = Math.Round(values[0], 2),
+            Max = Math.Round(values[^1], 2),
+            Avg = Math.Round(values.Average(), 2),
+            P50 = Math.Round(Percentile(values, 0.50), 2),
+            P95 = Math.Round(Percentile(values, 0.95), 2)
+        };
+    }
+
+    private static double Percentile(List<int> sorted, double percentile)
+    {
+        if (sorted.Count == 1) return sorted[0];
+        var position = (sorted.Count - 1) * percentile;
+        var lower = (int)Math.Floor(position);
+        var upper = (int)Math.Ceiling(position);
+        return lower == upper ? sorted[lower] : sorted[lower] + (sorted[upper] - sorted[lower]) * (position - lower);
+    }
+
+    private static double Percentile(List<double> sorted, double percentile)
+    {
+        if (sorted.Count == 1) return sorted[0];
+        var position = (sorted.Count - 1) * percentile;
+        var lower = (int)Math.Floor(position);
+        var upper = (int)Math.Ceiling(position);
+        return lower == upper ? sorted[lower] : sorted[lower] + (sorted[upper] - sorted[lower]) * (position - lower);
+    }
+
+    private static List<ServerAverageDto> ServerAverages(List<Speedtest> completed) =>
+        completed
+            .GroupBy(row => (row.ServerId, Name: row.ServerName ?? "", Host: row.ServerHost ?? ""))
+            .Select(group =>
+            {
+                var items = group.ToList();
+                var judged = items.Where(row => row.Healthy.HasValue).ToList();
+                return new ServerAverageDto
+                {
+                    ServerId = group.Key.ServerId,
+                    ServerName = string.IsNullOrEmpty(group.Key.Name) ? null : group.Key.Name,
+                    ServerHost = string.IsNullOrEmpty(group.Key.Host) ? null : group.Key.Host,
+                    Count = items.Count,
+                    Download = Math.Round(items.Average(row => row.Download), 2),
+                    Upload = Math.Round(items.Average(row => row.Upload), 2),
+                    Ping = (int)Math.Round(items.Average(row => row.Ping)),
+                    HealthyRate = judged.Count > 0 ? Math.Round(judged.Count(row => row.Healthy == true) * 100.0 / judged.Count, 1) : null
+                };
+            })
+            .OrderByDescending(item => item.Count)
+            .ThenByDescending(item => item.Download)
+            .ToList();
 
     private static MetricStatsDto<double>? RangeOfMeasured(List<Speedtest> rows, Func<Speedtest, double?> reading)
     {
@@ -180,6 +234,7 @@ public sealed class StatisticsService
     {
         var fromMs = new DateTimeOffset(fromUtc).ToUnixTimeMilliseconds();
         var toMs = new DateTimeOffset(toUtc).ToUnixTimeMilliseconds();
+        if (toMs <= fromMs) return PointPerResult(rows);
         var bucketSize = (double)(toMs - fromMs) / MaxChartPoints;
 
         var buckets = Enumerable.Range(0, MaxChartPoints)

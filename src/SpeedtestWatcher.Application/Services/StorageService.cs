@@ -52,6 +52,7 @@ public sealed class StorageService
         if (!_access.HasFullAccess) return OperationResult.Denied();
 
         await _results.DeleteAllAsync(cancellationToken);
+        await _storage.ReclaimSpaceAsync(cancellationToken);
         return OperationResult.Ok();
     }
 

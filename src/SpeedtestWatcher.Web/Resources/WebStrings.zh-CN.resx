@@ -2142,4 +2142,10 @@
   <data name="ScheduleCronPreview" xml:space="preserve">
     <value>生成的 Cron（UTC）：{0}</value>
   </data>
+  <data name="ScheduleMonthlyDataCap" xml:space="preserve">
+    <value>月度流量上限（GB）</value>
+  </data>
+  <data name="ScheduleMonthlyDataCapHelp" xml:space="preserve">
+    <value>当月测速流量达到此上限后自动跳过定时测速，留空表示不限制。</value>
+  </data>
 </root>

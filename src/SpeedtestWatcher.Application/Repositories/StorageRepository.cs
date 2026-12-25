@@ -24,4 +24,10 @@ internal class StorageRepository : IStorageRepository
         var sizes = await _db.Database.SqlQueryRaw<long>(LogicalSizeQuery).ToListAsync(cancellationToken);
         return sizes.Single();
     }
+
+    public async Task ReclaimSpaceAsync(CancellationToken cancellationToken = default)
+    {
+        await _db.Database.ExecuteSqlRawAsync("PRAGMA wal_checkpoint(TRUNCATE);", cancellationToken);
+        await _db.Database.ExecuteSqlRawAsync("VACUUM;", cancellationToken);
+    }
 }

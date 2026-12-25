@@ -20,6 +20,7 @@ public static class IntegrationInstaller
         services.AddScoped<IIntegrationTypeService, HealthchecksIntegrationService>();
         services.AddScoped<IIntegrationTypeService, InfluxDbIntegrationService>();
         services.AddSingleton<HeartbeatScheduleService>();
+        services.AddSingleton<DeferredIntegrationQueue>();
         services.AddScoped<IIntegrationDispatchService, IntegrationDispatchService>();
         services.AddScoped<IIntegrationSeedService, IntegrationSeedService>();
         return services;

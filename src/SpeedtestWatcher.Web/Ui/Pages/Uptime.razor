@@ -180,6 +180,10 @@
     private readonly LineChartOptions _latencyOptions = new() { LineStrokeWidth = 2, YAxisLines = true, XAxisLines = false, ChartPalette = [MetricStatus.ChartPing] };
     private IReadOnlyList<OutageDto> _outages = [];
     private IReadOnlyList<UptimeDayDto> _days = [];
+    private ConnectionHealth _lastHealth = ConnectionHealth.Unknown;
+    private DateTime _lastFullRefreshUtc = DateTime.MinValue;
+    private bool _refreshing;
+    private bool _disposed;
 
     private bool FullAccess => Access.HasFullAccess;
 
@@ -191,20 +195,56 @@
         await LoadAsync();
     }
 
-    public void Dispose() => StatusService.OnChange -= OnConnectionChanged;
+    public void Dispose()
+    {
+        _disposed = true;
+        StatusService.OnChange -= OnConnectionChanged;
+    }
 
     private void OnConnectionChanged() => InvokeAsync(async () =>
     {
-        await LoadAsync();
-        StateHasChanged();
+        if (_disposed) return;
+
+        var connection = StatusService.Connection;
+        var healthChanged = connection.Health != _lastHealth;
+        if (_status != null)
+        {
+            _status = _status with
+            {
+                Health = connection.Health,
+                Since = connection.Since,
+                LastRoundAt = connection.LastRoundAt,
+                FastestMilliseconds = connection.FastestMilliseconds
+            };
+        }
+
+        var dueForFullRefresh = healthChanged || (DateTime.UtcNow - _lastFullRefreshUtc) >= TimeSpan.FromSeconds(60);
+        if (dueForFullRefresh && !_refreshing)
+        {
+            await LoadAsync();
+        }
+
+        if (!_disposed) StateHasChanged();
     });
 
     private async Task LoadAsync()
     {
-        _status = await Monitoring.StatusAsync();
-        _outages = await Monitoring.OutagesAsync(50);
-        _days = await Monitoring.DaysAsync(PreferencesService.TimeZone.Id);
-        await LoadLatencyAsync();
+        if (_refreshing) return;
+
+        _refreshing = true;
+        try
+        {
+            _status = await Monitoring.StatusAsync();
+            _lastHealth = _status.Health;
+            _outages = await Monitoring.OutagesAsync(50);
+            _days = await Monitoring.DaysAsync(PreferencesService.TimeZone.Id);
+            await LoadLatencyAsync();
+            _lastFullRefreshUtc = DateTime.UtcNow;
+        }
+        finally
+        {
+            _refreshing = false;
+        }
     }
 
     private async Task LoadLatencyAsync()
