@@ -1123,7 +1123,7 @@
     <value>How often {0} runs a speedtest automatically. When the unhealthy schedule is on, it takes over while the last completed test misses your targets. Cron expressions run in UTC.</value>
   </data>
   <data name="ScheduleCustomDescription" xml:space="preserve">
-    <value>Your own cron expression</value>
+    <value>Choose your own interval or time</value>
   </data>
   <data name="ScheduleCronExpression" xml:space="preserve">
     <value>Cron expression</value>
@@ -2096,5 +2096,44 @@
   </data>
   <data name="ReconnectReload" xml:space="preserve">
     <value>Reload</value>
+  </data>
+  <data name="ScheduleRepeat" xml:space="preserve">
+    <value>Repeat</value>
+  </data>
+  <data name="ScheduleFreqMinutes" xml:space="preserve">
+    <value>Every few minutes</value>
+  </data>
+  <data name="ScheduleFreqHours" xml:space="preserve">
+    <value>Every few hours</value>
+  </data>
+  <data name="ScheduleFreqDaily" xml:space="preserve">
+    <value>Daily</value>
+  </data>
+  <data name="ScheduleFreqWeekly" xml:space="preserve">
+    <value>Weekly</value>
+  </data>
+  <data name="ScheduleFreqAdvanced" xml:space="preserve">
+    <value>Advanced (Cron expression)</value>
+  </data>
+  <data name="ScheduleEveryMinutesLabel" xml:space="preserve">
+    <value>Every (minutes)</value>
+  </data>
+  <data name="ScheduleEveryHoursLabel" xml:space="preserve">
+    <value>Every (hours)</value>
+  </data>
+  <data name="ScheduleAtHourLabel" xml:space="preserve">
+    <value>Hour (0–23)</value>
+  </data>
+  <data name="ScheduleAtMinuteLabel" xml:space="preserve">
+    <value>Minute (0–59)</value>
+  </data>
+  <data name="ScheduleAtMinuteHelp" xml:space="preserve">
+    <value>Pick a non-zero minute (e.g. 23) to avoid top-of-hour traffic spikes</value>
+  </data>
+  <data name="ScheduleDayOfWeekLabel" xml:space="preserve">
+    <value>Day of week</value>
+  </data>
+  <data name="ScheduleCronPreview" xml:space="preserve">
+    <value>Generated cron (UTC): {0}</value>
   </data>
 </root>

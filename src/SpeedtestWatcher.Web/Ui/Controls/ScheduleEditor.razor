@@ -1,0 +1,147 @@
+@using System.Globalization
+@inject PreferencesService PreferencesService
+
+<div class="d-flex flex-column gap-3 mb-2">
+    <MudSelect T="ScheduleFrequency" Value="_draft.Frequency" ValueChanged="SetFrequencyAsync"
+               Label="@WebStrings.ScheduleRepeat" Variant="Variant.Outlined" Margin="Margin.Dense" Disabled="Disabled">
+        <MudSelectItem T="ScheduleFrequency" Value="ScheduleFrequency.Minutes">@WebStrings.ScheduleFreqMinutes</MudSelectItem>
+        <MudSelectItem T="ScheduleFrequency" Value="ScheduleFrequency.Hours">@WebStrings.ScheduleFreqHours</MudSelectItem>
+        <MudSelectItem T="ScheduleFrequency" Value="ScheduleFrequency.Daily">@WebStrings.ScheduleFreqDaily</MudSelectItem>
+        <MudSelectItem T="ScheduleFrequency" Value="ScheduleFrequency.Weekly">@WebStrings.ScheduleFreqWeekly</MudSelectItem>
+        <MudSelectItem T="ScheduleFrequency" Value="ScheduleFrequency.Advanced">@WebStrings.ScheduleFreqAdvanced</MudSelectItem>
+    </MudSelect>
+
+    @switch (_draft.Frequency)
+    {
+        case ScheduleFrequency.Minutes:
+            <MudNumericField T="int" Value="_draft.EveryMinutes" ValueChanged="SetEveryMinutesAsync"
+                             Label="@WebStrings.ScheduleEveryMinutesLabel" Variant="Variant.Outlined" Margin="Margin.Dense"
+                             Min="1" Max="59" Immediate="true" Disabled="Disabled" />
+            break;
+
+        case ScheduleFrequency.Hours:
+            <MudGrid Spacing="2">
+                <MudItem xs="6">
+                    <MudNumericField T="int" Value="_draft.EveryHours" ValueChanged="SetEveryHoursAsync"
+                                     Label="@WebStrings.ScheduleEveryHoursLabel" Variant="Variant.Outlined" Margin="Margin.Dense"
+                                     Min="1" Max="23" Immediate="true" Disabled="Disabled" />
+                </MudItem>
+                <MudItem xs="6">
+                    <MudNumericField T="int" Value="_draft.AtMinute" ValueChanged="SetAtMinuteAsync"
+                                     Label="@WebStrings.ScheduleAtMinuteLabel" Variant="Variant.Outlined" Margin="Margin.Dense"
+                                     Min="0" Max="59" Immediate="true" Disabled="Disabled"
+                                     HelperText="@WebStrings.ScheduleAtMinuteHelp" />
+                </MudItem>
+            </MudGrid>
+            break;
+
+        case ScheduleFrequency.Daily:
+            <MudGrid Spacing="2">
+                <MudItem xs="6">
+                    <MudNumericField T="int" Value="_draft.AtHour" ValueChanged="SetAtHourAsync"
+                                     Label="@WebStrings.ScheduleAtHourLabel" Variant="Variant.Outlined" Margin="Margin.Dense"
+                                     Min="0" Max="23" Immediate="true" Disabled="Disabled" />
+                </MudItem>
+                <MudItem xs="6">
+                    <MudNumericField T="int" Value="_draft.AtMinute" ValueChanged="SetAtMinuteAsync"
+                                     Label="@WebStrings.ScheduleAtMinuteLabel" Variant="Variant.Outlined" Margin="Margin.Dense"
+                                     Min="0" Max="59" Immediate="true" Disabled="Disabled" />
+                </MudItem>
+            </MudGrid>
+            break;
+
+        case ScheduleFrequency.Weekly:
+            <MudSelect T="DayOfWeek" Value="_draft.DayOfWeek" ValueChanged="SetDayOfWeekAsync"
+                       Label="@WebStrings.ScheduleDayOfWeekLabel" Variant="Variant.Outlined" Margin="Margin.Dense" Disabled="Disabled">
+                @foreach (var day in Days)
+                {
+                    <MudSelectItem T="DayOfWeek" Value="day">@DayName(day)</MudSelectItem>
+                }
+            </MudSelect>
+            <MudGrid Spacing="2">
+                <MudItem xs="6">
+                    <MudNumericField T="int" Value="_draft.AtHour" ValueChanged="SetAtHourAsync"
+                                     Label="@WebStrings.ScheduleAtHourLabel" Variant="Variant.Outlined" Margin="Margin.Dense"
+                                     Min="0" Max="23" Immediate="true" Disabled="Disabled" />
+                </MudItem>
+                <MudItem xs="6">
+                    <MudNumericField T="int" Value="_draft.AtMinute" ValueChanged="SetAtMinuteAsync"
+                                     Label="@WebStrings.ScheduleAtMinuteLabel" Variant="Variant.Outlined" Margin="Margin.Dense"
+                                     Min="0" Max="59" Immediate="true" Disabled="Disabled" />
+                </MudItem>
+            </MudGrid>
+            break;
+
+        case ScheduleFrequency.Advanced:
+            <MudTextField T="string" Value="_draft.AdvancedCron" ValueChanged="SetAdvancedCronAsync"
+                          Label="@WebStrings.ScheduleCronExpression" Placeholder="@Placeholder"
+                          Variant="Variant.Outlined" Margin="Margin.Dense" Immediate="true" Disabled="Disabled"
+                          Error="Invalid" ErrorText="@WebStrings.ScheduleCronInvalid" />
+            break;
+    }
+
+    @if (_draft.Frequency != ScheduleFrequency.Advanced)
+    {
+        <MudText Typo="Typo.caption" Class="sw-muted">
+            @WebStrings.Format(WebStrings.ScheduleCronPreview, Value)
+        </MudText>
+    }
+</div>
+
+@code {
+    private static readonly DayOfWeek[] Days =
+    [
+        DayOfWeek.Monday,
+        DayOfWeek.Tuesday,
+        DayOfWeek.Wednesday,
+        DayOfWeek.Thursday,
+        DayOfWeek.Friday,
+        DayOfWeek.Saturday,
+        DayOfWeek.Sunday
+    ];
+
+    [Parameter] public string Value { get; set; } = "0 * * * *";
+    [Parameter] public EventCallback<string> ValueChanged { get; set; }
+    [Parameter] public string Placeholder { get; set; } = "0 * * * *";
+    [Parameter] public bool Invalid { get; set; }
+    [Parameter] public bool Disabled { get; set; }
+
+    private ScheduleDraft _draft = new(ScheduleFrequency.Hours);
+    private string? _lastValue;
+
+    protected override void OnParametersSet()
+    {
+        if (_lastValue == Value) return;
+
+        _lastValue = Value;
+        _draft = ScheduleBuilder.FromCron(Value, PreferencesService.TimeZone);
+    }
+
+    private Task SetFrequencyAsync(ScheduleFrequency frequency) => UpdateAsync(_draft with
+    {
+        Frequency = frequency,
+        AdvancedCron = frequency == ScheduleFrequency.Advanced ? Value : _draft.AdvancedCron
+    });
+
+    private Task SetEveryMinutesAsync(int value) => UpdateAsync(_draft with { EveryMinutes = value });
+
+    private Task SetEveryHoursAsync(int value) => UpdateAsync(_draft with { EveryHours = value });
+
+    private Task SetAtHourAsync(int value) => UpdateAsync(_draft with { AtHour = value });
+
+    private Task SetAtMinuteAsync(int value) => UpdateAsync(_draft with { AtMinute = value });
+
+    private Task SetDayOfWeekAsync(DayOfWeek value) => UpdateAsync(_draft with { DayOfWeek = value });
+
+    private Task SetAdvancedCronAsync(string value) => UpdateAsync(_draft with { AdvancedCron = value });
+
+    private async Task UpdateAsync(ScheduleDraft next)
+    {
+        _draft = next;
+        var cron = ScheduleBuilder.ToCron(_draft, PreferencesService.TimeZone);
+        _lastValue = cron;
+        await ValueChanged.InvokeAsync(cron);
+    }
+
+    private static string DayName(DayOfWeek day) => CultureInfo.CurrentCulture.DateTimeFormat.GetDayName(day);
+}

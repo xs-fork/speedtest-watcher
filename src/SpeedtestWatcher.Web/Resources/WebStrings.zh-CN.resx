@@ -1123,7 +1123,7 @@
     <value>{0} 自动运行测速的频率。开启“不健康计划”后，当最近一次测速未达标时会自动切换为更高频率。Cron 表达式按 UTC 时间计算。</value>
   </data>
   <data name="ScheduleCustomDescription" xml:space="preserve">
-    <value>自定义 Cron 表达式</value>
+    <value>自定义运行间隔或时间</value>
   </data>
   <data name="ScheduleCronExpression" xml:space="preserve">
     <value>Cron 表达式</value>
@@ -2096,5 +2096,44 @@
   </data>
   <data name="ReconnectReload" xml:space="preserve">
     <value>刷新页面</value>
+  </data>
+  <data name="ScheduleRepeat" xml:space="preserve">
+    <value>重复方式</value>
+  </data>
+  <data name="ScheduleFreqMinutes" xml:space="preserve">
+    <value>按分钟间隔</value>
+  </data>
+  <data name="ScheduleFreqHours" xml:space="preserve">
+    <value>按小时间隔</value>
+  </data>
+  <data name="ScheduleFreqDaily" xml:space="preserve">
+    <value>每天定时</value>
+  </data>
+  <data name="ScheduleFreqWeekly" xml:space="preserve">
+    <value>每周定时</value>
+  </data>
+  <data name="ScheduleFreqAdvanced" xml:space="preserve">
+    <value>高级（Cron 表达式）</value>
+  </data>
+  <data name="ScheduleEveryMinutesLabel" xml:space="preserve">
+    <value>每隔（分钟）</value>
+  </data>
+  <data name="ScheduleEveryHoursLabel" xml:space="preserve">
+    <value>每隔（小时）</value>
+  </data>
+  <data name="ScheduleAtHourLabel" xml:space="preserve">
+    <value>小时（0–23）</value>
+  </data>
+  <data name="ScheduleAtMinuteLabel" xml:space="preserve">
+    <value>分钟（0–59）</value>
+  </data>
+  <data name="ScheduleAtMinuteHelp" xml:space="preserve">
+    <value>建议选非整点分钟（如 23），避开整点高峰限流</value>
+  </data>
+  <data name="ScheduleDayOfWeekLabel" xml:space="preserve">
+    <value>星期</value>
+  </data>
+  <data name="ScheduleCronPreview" xml:space="preserve">
+    <value>生成的 Cron（UTC）：{0}</value>
   </data>
 </root>

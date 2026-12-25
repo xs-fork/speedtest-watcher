@@ -27,9 +27,7 @@
 
                 @if (_cronMode == CustomMode)
                 {
-                    <MudTextField @bind-Value="_customCron" Label="@WebStrings.ScheduleCronExpression" Placeholder="0 * * * *"
-                                  Variant="Variant.Outlined" Margin="Margin.Dense" Immediate="true"
-                                  Error="@(NextRun == null)" ErrorText="@WebStrings.ScheduleCronInvalid" Class="mb-2" />
+                    <ScheduleEditor @bind-Value="_customCron" Placeholder="0 * * * *" Invalid="@(NextRun == null)" />
                 }
 
                 @if (NextRun is { } nextRun)
@@ -63,9 +61,7 @@
                 {
                     @if (_unhealthyMode == CustomMode)
                     {
-                        <MudTextField @bind-Value="_customUnhealthyCron" Label="@WebStrings.ScheduleCronExpression" Placeholder="*/5 * * * *"
-                                      Variant="Variant.Outlined" Margin="Margin.Dense" Immediate="true"
-                                      Error="@(UnhealthyNextRun == null)" ErrorText="@WebStrings.ScheduleCronInvalid" Class="mb-2" />
+                        <ScheduleEditor @bind-Value="_customUnhealthyCron" Placeholder="*/5 * * * *" Invalid="@(UnhealthyNextRun == null)" />
                     }
 
                     @if (UnhealthyNextRun is { } nextWhileUnhealthy)
